@@ -81,7 +81,7 @@ for page in PAGES:
     if page.startswith('service-'):
         # WordPress 固定ページ本文用（編集はテキストタブで）。本文が入っていればテンプレートはそちらを表示する
         open(os.path.join(EXPORT, PAGES[page][0] + '.html'), 'w', encoding='utf-8').write(convert_wp(body.decode_contents()).strip() + '\n')
-        templates[page] = "<?php if ( braidea_use_page_body() ) : the_content(); else : ?>\n" + templates[page] + "\n<?php endif; ?>"
+        templates[page] = "<?php if ( braidea_use_page_body() ) : while ( have_posts() ) : the_post(); the_content(); endwhile; else : ?>\n" + templates[page] + "\n<?php endif; ?>"
 
 
 # --- header.php / footer.php ---
@@ -135,7 +135,7 @@ open(OUT+'/functions.php','w').write(f"""<?php
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.4' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
+define( 'BRAIDEA_VER', '1.0.5' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
 add_action( 'after_setup_theme', function () {{
 \tadd_theme_support( 'title-tag' );
