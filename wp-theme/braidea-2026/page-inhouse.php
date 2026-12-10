@@ -4,7 +4,7 @@
  */
 get_header();
 ?>
-<?php if ( braidea_use_page_body() ) : the_content(); else : ?>
+<?php if ( braidea_use_page_body() ) : while ( have_posts() ) : the_post(); the_content(); endwhile; else : ?>
 
 <div class="page-hero">
 <p class="breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">TOP</a> &gt; <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">サービス</a> &gt; 組織づくり・内製化</p>
