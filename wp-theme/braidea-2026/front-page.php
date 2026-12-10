@@ -19,7 +19,7 @@ get_header();
 <div class="hero-content">
 <p class="hero-eyebrow">INTEGRATED MARKETING PARTNER</p>
 <h1><span class="nb">AI時代に、</span><br/><span class="nb">選ばれ続ける</span><span class="nb">企業をつくる。</span></h1>
-<p class="hero-lead">戦略から実行、そして内製化まで。<br/>マーケティング・AI活用・採用を横断し、企業が自ら成長できる仕組みをつくります。</p>
+<p class="hero-lead">戦略から実行、そして内製化まで。<br/>ブランド・マーケティング・営業を横断し、企業が自ら成長できる仕組みをつくります。</p>
 <div class="hero-buttons">
 <a class="btn-primary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">マーケティングの課題を相談する</a>
 <a class="btn-secondary" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料ダウンロード</a>
@@ -47,7 +47,7 @@ get_header();
 <div class="method-text">
 <div class="section-label">BRAIDEA METHOD</div>
 <h2 class="section-title"><span class="nb">施策を増やすのではなく、</span><br/><span class="nb">成果が生まれる</span><span class="nb">構造をつくる。</span></h2>
-<p class="section-text">広告、SEO・LLMO、サイト改善、AI活用、採用。ばらばらに動きがちな施策を、事業のゴールから逆算して一本に編み上げます。戦略を描いて終わりではなく、実行に入り込み、最後は貴社のチームが自走できる状態まで伴走します。</p>
+<p class="section-text">ブランド、広告、SEO・AI検索、サイト改善、AI活用、営業。ばらばらに動きがちな施策を、事業のゴールから逆算して一本に編み上げます。戦略を描いて終わりではなく、実行に入り込み、最後は貴社のチームが自走できる状態まで伴走します。</p>
 </div>
 <div aria-label="戦略設計、実行支援、内製化支援の3段階" class="method-diagram">
 <svg aria-hidden="true" class="method-lines" viewbox="0 0 600 360">

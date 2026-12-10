@@ -52,7 +52,7 @@ get_header();
 <section class="section section-alt related-services"><div class="section-inner">
 <div class="section-label">RELATED</div>
 <h2 class="section-title">あわせて検討されることが多い支援</h2>
-<div class="related-grid"><a class="related-service" href="<?php echo esc_url( home_url( '/services/seo/' ) ); ?>"><span class="related-tag">SERVICE 03</span><strong>SEO・AI検索対策</strong><span class="related-arrow">→</span></a><a class="related-service" href="<?php echo esc_url( home_url( '/services/marketing/' ) ); ?>"><span class="related-tag">SERVICE 01</span><strong>マーケティング伴走支援</strong><span class="related-arrow">→</span></a><a class="related-service" href="<?php echo esc_url( home_url( '/services/recruitment-marketing/' ) ); ?>"><span class="related-tag">SERVICE 09</span><strong>採用マーケティング</strong><span class="related-arrow">→</span></a></div>
+<div class="related-grid"><a class="related-service" href="<?php echo esc_url( home_url( '/services/seo/' ) ); ?>"><span class="related-tag">SERVICE 03</span><strong>SEO・AI検索対策</strong><span class="related-arrow">→</span></a><a class="related-service" href="<?php echo esc_url( home_url( '/services/marketing/' ) ); ?>"><span class="related-tag">SERVICE 01</span><strong>マーケティング伴走支援</strong><span class="related-arrow">→</span></a><a class="related-service" href="<?php echo esc_url( home_url( '/services/sales/' ) ); ?>"><span class="related-tag">SERVICE 09</span><strong>営業支援</strong><span class="related-arrow">→</span></a></div>
 </div></section>
 <div class="cta-block" id="cta">
 <h2>まずは無料でご相談ください</h2>

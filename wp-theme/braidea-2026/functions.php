@@ -28,7 +28,7 @@ function braidea_page_key() {
 		'sns' => 'service-06-sns',
 		'email-marketing' => 'service-07-email',
 		'inhouse' => 'service-08-inhouse',
-		'recruitment-marketing' => 'service-09-recruit',
+		'sales' => 'service-09-sales',
 		'branding' => 'service-10-branding',
 		'cases' => 'cases',
 		'case-detail' => 'case-detail',

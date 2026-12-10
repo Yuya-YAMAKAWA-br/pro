@@ -5,11 +5,11 @@ from icons import svg, for_emoji, CHANNEL
 
 SRC = sys.argv[1]; OUT = sys.argv[2]
 PAGES = ['index','services','service-01-marketing','service-02-digital','service-03-seo','service-04-lpo',
- 'service-05-content','service-06-sns','service-07-email','service-08-inhouse','service-09-recruit',
+ 'service-05-content','service-06-sns','service-07-email','service-08-inhouse','service-09-sales',
  'service-10-branding','cases','case-detail','download','company','contact']
 NOINDEX = {'cases','case-detail'}   # 実績非表示の方針のため、事例データ確定まで検索除外
 from service_render import BY_KEY, SHORT, render as render_service, render_index, static_link
-SERVICES = [(k, SHORT[k]) for k in ['service-10-branding','service-01-marketing','service-03-seo','service-05-content','service-04-lpo','service-02-digital','service-06-sns','service-07-email','service-08-inhouse','service-09-recruit']]
+SERVICES = [(k, SHORT[k]) for k in ['service-10-branding','service-01-marketing','service-03-seo','service-05-content','service-04-lpo','service-02-digital','service-06-sns','service-07-email','service-08-inhouse','service-09-sales']]
 DESC = {
  'index':'BRAIDEA（ブレイディア）は、戦略立案から広告運用・サイト改善・生成AI導入まで、成果にコミットする伴走型マーケティング支援会社です。',
 }
@@ -107,7 +107,7 @@ METHOD = """<section class="method" id="method">
     <div class="method-text">
       <div class="section-label">BRAIDEA METHOD</div>
       <h2 class="section-title"><span class="nb">施策を増やすのではなく、</span><br><span class="nb">成果が生まれる</span><span class="nb">構造をつくる。</span></h2>
-      <p class="section-text">広告、SEO・LLMO、サイト改善、AI活用、採用。ばらばらに動きがちな施策を、事業のゴールから逆算して一本に編み上げます。戦略を描いて終わりではなく、実行に入り込み、最後は貴社のチームが自走できる状態まで伴走します。</p>
+      <p class="section-text">ブランド、広告、SEO・AI検索、サイト改善、AI活用、営業。ばらばらに動きがちな施策を、事業のゴールから逆算して一本に編み上げます。戦略を描いて終わりではなく、実行に入り込み、最後は貴社のチームが自走できる状態まで伴走します。</p>
     </div>
     <div class="method-diagram" aria-label="戦略設計、実行支援、内製化支援の3段階">
       <svg class="method-lines" viewBox="0 0 600 360" aria-hidden="true">
@@ -140,7 +140,7 @@ def top_hero():
   <div class="hero-content">
     <p class="hero-eyebrow">INTEGRATED MARKETING PARTNER</p>
     <h1><span class="nb">AI時代に、</span><br><span class="nb">選ばれ続ける</span><span class="nb">企業をつくる。</span></h1>
-    <p class="hero-lead">戦略から実行、そして内製化まで。<br>マーケティング・AI活用・採用を横断し、企業が自ら成長できる仕組みをつくります。</p>
+    <p class="hero-lead">戦略から実行、そして内製化まで。<br>ブランド・マーケティング・営業を横断し、企業が自ら成長できる仕組みをつくります。</p>
     <div class="hero-buttons">
       <a href="contact.html" class="btn-primary">マーケティングの課題を相談する</a>
       <a href="download.html" class="btn-secondary">資料ダウンロード</a>

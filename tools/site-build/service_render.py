@@ -11,7 +11,7 @@ SHORT = {
  'service-03-seo': 'SEO・AI検索対策', 'service-04-lpo': 'Webサイト・LP改善',
  'service-05-content': 'コンテンツ・オウンドメディア', 'service-06-sns': 'SNS運用',
  'service-07-email': 'メール・MA／CRM', 'service-08-inhouse': '組織づくり・内製化',
- 'service-09-recruit': '採用マーケティング', 'service-10-branding': 'ブランディング',
+ 'service-09-sales': '営業支援', 'service-10-branding': 'ブランディング',
 }
 
 def static_link(target):
@@ -103,9 +103,8 @@ def faq_jsonld(p):
         ensure_ascii=False)
 
 GROUPS = [
- ("Brand & Strategy", "ブランドと戦略 — 何の会社として選ばれるかを決め、全体を設計する", ['service-10-branding', 'service-01-marketing']),
- ("Growth", "集客と成果 — 検索・AI・広告・コンテンツ・サイトで、見つけられ選ばれる", ['service-03-seo', 'service-05-content', 'service-04-lpo', 'service-02-digital', 'service-06-sns', 'service-07-email']),
- ("Organization", "組織と採用 — 社内で回る体制と、仲間を集める仕組みをつくる", ['service-08-inhouse', 'service-09-recruit']),
+ ("Brand & Strategy", "ブランドと戦略 — 何の会社として選ばれるかを決め、全体を設計し、社内で回る体制をつくる", ['service-10-branding', 'service-01-marketing', 'service-08-inhouse']),
+ ("Growth", "集客と成果 — 検索・AI・広告・コンテンツ・サイトで見つけられ、商談と受注につなげる", ['service-03-seo', 'service-05-content', 'service-04-lpo', 'service-02-digital', 'service-06-sns', 'service-07-email', 'service-09-sales']),
 ]
 
 def render_index(link):

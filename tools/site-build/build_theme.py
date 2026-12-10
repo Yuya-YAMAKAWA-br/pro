@@ -17,7 +17,7 @@ PAGES = {
  'service-06-sns': ('sns', 'services'),
  'service-07-email': ('email-marketing', 'services'),
  'service-08-inhouse': ('inhouse', 'services'),
- 'service-09-recruit': ('recruitment-marketing', 'services'),
+ 'service-09-sales': ('sales', 'services'),
  'service-10-branding': ('branding', 'services'),
  'cases': ('cases', None),
  'case-detail': ('case-detail', 'cases'),
