@@ -138,6 +138,7 @@ def top_hero():
   <div class="hero-overlay"></div>
   <div class="hero-grid"></div>
   {BRAID}
+  <div class="hero-wordmark" aria-hidden="true">BR<span class="ai">AI</span>DEA</div>
   <div class="hero-content">
     <p class="hero-eyebrow">INTEGRATED MARKETING PARTNER</p>
     <h1><span class="nb">AI時代に、</span><br><span class="nb">選ばれ続ける</span><span class="nb">企業をつくる。</span></h1>

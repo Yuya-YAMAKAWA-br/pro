@@ -500,3 +500,10 @@ section.flow { background: var(--gray-bg); }
 .mw_wp_form_confirm .field-group .req, .mw_wp_form_confirm .field-group .opt { display: none; }
 .mw_wp_form_complete { font-size: 15px; line-height: 1.9; color: var(--navy); }
 .thanks-back { margin-top: 24px; }
+
+/* FV: 社名の中の「AI」を強調（ロゴ本体は変更しない） */
+.hero-wordmark { position: absolute; left: 50%; bottom: -0.24em; transform: translateX(-50%); z-index: 1; pointer-events: none; user-select: none;
+  font-family: var(--font-en); font-weight: 800; font-size: clamp(96px, 16vw, 260px); line-height: 1; letter-spacing: -.02em; white-space: nowrap;
+  color: rgba(255,255,255,.045); }
+.hero-wordmark .ai { color: var(--orange); opacity: .72; }
+@media (max-width: 640px) { .hero-wordmark { font-size: 27vw; bottom: -0.18em; } }
