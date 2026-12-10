@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.0' );
+define( 'BRAIDEA_VER', '1.0.1' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -22,11 +22,11 @@ function braidea_page_key() {
 		'digital' => 'service-02-digital',
 		'seo' => 'service-03-seo',
 		'lpo' => 'service-04-lpo',
-		'content' => 'service-05-content',
+		'content-marketing' => 'service-05-content',
 		'sns' => 'service-06-sns',
-		'email' => 'service-07-email',
+		'email-marketing' => 'service-07-email',
 		'inhouse' => 'service-08-inhouse',
-		'recruit' => 'service-09-recruit',
+		'recruitment-marketing' => 'service-09-recruit',
 		'cases' => 'cases',
 		'case-detail' => 'case-detail',
 		'download' => 'download',

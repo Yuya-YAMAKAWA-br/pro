@@ -475,3 +475,4 @@ section.flow { background: var(--gray-bg); }
 }
 .section-title .nb { display: inline-block; }
 @media (min-width: 641px) { .hero-braid { width: 44vw; right: 0; } }
+@media (min-width: 641px) { .hero-braid { width: 38vw; } }

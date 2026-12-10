@@ -41,7 +41,7 @@ get_header();
 <p>データドリブンなLP改善<br/>生成AIの業務導入支援</p>
 <div style="margin-top:12px;font-size:12px;color:#f97316;font-weight:600;">詳細を見る →</div>
 </a>
-<a class="overview-arm" href="<?php echo esc_url( home_url( '/services/content/' ) ); ?>" style="text-decoration:none;">
+<a class="overview-arm" href="<?php echo esc_url( home_url( '/services/content-marketing/' ) ); ?>" style="text-decoration:none;">
 <div class="arm-num">5</div>
 <h3>コンテンツマーケティング / オウンドメディア</h3>
 <p>戦略設計〜記事制作〜<br/>オウンドメディア運用</p>
@@ -53,7 +53,7 @@ get_header();
 <p>Instagram / X / LinkedIn<br/>TikTok / YouTube</p>
 <div style="margin-top:12px;font-size:12px;color:#f97316;font-weight:600;">詳細を見る →</div>
 </a>
-<a class="overview-arm" href="<?php echo esc_url( home_url( '/services/email/' ) ); ?>" style="text-decoration:none;">
+<a class="overview-arm" href="<?php echo esc_url( home_url( '/services/email-marketing/' ) ); ?>" style="text-decoration:none;">
 <div class="arm-num">7</div>
 <h3>メールマーケティング / MA・CRM</h3>
 <p>ナーチャリング設計〜MAツール<br/>導入〜商談創出の仕組み化</p>
@@ -70,7 +70,7 @@ get_header();
 <p>採用支援 — 採用戦略から母集団形成・エンプロイヤーブランディングまで</p>
 </div>
 <div class="recruit-sub-grid">
-<a class="overview-arm" href="<?php echo esc_url( home_url( '/services/recruit/' ) ); ?>" style="text-decoration:none;grid-column:1/-1;display:block;padding:24px 28px;">
+<a class="overview-arm" href="<?php echo esc_url( home_url( '/services/recruitment-marketing/' ) ); ?>" style="text-decoration:none;grid-column:1/-1;display:block;padding:24px 28px;">
 <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
 <div class="arm-num" style="flex-shrink:0;">9</div>
 <div>

@@ -13,11 +13,11 @@ PAGES = {
  'service-02-digital': ('digital', 'services'),
  'service-03-seo': ('seo', 'services'),
  'service-04-lpo': ('lpo', 'services'),
- 'service-05-content': ('content', 'services'),
+ 'service-05-content': ('content-marketing', 'services'),
  'service-06-sns': ('sns', 'services'),
- 'service-07-email': ('email', 'services'),
+ 'service-07-email': ('email-marketing', 'services'),
  'service-08-inhouse': ('inhouse', 'services'),
- 'service-09-recruit': ('recruit', 'services'),
+ 'service-09-recruit': ('recruitment-marketing', 'services'),
  'cases': ('cases', None),
  'case-detail': ('case-detail', 'cases'),
  'download': ('download', None),
@@ -105,7 +105,7 @@ open(OUT+'/functions.php','w').write(f"""<?php
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.0' );
+define( 'BRAIDEA_VER', '1.0.1' );
 
 add_action( 'after_setup_theme', function () {{
 \tadd_theme_support( 'title-tag' );
