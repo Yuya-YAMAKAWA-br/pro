@@ -157,6 +157,11 @@ for page in PAGES:
     for s in body.find_all(string=True):
         if EMO.search(s) and s.parent.name not in ('script','style'):
             s.replace_with(EMO.sub('', s))
+    # ブランド方針: データ復旧・修理などの自社事業は別ブランド扱いのため、事例から外す
+    for card in body.select('.case-card, .related-card'):
+        if '自社事業' in card.get_text(): card.decompose()
+    for s_ in body.find_all(string=re.compile('自社事業での実績も含め、')):
+        s_.replace_with(s_.replace('自社事業での実績も含め、',''))
     # inline style の色も置換
     for el in body.select('[style]'): el['style'] = recolor(el['style'])
     # 内部リンクの # を補正
