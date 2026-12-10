@@ -62,16 +62,7 @@ get_header();
 </tr>
 <tr>
 <th>事業内容</th>
-<td>
-          ・総合マーケティング伴走支援<br/>
-          ・デジタル集客（運用型広告 / リスティング広告 / SNS広告）<br/>
-          ・サイト改善（LLMO / SEO / コンテンツマーケティング）<br/>
-          ・LPO / UI・UXデザイン / アクセス解析 / 生成AI導入支援
-        </td>
-</tr>
-<tr>
-<th>主要取引先</th>
-<td>※ 掲載可能な企業名を記載予定</td>
+<td>・ブランディング、マーケティング戦略の伴走支援<br/>・SEO・AI検索対策、コンテンツ・オウンドメディア<br/>・Webサイト・LP改善、運用型広告、SNS、メール・MA<br/>・営業支援、マーケティング組織の内製化支援</td>
 </tr>
 <tr>
 <th>URL</th>
@@ -81,8 +72,7 @@ get_header();
 </div>
 </section>
 <section class="section ceo-section">
-<div class="ceo-inner">
-<div class="ceo-photo">代表者写真<br/>（差し替え予定）</div>
+<div class="ceo-inner" style="grid-template-columns:1fr;max-width:760px">
 <div>
 <div class="ceo-title">代表取締役</div>
 <p class="ceo-name">山川 祐矢</p>
@@ -144,10 +134,7 @@ get_header();
 <div class="section-label">ACCESS</div>
 <h2 class="section-title">アクセス</h2>
 <div class="map-grid">
-<div class="map-placeholder">
-        Google マップ埋め込みエリア<br/>
-        （実装時に差し替え）
-      </div>
+<div class="map-embed" style="border-radius:12px;overflow:hidden;min-height:320px"><iframe height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%B0%8F%E8%88%9F%E7%94%BA8-6&amp;output=embed" style="border:0;display:block" title="株式会社ブレイディアの地図" width="100%"></iframe></div>
 <div class="map-info">
 <h3>株式会社ブレイディア</h3>
 <div class="map-info-item">
@@ -158,20 +145,13 @@ get_header();
 </div>
 </div>
 <div class="map-info-item">
-<div class="map-info-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><rect height="14" rx="3" width="14" x="5" y="3"></rect><path d="M5 11h14M9 21l-2-4M15 21l2-4"></path><circle cx="9" cy="14" r=".5"></circle><circle cx="15" cy="14" r=".5"></circle></svg></span></div>
-<div>
-<h4>最寄り駅</h4>
-<p>東京メトロ 日本橋駅 徒歩○分<br/>※ 実際の経路に差し替えてください</p>
-</div>
-</div>
-<div class="map-info-item">
 <div class="map-info-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></span></div>
 <div>
 <h4>お問い合わせ</h4>
 <p>フォームよりご連絡ください</p>
 </div>
 </div>
-<a class="btn-map" href="#contact">お問い合わせフォームへ</a>
+<a class="btn-map" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">お問い合わせフォームへ</a>
 </div>
 </div>
 </div>
@@ -180,8 +160,8 @@ get_header();
 <h2>BRAIDEAと一緒に、事業成長を加速しませんか</h2>
 <p>まずは無料でご相談ください。</p>
 <div class="cta-buttons">
-<a class="btn-white" href="#">お問い合わせ</a>
-<a class="btn-ghost" href="#">資料ダウンロード</a>
+<a class="btn-white" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">お問い合わせ</a>
+<a class="btn-ghost" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料ダウンロード</a>
 </div>
 </div>
 

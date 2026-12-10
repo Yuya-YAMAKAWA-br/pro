@@ -245,6 +245,37 @@ for page in PAGES:
                 if tags:
                     for sp in tags.find_all('span'):
                         if sp.get_text()=='コンテンツマーケ': sp.string='オウンドメディア構築'
+    if page=='download':
+        # 資料は未作成のため、公開時は「準備中」表示にする（2026-12-11）
+        hero = body.select_one('.page-hero p')
+        if hero:
+            hero.clear(); hero.append(BeautifulSoup('マーケティング担当者・事業責任者に向けた実践資料を準備しています。<br/>公開まで、ご相談はお問い合わせフォームから承ります。','html.parser'))
+        wp = body.select_one('section.wp-section')
+        if wp:
+            wp.replace_with(BeautifulSoup('<section class="section"><div class="section-inner" style="max-width:720px;text-align:center"><div class="section-label">COMING SOON</div><h2 class="section-title">資料は準備中です</h2><p>SEO・AI検索対策、運用型広告、ブランディングなどのテーマで、実務にすぐ使える資料を順次公開します。資料の公開前でも、課題に合わせたご説明が可能です。</p></div></section>','html.parser'))
+        for a in body.select('.bottom-cta a.btn-dark'):
+            a['href']='contact.html'
+        for h in body.select('.bottom-cta h2'):
+            h.string='資料の公開前でも、ご相談いただけます'
+    if page=='company':
+        for tr in body.select('tr'):
+            th = tr.select_one('th')
+            if not th: continue
+            if th.get_text(strip=True)=='主要取引先': tr.decompose()
+            elif th.get_text(strip=True)=='事業内容':
+                td = tr.select_one('td'); td.clear()
+                td.append(BeautifulSoup('・ブランディング、マーケティング戦略の伴走支援<br/>・SEO・AI検索対策、コンテンツ・オウンドメディア<br/>・Webサイト・LP改善、運用型広告、SNS、メール・MA<br/>・営業支援、マーケティング組織の内製化支援','html.parser'))
+        ph = body.select_one('.ceo-photo')
+        if ph:
+            inner = ph.parent; ph.decompose()
+            inner['style'] = 'grid-template-columns:1fr;max-width:760px'
+        mp = body.select_one('.map-placeholder')
+        if mp:
+            mp.replace_with(BeautifulSoup('<div class="map-embed" style="border-radius:12px;overflow:hidden;min-height:320px"><iframe title="株式会社ブレイディアの地図" src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%B0%8F%E8%88%9F%E7%94%BA8-6&amp;output=embed" width="100%" height="360" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>','html.parser'))
+        for item in body.select('.map-info-item'):
+            h4 = item.select_one('h4')
+            if h4 and h4.get_text(strip=True)=='最寄り駅': item.decompose()
+        for a in body.select('a.btn-map'): a['href']='contact.html'
     if page=='contact':
         grp = body.select_one('.checkbox-item')
         if grp:
@@ -259,6 +290,8 @@ for page in PAGES:
     for a in body.find_all('a', href=True):
         if a['href'] in ('#contact','#cta') and not body.select_one(a['href']): a['href']='contact.html'
         if a['href']=='#' and 'プライバシー' in a.get_text(): a['href']='privacy.html'
+        if a['href']=='#' and ('問い合わせ' in a.get_text() or '相談' in a.get_text()): a['href']='contact.html'
+        if a['href']=='#' and '資料' in a.get_text(): a['href']='download.html'
     body.append(BeautifulSoup('<script src="assets/js/main.js" defer></script>','html.parser'))
     html = '<!DOCTYPE html>\n<html lang="ja">\n' + head + '\n' + str(body) + '\n</html>\n'
     open(os.path.join(OUT, page+'.html'),'w',encoding='utf-8').write(html)
