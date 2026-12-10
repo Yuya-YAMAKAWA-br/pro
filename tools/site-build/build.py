@@ -6,12 +6,10 @@ from icons import svg, for_emoji, CHANNEL
 SRC = sys.argv[1]; OUT = sys.argv[2]
 PAGES = ['index','services','service-01-marketing','service-02-digital','service-03-seo','service-04-lpo',
  'service-05-content','service-06-sns','service-07-email','service-08-inhouse','service-09-recruit',
- 'cases','case-detail','download','company','contact']
+ 'service-10-branding','cases','case-detail','download','company','contact']
 NOINDEX = {'cases','case-detail'}   # 実績非表示の方針のため、事例データ確定まで検索除外
-SERVICES = [('service-01-marketing','総合マーケティング伴走'),('service-02-digital','デジタル集客'),
- ('service-03-seo','サイト改善（LLMO/SEO）'),('service-04-lpo','LPO / UI・UX / 解析 / AI導入'),
- ('service-05-content','コンテンツマーケティング'),('service-06-sns','SNS運用'),
- ('service-07-email','メール / MA・CRM'),('service-08-inhouse','インハウス化支援'),('service-09-recruit','採用支援')]
+from service_render import BY_KEY, SHORT, render as render_service, render_index, static_link
+SERVICES = [(k, SHORT[k]) for k in ['service-10-branding','service-01-marketing','service-03-seo','service-05-content','service-04-lpo','service-02-digital','service-06-sns','service-07-email','service-08-inhouse','service-09-recruit']]
 DESC = {
  'index':'BRAIDEA（ブレイディア）は、戦略立案から広告運用・サイト改善・生成AI導入まで、成果にコミットする伴走型マーケティング支援会社です。',
 }
@@ -51,7 +49,7 @@ def footer():
     svc=''.join(f'<li><a href="{s}.html">{t}</a></li>' for s,t in SERVICES)
     return ('<footer class="site-footer"><div class="footer-inner">'
      f'<div class="footer-brand"><a href="index.html" class="logo">{LOGO_MARK}<span>BRAIDEA</span></a>'
-     '<p>AI時代に、選ばれ続ける企業をつくる。<br>戦略から実行、内製化まで伴走するマーケティング・採用支援。</p></div>'
+     '<p>AI時代に、選ばれ続ける企業をつくる。<br>ブランディングとマーケティングを、戦略から実行・内製化まで伴走します。</p></div>'
      f'<div class="footer-col"><h3>SERVICES</h3><ul>{svc}</ul></div>'
      '<div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div>'
      '<div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>'
@@ -158,7 +156,8 @@ os.makedirs(os.path.join(OUT,'assets/css'), exist_ok=True)
 open(os.path.join(OUT,'assets/css/base.css'),'w').write('/* ワイヤーフレーム由来のレイアウト（配色は新デザインに置換済み） */\n'+base_css)
 
 for page in PAGES:
-    raw = open(os.path.join(SRC, page+'.html'), encoding='utf-8').read()
+    src_page = 'service-01-marketing' if page in BY_KEY else page   # サービスページは共通の枠を使い、本文は content/service_pages.py から生成
+    raw = open(os.path.join(SRC, src_page+'.html'), encoding='utf-8').read()
     # 壊れたコメント(実績数値)の残骸を除去: <!-- 実績...--> の直後に残る number-item 群を numbers-bar ごと消す
     raw = re.sub(r'<!-- NUMBERS BAR -->.*?(?=<!-- CHALLENGES|<section)', '', raw, flags=re.S)
     soup = BeautifulSoup(raw, 'html.parser')
@@ -171,11 +170,12 @@ for page in PAGES:
     m = re.match(r'BRAIDEA - (.*)', t)
     if m: t = f'{m.group(1)} | BRAIDEA'
     if page=='index': t='BRAIDEA（ブレイディア）| AI時代に、選ばれ続ける企業をつくる。'
+    if page in BY_KEY: t=f"{BY_KEY[page]['title']} | BRAIDEA"
     page_css = '\n'.join(recolor(s.get_text()) for s in soup.head.find_all('style'))
     if page=='index':
         page_css = re.sub(r'\.hero[^{]*\{[^}]*\}', '', page_css)  # 新ヒーローに置換
     lead = soup.select_one('.page-hero .lead, .page-hero p.sub, .hero-content p')
-    desc = DESC.get(page) or (re.sub(r'\s+','',lead.get_text())[:120] if lead else 'BRAIDEAの伴走型マーケティング支援。')
+    desc = (BY_KEY[page]['lead'][:120] if page in BY_KEY else None) or DESC.get(page) or (re.sub(r'\s+','',lead.get_text())[:120] if lead else 'BRAIDEAの伴走型マーケティング支援。')
     head = f'''<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -206,6 +206,13 @@ for page in PAGES:
         if probs:
             probs.replace_with(BeautifulSoup(CHALLENGES + METHOD,'html.parser'))
         body['class'] = (body.get('class') or []) + ['is-top']
+    if page in BY_KEY or page=='services':
+        hdr = body.find('header'); ftr = body.find('footer')
+        for el in list(hdr.find_next_siblings()):
+            if el is ftr: break
+            el.extract()
+        new = render_service(BY_KEY[page], static_link, OWN_MEDIA) if page in BY_KEY else render_index(static_link)
+        hdr.insert_after(BeautifulSoup(new,'html.parser'))
     # 絵文字アイコンを線アイコンへ
     for el in body.select('[class*="icon"]'):
         cls = ' '.join(el.get('class', []))
@@ -228,7 +235,7 @@ for page in PAGES:
     for s_ in body.find_all(string=re.compile('自社事業での実績も含め、')):
         s_.replace_with(s_.replace('自社事業での実績も含め、',''))
     # オウンドメディア構築の訴求（自社運営メディアを実例として見せる）
-    if page=='service-05-content':
+    if page=='service-05-content' and page not in BY_KEY:
         wd = next((sec for sec in body.find_all('section') if 'WHAT WE DO' in sec.get_text()), None)
         if wd: wd.insert_after(BeautifulSoup(OWN_MEDIA,'html.parser'))
     if page=='index':

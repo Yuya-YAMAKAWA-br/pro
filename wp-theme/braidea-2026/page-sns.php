@@ -4,112 +4,65 @@
  */
 get_header();
 ?>
-
+<?php if ( braidea_use_page_body() ) : the_content(); else : ?>
 
 <div class="page-hero">
-<p class="breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">TOP</a> &gt; <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">サービス</a> &gt; SNS運用・アカウント運用</p>
+<p class="breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">TOP</a> &gt; <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">サービス</a> &gt; SNS運用</p>
 <div class="service-tag">SERVICE 06</div>
-<h1>SNS運用<br/>/ アカウント運用</h1>
-<p class="sub">Instagram / X / LinkedIn / TikTok / YouTube</p>
-<p class="lead">「投稿を続けているのにフォロワーが増えない」「運用工数がかかりすぎる」——<br/>
-  各プラットフォームの特性を理解した専門チームが、<br/>戦略設計から投稿制作・運用代行・効果測定まで一気通貫で対応します。</p>
+<h1>SNS運用支援</h1>
+<p class="lead">SNS運用支援では、Instagram・X・Facebook・LinkedIn・TikTokなどのアカウントを、目的に合わせて設計・運用・分析します。BRAIDEAは、フォロワー数を増やすこと自体ではなく、ブランドの理解と、問い合わせや採用などの成果につながる運用を目指します。</p>
 <div class="hero-cta-wrap">
-<a class="btn-primary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">無料相談を申し込む</a>
-<a class="btn-outline" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料をダウンロード</a>
+<a class="btn-primary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">この内容で相談する</a>
+<a class="btn-outline" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料ダウンロード</a>
 </div>
 </div>
-<div class="num-label">運用アカウント数</div>
-<div class="num-item"><div class="num-value">4.8<span>%</span></div><div class="num-label">平均エンゲージメント率</div></div>
-<div class="num-item"><div class="num-value">2.4<span>倍</span></div><div class="num-label">平均フォロワー増加率（6ヶ月）</div></div>
-<div class="num-item"><div class="num-value">95<span>%</span></div><div class="num-label">継続契約率</div></div>
-<section class="section challenges">
-<div class="section-inner">
+<section class="section challenges"><div class="section-inner">
 <div class="section-label">CHALLENGES</div>
-<h2 class="section-title">こんな課題を抱えていませんか？</h2>
-<div class="challenge-grid">
-<div class="challenge-card"><h3>投稿しても反応がもらえない</h3><p>定期的に投稿しているがいいね・コメントが増えず、ブランド認知につながっていない。</p></div>
-<div class="challenge-card"><h3>SNS運用に時間をとられすぎる</h3><p>担当者が投稿ネタを考えるだけで精一杯で、他の業務を圧迫している。</p></div>
-<div class="challenge-card"><h3>どのSNSを使えばいいかわからない</h3><p>Instagram・X・LinkedInなど複数のSNSが乱立しており、自社に合うプラットフォームを選べていない。</p></div>
-<div class="challenge-card"><h3>フォロワーは増えても売上につながらない</h3><p>数字は伸びているが、問い合わせや購買への導線が設計できていない。</p></div>
-<div class="challenge-card"><h3>コンテンツの品質が安定しない</h3><p>担当者によって投稿のトーン・クオリティにばらつきがあり、ブランドイメージが統一されていない。</p></div>
-<div class="challenge-card"><h3>効果測定の方法がわからない</h3><p>何をKPIに設定し、どう改善すればいいか判断できない。</p></div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="section-inner">
-<div class="section-label">PLATFORMS</div>
-<h2 class="section-title">対応プラットフォーム</h2>
-<div class="channels-grid">
-<div class="channel-card"><div class="channel-icon"><span class="channel-abbr">IG</span></div><div class="channel-tag">BtoC / BtoB</div><h3>Instagram</h3><p>ビジュアル訴求・ブランディング・採用。リールを活用したリーチ拡大も対応。</p></div>
-<div class="channel-card"><div class="channel-icon"><span class="channel-abbr">X</span></div><div class="channel-tag">BtoB / 情報発信</div><h3>X（旧Twitter）</h3><p>リアルタイム性・拡散力を活用した認知拡大とオピニオンリーダー戦略。</p></div>
-<div class="channel-card"><div class="channel-icon"><span class="channel-abbr">in</span></div><div class="channel-tag">BtoB 特化</div><h3>LinkedIn</h3><p>法人リード獲得・採用ブランディング・業界内での思想的リーダーシップ確立。</p></div>
-<div class="channel-card"><div class="channel-icon"><span class="channel-abbr">TT</span></div><div class="channel-tag">BtoC / 若年層</div><h3>TikTok</h3><p>ショートムービーによる認知獲得。若年層へのリーチとバイラル施策を実施。</p></div>
-<div class="channel-card"><div class="channel-icon"><span class="channel-abbr">YT</span></div><div class="channel-tag">ロングコンテンツ</div><h3>YouTube</h3><p>ハウツー・事例・インタビュー動画による長期的な信頼構築とSEO効果。</p></div>
-<div class="channel-card"><div class="channel-icon"><span class="channel-abbr">FB</span></div><div class="channel-tag">地域 / コミュニティ</div><h3>Facebook</h3><p>地域ビジネス・コミュニティ運営・イベント告知に活用。広告との連携も対応。</p></div>
-</div>
-</div>
-</section>
-<section class="section" style="background:#F4F6F9;">
-<div class="section-inner">
+<h2 class="section-title">こんな状態になっていませんか</h2>
+<p class="section-text">SNSは続けることが難しく、目的があいまいなまま投稿が義務になってしまいがちです。</p>
+<div class="challenge-grid"><div class="challenge-card"><h3>投稿しても反応がない</h3><p>何を投稿すれば見てもらえるのか分からない。</p></div><div class="challenge-card"><h3>運用の目的が決まっていない</h3><p>認知、集客、採用、ファンづくりのどれを狙うのかが社内で揃っていない。</p></div><div class="challenge-card"><h3>担当者の負担が大きい</h3><p>企画から投稿、返信まで一人で抱え、続かない。</p></div><div class="challenge-card"><h3>成果の測り方が分からない</h3><p>いいねやフォロワー数以外に、何を見て判断すればいいか分からない。</p></div></div>
+</div></section>
+<section class="section"><div class="section-inner">
 <div class="section-label">WHAT WE DO</div>
+<h2 class="section-title">BRAIDEAのSNS運用支援とは</h2>
+<div class="what-grid"><div class="what-text"><p>最初に、SNSで何を達成するかと、どのプラットフォームの誰に届けるかを決めます。そのうえで、ブランドとして一貫した発信の軸と、投稿の型、運用の体制をつくります。</p><p>運用中は、反応の数字に加えて、サイトへの流入、問い合わせ、採用応募など事業の成果との関係を確認しながら改善します。</p></div>
+<div class="what-visual"><h4>進め方の全体像</h4><div class="cycle"><div class="cycle-item"><div class="cycle-num">1</div><span>目的とターゲットの設計</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">2</div><span>発信の軸と投稿の型づくり</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">3</div><span>制作・投稿・コミュニケーション</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">4</div><span>分析とレポート</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">5</div><span>改善と次の企画</span></div></div></div></div>
+</div></section>
+<section class="section section-alt"><div class="section-inner">
+<div class="section-label">SCOPE OF SUPPORT</div>
 <h2 class="section-title">支援内容</h2>
-<div class="scope-list">
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span></div><div><h4>SNS戦略設計・プラットフォーム選定</h4><p>目的・ターゲット・競合分析をもとに、最適なSNS戦略と注力プラットフォームを選定。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg></span></div><div><h4>投稿企画・クリエイティブ制作</h4><p>テキスト・画像・動画・リールの制作代行。ブランドトーンに合ったコンテンツを量産。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span></div><div><h4>投稿スケジュール管理・運用代行</h4><p>最適な投稿タイミングを設定し、承認フローを含めた運用を完全代行。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg></span></div><div><h4>コメント・DM対応ガイドライン設計</h4><p>エンゲージメント向上のためのリプライ・コメント対応方針の策定と支援。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg></span></div><div><h4>インサイト分析・月次レポート</h4><p>リーチ・エンゲージメント・フォロワー推移を分析し、改善提案を月次で提供。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg></span></div><div><h4>インハウス移行・社内育成支援</h4><p>社内担当者へのSNS運用ノウハウ移転・マニュアル整備・トレーニングも対応。</p></div></div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="section-inner">
-<div class="section-label">WHY BRAIDEA</div>
-<h2 class="section-title">BRAIDEAが選ばれる6つの理由</h2>
-<div class="features-grid">
-<div class="feature-card"><div class="feature-num">POINT 01</div><h3>プラットフォーム別の専門知識</h3><p>各SNSのアルゴリズム・文化・最適フォーマットを理解した担当者が対応します。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 02</div><h3>広告との一体設計</h3><p>オーガニック運用とSNS広告を連携し、認知→エンゲージ→獲得の流れを設計。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 03</div><h3>ブランドトーンの一貫性</h3><p>ブランドガイドラインを基にトーン・スタイルを統一し、世界観を損なわない運用を実施。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 04</div><h3>コンテンツ制作の内製化支援</h3><p>動画・画像制作は内製チームで対応。スピーディかつ低コストでコンテンツを量産できます。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 05</div><h3>KPIを明確にした運用</h3><p>フォロワー数だけでなく、リンククリック・サイト流入・リード数を指標に設定します。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 06</div><h3>BtoBのSNS支援実績</h3><p>LinkedInやX（Twitter）を活用したBtoB向けの思想的リーダーシップ戦略にも対応。</p></div>
-</div>
-</div>
-</section>
-<section class="section" style="background:#F4F6F9;">
-<div class="section-inner">
+<div class="scope-list"><div class="scope-item"><div class="scope-check"></div><div><h4>SNS戦略・アカウント設計</h4><p>目的、ターゲット、プラットフォーム、発信の軸を決めます。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>投稿の企画・制作</h4><p>画像・動画・文章を、ブランドのトーンに合わせて制作します。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>運用代行</h4><p>投稿、コメントやメッセージへの対応を代行します。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>SNS広告との連携</h4><p>反応の良い投稿を広告で広げ、認知と獲得を伸ばします。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>分析とレポート</h4><p>数字の変化と事業の成果への影響をまとめ、次の打ち手を提案します。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>社内運用への移行</h4><p>投稿の型と手順を整え、社内で運用できるよう引き継ぎます。</p></div></div></div>
+</div></section>
+<section class="section features"><div class="section-inner">
+<div class="section-label">OUR APPROACH</div>
+<h2 class="section-title">BRAIDEAの進め方</h2>
+<div class="features-grid features-3"><div class="feature-card"><div class="approach-num">01</div><h3>ブランドとして一貫させる</h3><p>投稿ごとの思いつきではなく、伝えたいことの軸を決めてから発信します。</p></div><div class="feature-card"><div class="approach-num">02</div><h3>事業の成果で見る</h3><p>SNSの数字だけでなく、サイト流入や問い合わせ、応募への影響を確認します。</p></div><div class="feature-card"><div class="approach-num">03</div><h3>無理なく続く体制</h3><p>担当者一人に負担が集中しないよう、型と役割分担をつくります。</p></div></div>
+</div></section>
+<section class="section"><div class="section-inner">
 <div class="section-label">FLOW</div>
-<h2 class="section-title">支援の流れ</h2>
-<div class="flow-steps">
-<div class="flow-step"><div class="flow-num">1</div><h4>現状診断・戦略設計</h4><p>既存アカウントの診断、競合調査、KPI設定、プラットフォーム選定を実施。</p></div>
-<div class="flow-step"><div class="flow-num">2</div><h4>運用方針・コンテンツプラン策定</h4><p>投稿テーマ・トーン・頻度・クリエイティブの方向性を定義し、月次プランを作成。</p></div>
-<div class="flow-step"><div class="flow-num">3</div><h4>制作・投稿・運用</h4><p>コンテンツを制作→承認→投稿→エンゲージメント対応まで一貫して代行。</p></div>
-<div class="flow-step"><div class="flow-num">4</div><h4>分析・改善・レポーティング</h4><p>月次でインサイトを分析し、改善施策と翌月のコンテンツ方針を提案。</p></div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="section-inner">
+<h2 class="section-title">ご支援の流れ</h2>
+<div class="flow-steps"><div class="flow-step"><div class="flow-step-num">1</div><h4>無料相談・ヒアリング</h4><p>事業の目標、いまの課題、社内の体制を伺います。オンラインで30〜60分です。</p></div><div class="flow-step"><div class="flow-step-num">2</div><h4>現状の診断</h4><p>サイト・データ・競合・これまでの施策を確認し、伸びしろと優先順位を整理します。</p></div><div class="flow-step"><div class="flow-step-num">3</div><h4>支援内容のご提案</h4><p>目標から逆算した進め方、体制、費用をご提案します。</p></div><div class="flow-step"><div class="flow-step-num">4</div><h4>実行と定例での改善</h4><p>定例ミーティングとレポートで、結果を見ながら次の打ち手を決めていきます。</p></div></div>
+<div class="price-box"><div class="price-label">料金の目安</div><p>運用する媒体と投稿頻度、制作の範囲によって変わるため、個別にお見積りします。</p></div>
+</div></section>
+<section class="section faq"><div class="section-inner">
 <div class="section-label">FAQ</div>
-<h2 class="section-title">よくあるご質問</h2>
-<div class="faq-list">
-<div class="faq-item"><div class="faq-q">何投稿/月から対応できますか？</div><div class="faq-a">最低週2〜3投稿（月8〜12投稿）から対応しています。プラットフォームごとの推奨頻度に合わせてプランをご提案します。</div></div>
-<div class="faq-item"><div class="faq-q">投稿の承認フローはどうなりますか？</div><div class="faq-a">毎月の投稿カレンダーを事前にご共有し、クライアント様の承認後に公開する体制を取っています。修正回数に制限は設けていません。</div></div>
-<div class="faq-item"><div class="faq-q">BtoB企業でもSNS運用は効果がありますか？</div><div class="faq-a">はい。LinkedInやX（Twitter）ではBtoBの認知拡大・採用ブランディング・リード獲得に実績があります。業種・目的に合わせた戦略を設計します。</div></div>
-<div class="faq-item"><div class="faq-q">SNS広告との併用は可能ですか？</div><div class="faq-a">可能です。オーガニック運用とSNS広告（META・LinkedIn等）を連携させた統合的な支援プランもご用意しています。</div></div>
-</div>
-</div>
-</section>
-<section class="bottom-cta">
-<h2>SNSを「資産」に変えませんか。</h2>
-<p>まずは貴社のアカウントを無料で診断します。</p>
+<h2 class="section-title">よくある質問</h2>
+<div class="faq-list"><div class="faq-item"><div class="faq-q">どのSNSから始めるべきですか？</div><div class="faq-a">届けたい相手がどこにいるかで決めます。BtoBならLinkedInやX、採用ならInstagramやX、消費者向けの商品ならInstagramやTikTokが候補になることが多いです。</div></div><div class="faq-item"><div class="faq-q">投稿だけ、分析だけといった一部の依頼もできますか？</div><div class="faq-a">できます。戦略の設計だけ、制作だけなど、社内の体制に合わせて範囲を決められます。</div></div><div class="faq-item"><div class="faq-q">炎上が心配です。</div><div class="faq-a">投稿前の確認の流れと、問題が起きたときの対応手順を最初に決めておきます。</div></div><div class="faq-item"><div class="faq-q">どのくらいで成果が出ますか？</div><div class="faq-a">アカウントの状況によりますが、発信の軸と投稿の型を固めて3〜6か月運用し、反応を見ながら調整していくのが一般的です。</div></div></div>
+</div></section>
+<section class="section section-alt related-services"><div class="section-inner">
+<div class="section-label">RELATED</div>
+<h2 class="section-title">あわせて検討されることが多い支援</h2>
+<div class="related-grid"><a class="related-service" href="<?php echo esc_url( home_url( '/services/branding/' ) ); ?>"><span class="related-tag">SERVICE 10</span><strong>ブランディング</strong><span class="related-arrow">→</span></a><a class="related-service" href="<?php echo esc_url( home_url( '/services/digital/' ) ); ?>"><span class="related-tag">SERVICE 02</span><strong>運用型広告</strong><span class="related-arrow">→</span></a><a class="related-service" href="<?php echo esc_url( home_url( '/services/recruitment-marketing/' ) ); ?>"><span class="related-tag">SERVICE 09</span><strong>採用マーケティング</strong><span class="related-arrow">→</span></a></div>
+</div></section>
+<div class="cta-block" id="cta">
+<h2>まずは無料でご相談ください</h2>
+<p>施策が決まっていない段階でも構いません。現状の整理からお手伝いします。</p>
 <div class="cta-buttons">
 <a class="btn-white" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">無料相談を申し込む</a>
-<a class="btn-outline-white" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料をダウンロード</a>
+<a class="btn-ghost" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料ダウンロード</a>
 </div>
-</section>
+</div>
 
 
+<?php endif; ?>
 <?php get_footer();

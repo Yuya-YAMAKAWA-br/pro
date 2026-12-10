@@ -507,3 +507,24 @@ section.flow { background: var(--gray-bg); }
   color: rgba(255,255,255,.045); }
 .hero-wordmark .ai { color: var(--orange); opacity: .72; }
 @media (max-width: 640px) { .hero-wordmark { font-size: 27vw; bottom: -0.18em; } }
+
+/* サービスページ本文（2026） */
+.section-alt { background: var(--gray, #F4F6F9); }
+.features-grid.features-3 { grid-template-columns: repeat(3, 1fr); }
+.approach-num { font-family: var(--font-en); font-weight: 800; font-size: 14px; letter-spacing: .12em; color: var(--orange); margin-bottom: 14px; }
+.price-box { margin-top: 40px; padding: 24px 28px; border-left: 4px solid var(--orange); background: #fff; border-radius: var(--radius); box-shadow: 0 1px 0 #E2E8F0, 0 0 0 1px #E2E8F0; }
+.price-label { font-family: var(--font-en), sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue); margin-bottom: 6px; }
+.price-box p { margin: 0; color: var(--navy); line-height: 1.9; }
+.related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.related-service { display: flex; flex-direction: column; gap: 6px; padding: 24px; background: #fff; border-radius: var(--radius-lg); border: 1px solid #E2E8F0; color: var(--navy); text-decoration: none; position: relative; transition: border-color .2s, transform .2s; }
+.related-service:hover { border-color: var(--blue); transform: translateY(-2px); }
+.related-tag { font-family: var(--font-en); font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue); }
+.related-service strong { font-size: 16px; }
+.related-arrow { position: absolute; right: 20px; bottom: 20px; color: var(--orange); }
+.page-hero .lead { max-width: 820px; margin-left: auto; margin-right: auto; text-align: left; line-height: 2; }
+.overview-arm { text-decoration: none; }
+.arm-more { margin-top: 12px; font-size: 12px; color: var(--orange); font-weight: 700; }
+@media (max-width: 900px) { .features-grid.features-3, .related-grid { grid-template-columns: 1fr; } }
+.challenges .challenge-grid { grid-template-columns: repeat(2, 1fr); }
+.features-3 .feature-card { text-align: left; }
+@media (max-width: 900px) { .challenges .challenge-grid { grid-template-columns: 1fr; } }

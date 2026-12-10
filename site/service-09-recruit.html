@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>採用コンサルティング / 採用マーケティング | BRAIDEA</title>
-<meta name="description" content="採用戦略立案/採用代行（RPO）/採用マーケティング/エンプロイヤーブランディング">
+<title>採用マーケティング支援 | BRAIDEA</title>
+<meta name="description" content="採用マーケティング支援とは、マーケティングとブランディングの考え方を採用に応用し、求める人に自社を知ってもらい、選んでもらうための仕組みをつくる支援です。BRAIDEAは、採用サイトや求人原稿、スカウト、SNSまでを、一貫した採用ブランドと">
 
-<meta property="og:title" content="採用コンサルティング / 採用マーケティング | BRAIDEA">
-<meta property="og:description" content="採用戦略立案/採用代行（RPO）/採用マーケティング/エンプロイヤーブランディング">
+<meta property="og:title" content="採用マーケティング支援 | BRAIDEA">
+<meta property="og:description" content="採用マーケティング支援とは、マーケティングとブランディングの考え方を採用に応用し、求める人に自社を知ってもらい、選んでもらうための仕組みをつくる支援です。BRAIDEAは、採用サイトや求人原稿、スカウト、SNSまでを、一貫した採用ブランドと">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#151E32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,10 +16,111 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <style>
 
-    .flow-steps { grid-template-columns: repeat(5, 1fr); }
-    @media (max-width: 1000px) {
-      .flow-steps { grid-template-columns: repeat(3, 1fr); }
-      .flow-step:nth-child(3)::after { display: none; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {  color: #1E293B; background: #fff; line-height: 1.8; }
+    .wf-note { background: #FFFDE7; border: 2px dashed #FFC107; padding: 12px 24px; font-size: 13px; color: #795548; text-align: center; position: sticky; top: 0; z-index: 9999; }
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 16px 48px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E2E8F0; margin-top: 38px; }
+    .logo { font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #151E32; text-decoration: none; }
+    nav a { margin-left: 28px; text-decoration: none; color: #475569; font-size: 14px; font-weight: 500; }
+    .nav-cta { background: #151E32; color: #fff !important; padding: 10px 22px; border-radius: 6px; font-weight: 600; }
+
+    /* HERO */
+    .page-hero { padding: 160px 48px 100px; background: linear-gradient(160deg, #F4F6F9 0%, #fff 100%); border-bottom: 1px solid #E2E8F0; }
+    .page-hero .breadcrumb { font-size: 13px; color: #94A3B8; margin-bottom: 20px; }
+    .page-hero .breadcrumb a { color: #94A3B8; text-decoration: none; }
+    .page-hero .service-tag { display: inline-block; background: #151E32; color: #fff; font-size: 11px; letter-spacing: 3px; padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; }
+    .page-hero h1 { font-size: 42px; font-weight: 700; color: #151E32; margin-bottom: 24px; line-height: 1.3; }
+    .page-hero .lead { font-size: 18px; color: #475569; max-width: 700px; line-height: 1.9; margin-bottom: 40px; }
+    .hero-cta-wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { display: inline-block; background: #151E32; color: #fff; padding: 16px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+    .btn-outline { display: inline-block; border: 2px solid #151E32; color: #151E32; padding: 14px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+
+    /* NUMBERS BAR */
+    .numbers-bar { background: #151E32; padding: 40px 48px; display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; }
+    .number-item { text-align: center; color: #fff; }
+    .number-item .num { font-size: 40px; font-weight: 700; background: linear-gradient(135deg, #345B8C, #345B8C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; }
+    .number-item .label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+    /* SECTION COMMON */
+    .section { padding: 100px 48px; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #f97316; margin-bottom: 12px; font-weight: 600; }
+    .section-title { font-size: 32px; font-weight: 700; color: #151E32; margin-bottom: 16px; line-height: 1.4; }
+    .section-text { font-size: 16px; color: #475569; line-height: 1.9; }
+
+    /* CHALLENGES */
+    .challenges { background: #F4F6F9; }
+    .challenge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .challenge-card { background: #fff; border-radius: 12px; padding: 32px 24px; border-left: 4px solid #151E32; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .challenge-card h3 { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 12px; line-height: 1.5; }
+    .challenge-card p { font-size: 13px; color: #64748B; line-height: 1.7; }
+
+    /* WHAT WE DO */
+    .what-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 60px; align-items: start; }
+    .what-text p { font-size: 16px; color: #475569; line-height: 1.9; margin-bottom: 20px; }
+    .what-visual { background: #F4F6F9; border-radius: 16px; padding: 40px; }
+    .what-visual h4 { font-size: 14px; font-weight: 700; color: #151E32; margin-bottom: 20px; letter-spacing: 1px; }
+    .cycle { display: flex; flex-direction: column; gap: 0; }
+    .cycle-item { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #fff; border-radius: 8px; margin-bottom: 4px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .cycle-num { width: 32px; height: 32px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .cycle-item span { font-size: 14px; font-weight: 600; color: #151E32; }
+    .cycle-arrow { text-align: center; color: #ccc; font-size: 20px; padding: 2px 0; }
+
+    /* FEATURES */
+    .features { background: #F4F6F9; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .feature-card { background: #fff; border-radius: 12px; padding: 36px 28px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .feature-icon { font-size: 36px; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 16px; font-weight: 700; color: #151E32; margin-bottom: 12px; }
+    .feature-card p { font-size: 14px; color: #475569; line-height: 1.7; }
+
+    /* SCOPE */
+    .scope-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+    .scope-item { display: flex; align-items: flex-start; gap: 14px; padding: 24px; background: #F4F6F9; border-radius: 10px; }
+    .scope-check { width: 24px; height: 24px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+    .scope-item h4 { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 6px; }
+    .scope-item p { font-size: 13px; color: #64748B; line-height: 1.6; }
+
+    /* FLOW */
+    .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; position: relative; }
+    .flow-step { background: #F4F6F9; border-radius: 12px; padding: 28px 20px; text-align: center; position: relative; }
+    .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: #ccc; font-size: 20px; z-index: 1; }
+    .flow-step-num { width: 40px; height: 40px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; margin: 0 auto 16px; }
+    .flow-step h4 { font-size: 14px; font-weight: 700; color: #151E32; margin-bottom: 8px; }
+    .flow-step p { font-size: 12px; color: #64748B; line-height: 1.6; }
+    .flow-note { margin-top: 24px; text-align: center; font-size: 14px; color: #f97316; font-weight: 600; }
+
+    /* FAQ */
+    .faq { background: #F4F6F9; }
+    .faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: #fff; border-radius: 10px; padding: 28px 32px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .faq-q { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start; }
+    .faq-q::before { content: "Q"; background: #151E32; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+    .faq-a { font-size: 14px; color: #475569; line-height: 1.8; padding-left: 36px; }
+
+    /* CTA BLOCK */
+    .cta-block { background: #151E32; padding: 80px 48px; text-align: center; color: #fff; }
+    .cta-block h2 { font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+    .cta-block p { font-size: 16px; opacity: 0.7; margin-bottom: 36px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { display: inline-block; background: #fff; color: #151E32; padding: 16px 40px; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none; }
+    .btn-ghost { display: inline-block; border: 2px solid rgba(255,255,255,0.5); color: #fff; padding: 14px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+
+    /* FOOTER */
+    footer { background: #0F172A; color: rgba(255,255,255,0.5); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    footer .footer-logo { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 2px; }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin-left: 24px; }
+
+    @media (max-width: 768px) {
+      header { padding: 12px 20px; }
+      nav a { display: none; }
+      .page-hero { padding: 120px 20px 60px; }
+      .page-hero h1 { font-size: 28px; }
+      .section { padding: 60px 20px; }
+      .challenge-grid, .features-grid { grid-template-columns: 1fr; }
+      .what-grid, .scope-list { grid-template-columns: 1fr; }
+      .flow-steps { grid-template-columns: 1fr 1fr; }
+      .numbers-bar { gap: 40px; padding: 40px 20px; }
     }
   
 </style>
@@ -27,248 +128,78 @@
 </head>
 <body>
 
-<header class="site-header" id="site-header"><a aria-label="BRAIDEA トップへ" class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="nav-toggle"><span></span><span></span><span></span></button><nav aria-label="メインメニュー" class="site-nav" id="site-nav"><a aria-current="page" href="services.html">サービス</a><a href="index.html#flow">ご支援の流れ</a><a href="download.html">資料ダウンロード</a><a href="company.html">会社情報</a><a class="nav-cta" href="contact.html">お問い合わせ</a></nav></header>
-<div class="page-hero">
-<p class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="services.html">サービス</a> &gt; 採用コンサルティング / 採用マーケティング</p>
+<header class="site-header" id="site-header"><a aria-label="BRAIDEA トップへ" class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="nav-toggle"><span></span><span></span><span></span></button><nav aria-label="メインメニュー" class="site-nav" id="site-nav"><a aria-current="page" href="services.html">サービス</a><a href="index.html#flow">ご支援の流れ</a><a href="download.html">資料ダウンロード</a><a href="company.html">会社情報</a><a class="nav-cta" href="contact.html">お問い合わせ</a></nav></header><div class="page-hero">
+<p class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="services.html">サービス</a> &gt; 採用マーケティング</p>
 <div class="service-tag">SERVICE 09</div>
-<h1>採用コンサルティング<br/>/ 採用マーケティング</h1>
-<p class="sub">採用戦略立案 / 採用代行（RPO）/ 採用マーケティング / エンプロイヤーブランディング</p>
-<p class="lead">
-    優秀な人材が自ずと集まる時代は終わりを告げました。採用活動そのものを戦略的に設計し直すことが、いま最も重要な経営課題のひとつです。<br/>
-    BRAIDEAは、デジタルマーケティングで培った<strong>「誰に、何を、どのように伝えるか」</strong>を設計するノウハウを採用領域に応用し、<strong>母集団形成から内定承諾率の向上まで</strong>、貴社の人事部門の一員として採用構造を設計・実行します。
-  </p>
+<h1>採用マーケティング支援</h1>
+<p class="lead">採用マーケティング支援とは、マーケティングとブランディングの考え方を採用に応用し、求める人に自社を知ってもらい、選んでもらうための仕組みをつくる支援です。BRAIDEAは、採用サイトや求人原稿、スカウト、SNSまでを、一貫した採用ブランドとして設計します。</p>
 <div class="hero-cta-wrap">
-<a class="btn-primary" href="contact.html">採用戦略の相談をする</a>
-<a class="btn-outline" href="download.html">資料をダウンロード</a>
+<a class="btn-primary" href="contact.html">この内容で相談する</a>
+<a class="btn-outline" href="download.html">資料ダウンロード</a>
 </div>
 </div>
-<div class="num-label">採用支援実績</div>
-<div class="num-item"><div class="num-value">2.4<span>倍</span></div><div class="num-label">平均スカウト返信率改善</div></div>
-<div class="num-item"><div class="num-value">40<span>%+</span></div><div class="num-label">内定承諾率向上</div></div>
-<div class="num-item"><div class="num-value">1<span>営業日</span></div><div class="num-label">ご連絡からご提案まで</div></div>
-
-
-<section class="section" style="background: #F4F6F9;">
-<div class="section-inner">
-<div class="section-label">CONSULTING vs AGENCY</div>
-<h2 class="section-title">「採用代行」と「採用コンサルティング」の違い</h2>
-<p class="section-text">採用業務を単に外注するだけでは、採用競争優位性は生まれません。BRAIDEAは作業の代行にとどまらず、データに基づき「何をすべきか」を明確にしながら、貴社の人事部門の一員として採用構造そのものを設計します。</p>
-<div class="compare-wrap">
-<div class="compare-card old">
-<h3>一般的な採用代行（RPO）</h3>
-<ul class="compare-list">
-<li>求人票の作成・掲載・応募者対応を代行</li>
-<li>採用戦略の根拠・改善提案が少ない</li>
-<li>応募数・掲載本数など活動量で評価される</li>
-<li>ミスマッチが起きても原因分析が弱い</li>
-<li>支援終了後にノウハウが残らない</li>
-</ul>
-</div>
-<div class="compare-card new">
-<h3>BRAIDEAの採用コンサルティング</h3>
-<ul class="compare-list">
-<li>現状分析・ターゲット設計・採用構造の設計から実行</li>
-<li>デジタルマーケティングの知見でデータドリブンに改善</li>
-<li>内定承諾率・返信率・ミスマッチ率など成果指標で評価</li>
-<li>エンプロイヤーブランディングで選ばれる企業へ</li>
-<li>支援後も社内に採用ノウハウが残る設計</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-
-<section class="section challenges">
-<div class="section-inner">
+<section class="section challenges"><div class="section-inner">
 <div class="section-label">CHALLENGES</div>
-<h2 class="section-title">こんな採用課題はありませんか？</h2>
-<div class="challenge-grid">
-<div class="challenge-card">
-<h3>ハイレベルな人材にスカウトを送っても返信が来ない</h3>
-<p>スカウト文面・ターゲット選定・タイミングの設計が最適化されていない可能性があります。</p>
-</div>
-<div class="challenge-card">
-<h3>即戦力マーケターを採用したいがオファーを受けてもらえない</h3>
-<p>候補者から見た自社の魅力が言語化・発信できておらず、競合他社に差をつけられています。</p>
-</div>
-<div class="challenge-card">
-<h3>ミドルマネジメント層の採用がうまくいかない</h3>
-<p>ターゲットの解像度が低く、求める人物像と採用チャネルがミスマッチを起こしています。</p>
-</div>
-<div class="challenge-card">
-<h3>応募は来るが採用決定率・内定承諾率が低い</h3>
-<p>選考プロセス・候補者体験（CX）の設計が不十分で、優秀な候補者が途中で離脱しています。</p>
-</div>
-<div class="challenge-card">
-<h3>採用広報・コンテンツが整備できていない</h3>
-<p>採用サイト・SNS・社員インタビューなどの採用コンテンツが不足し、候補者への訴求力が弱い。</p>
-</div>
-<div class="challenge-card">
-<h3>採用活動の工数が多く人事が疲弊している</h3>
-<p>書類選考・面接調整・スカウト送信などの業務が属人化し、戦略を考える時間が取れない。</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="section">
-<div class="section-inner">
+<h2 class="section-title">こんな状態になっていませんか</h2>
+<p class="section-text">求人を出しても応募が来ない、来ても合わない。その原因の多くは、伝え方と届け方にあります。</p>
+<div class="challenge-grid"><div class="challenge-card"><h3>求人を出しても応募が集まらない</h3><p>求人媒体に掲載しているが、反応が少ない。</p></div><div class="challenge-card"><h3>応募はあるが、求める人と合わない</h3><p>選考に時間をかけても、採用につながらない。</p></div><div class="challenge-card"><h3>自社の魅力をうまく伝えられない</h3><p>他社と同じような求人原稿になり、違いが伝わっていない。</p></div><div class="challenge-card"><h3>スカウトの返信が少ない</h3><p>送っても読まれず、返信が来ない。</p></div></div>
+</div></section>
+<section class="section"><div class="section-inner">
+<div class="section-label">WHAT WE DO</div>
+<h2 class="section-title">BRAIDEAの採用マーケティング支援とは</h2>
+<div class="what-grid"><div class="what-text"><p>最初に、どんな人に来てほしいか（採用ペルソナ）と、その人にとっての自社の魅力を整理します。商品のマーケティングと同じように、相手が何を気にし、どこで情報を探しているかから考えます。</p><p>そのうえで、採用サイト、求人原稿、スカウト文、SNSでの発信を、同じメッセージで揃えて設計します。応募から入社までの数字を追い、どこを改善すべきかを判断します。</p></div>
+<div class="what-visual"><h4>進め方の全体像</h4><div class="cycle"><div class="cycle-item"><div class="cycle-num">1</div><span>採用ペルソナと魅力の整理</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">2</div><span>採用メッセージの設計</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">3</div><span>採用サイト・原稿・スカウトの制作</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">4</div><span>運用と数字の確認</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">5</div><span>改善と次の採用へ</span></div></div></div></div>
+</div></section>
+<section class="section section-alt"><div class="section-inner">
 <div class="section-label">SCOPE OF SUPPORT</div>
 <h2 class="section-title">支援内容</h2>
-<p class="section-text">採用戦略の現状分析・課題特定から、戦略立案・ロードマップ策定・施策実行・効果測定・ネクストアクション策定まで、一貫して伴走します。コンサルタントは1プロジェクトに複数名がアサインし、複眼でプロジェクトを進行します。</p>
-<div class="scope-list">
-<div class="scope-item">
-<div class="scope-check"></div>
-<div>
-<h4>採用現状分析・課題特定・戦略立案</h4>
-<p>採用状況・競合分析・ターゲット人物像の明確化を行い、「誰に、何を、どのように伝えるか」を設計したオーダーメイドの採用戦略とロードマップを策定します。</p>
-</div>
-</div>
-<div class="scope-item">
-<div class="scope-check"></div>
-<div>
-<h4>母集団形成・採用チャネル最適化</h4>
-<p>求人媒体・スカウト・リファラル・SNS採用など、ターゲットに最も効果的なチャネルを選定。返信率・応募率の最大化を設計します。</p>
-</div>
-</div>
-<div class="scope-item">
-<div class="scope-check"></div>
-<div>
-<h4>採用代行（RPO）・スカウト代行</h4>
-<p>求人票の作成・掲載・応募者対応・書類選考・面接日程調整・スカウト文面制作と送信まで、採用業務の一部または全部を代行します。</p>
-</div>
-</div>
-<div class="scope-item">
-<div class="scope-check"></div>
-<div>
-<h4>採用マーケティング・エンプロイヤーブランディング</h4>
-<p>採用サイト・社員インタビュー記事・SNS採用コンテンツ・採用ピッチ資料など、入社前から貴社のファンを増やすコンテンツを企画・制作します。</p>
-</div>
-</div>
-<div class="scope-item">
-<div class="scope-check"></div>
-<div>
-<h4>選考プロセス設計・候補者体験（CX）の最適化</h4>
-<p>選考ステップ・評価基準・面接設計を見直し、優秀な候補者の離脱を防ぎ内定承諾率を高める選考フローを構築します。</p>
-</div>
-</div>
-<div class="scope-item">
-<div class="scope-check"></div>
-<div>
-<h4>効果測定・レポーティング・ネクストアクション策定</h4>
-<p>返信率・応募率・選考通過率・内定承諾率など採用KPIを数値モニタリングし、効果検証と改善提案を継続的に実施します。</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="section" style="background: #F4F6F9;">
-<div class="section-inner">
-<div class="section-label">WHY BRAIDEA</div>
-<h2 class="section-title">BRAIDEAが選ばれる6つの理由</h2>
-<div class="features-grid">
-<div class="feature-card">
-<div class="feature-num">POINT 01</div>
-<h3>デジタルマーケティング×採用の融合</h3>
-<p>SEO・広告・コンテンツで培ったデータドリブンな施策設計のノウハウを採用領域に応用。他社にはない採用マーケティングの視点を提供します。</p>
-</div>
-<div class="feature-card">
-<div class="feature-num">POINT 02</div>
-<h3>採用競争優位性を確立する戦略設計</h3>
-<p>「選ばれる企業になる」を目標に、エンプロイヤーブランディングと採用構造設計を一体で行います。長期的な採用力の向上に貢献します。</p>
-</div>
-<div class="feature-card">
-<div class="feature-num">POINT 03</div>
-<h3>ターゲットの解像度を高めミスマッチを防ぐ</h3>
-<p>採用ターゲットの人物像・キャリア志向・行動特性を詳細に設計し、入社後のミスマッチを最小化。採用決定率と定着率を高めます。</p>
-</div>
-<div class="feature-card">
-<div class="feature-num">POINT 04</div>
-<h3>複眼体制による品質管理</h3>
-<p>1プロジェクトに複数名の担当者をアサインし、複眼でプロジェクトを進行。担当者の属人化リスクなく、一貫して高品質な支援を維持します。</p>
-</div>
-<div class="feature-card">
-<div class="feature-num">POINT 05</div>
-<h3>コンサルティングと実行支援の一体提供</h3>
-<p>戦略立案だけでなく、スカウト代行・コンテンツ制作・採用広告運用まで実行支援も担当。「提案して終わり」にはなりません。</p>
-</div>
-<div class="feature-card">
-<div class="feature-num">POINT 06</div>
-<h3>採用ノウハウの内製化まで見据えた支援</h3>
-<p>支援終了後も社内に採用ノウハウが残るよう、プロセスの言語化・マニュアル整備・担当者育成まで含めた支援を行います。</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="section">
-<div class="section-inner">
+<div class="scope-list"><div class="scope-item"><div class="scope-check"></div><div><h4>採用戦略・ペルソナ設計</h4><p>求める人物像と、その人に響く自社の魅力を整理します。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>採用ブランディング</h4><p>採用のメッセージとトーンを決め、すべての接点で揃えます。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>採用サイト・求人原稿の制作</h4><p>応募したくなる情報の並びと表現で、サイトや原稿をつくります。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>スカウトの改善</h4><p>対象の選び方と文面を見直し、返信率の改善を狙います。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>採用広報・SNS</h4><p>社員や仕事の様子を発信し、応募前の理解を深めます。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>数字の可視化と改善</h4><p>応募から入社までの数字を整理し、改善点を明らかにします。</p></div></div></div>
+</div></section>
+<section class="section features"><div class="section-inner">
+<div class="section-label">OUR APPROACH</div>
+<h2 class="section-title">BRAIDEAの進め方</h2>
+<div class="features-grid features-3"><div class="feature-card"><div class="approach-num">01</div><h3>マーケティングの手法で考える</h3><p>顧客理解と同じ方法で、候補者が何を求めているかから設計します。</p></div><div class="feature-card"><div class="approach-num">02</div><h3>会社のブランドと揃える</h3><p>事業のブランドと採用のメッセージを一貫させ、信頼を高めます。</p></div><div class="feature-card"><div class="approach-num">03</div><h3>数字で改善する</h3><p>応募数だけでなく、選考の通過率や入社後の定着まで見て判断します。</p></div></div>
+</div></section>
+<section class="section"><div class="section-inner">
 <div class="section-label">FLOW</div>
-<h2 class="section-title">支援の流れ</h2>
-<div class="flow-steps">
-<div class="flow-step">
-<div class="flow-num">1</div>
-<h4>現状分析・採用課題の特定</h4>
-<p>採用状況・競合・ターゲット像を整理し、課題を明確化</p>
-</div>
-<div class="flow-step">
-<div class="flow-num">2</div>
-<h4>採用戦略立案・ロードマップ策定</h4>
-<p>チャネル設計・KPI設計・実行計画をオーダーメイドで策定</p>
-</div>
-<div class="flow-step">
-<div class="flow-num">3</div>
-<h4>採用施策の実行・サポート</h4>
-<p>RPO・スカウト代行・コンテンツ制作など施策を並走実行</p>
-</div>
-<div class="flow-step">
-<div class="flow-num">4</div>
-<h4>効果測定・ネクストアクション策定</h4>
-<p>KPIを数値モニタリングし改善サイクルを継続的に回す</p>
-</div>
-<div class="flow-step">
-<div class="flow-num">5</div>
-<h4>レポーティング・定例報告会</h4>
-<p>採用状況の月次レポートと振り返り定例MTGで透明性を確保</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="section" style="background: #F4F6F9;">
-<div class="section-inner">
+<h2 class="section-title">ご支援の流れ</h2>
+<div class="flow-steps"><div class="flow-step"><div class="flow-step-num">1</div><h4>無料相談・ヒアリング</h4><p>事業の目標、いまの課題、社内の体制を伺います。オンラインで30〜60分です。</p></div><div class="flow-step"><div class="flow-step-num">2</div><h4>現状の診断</h4><p>サイト・データ・競合・これまでの施策を確認し、伸びしろと優先順位を整理します。</p></div><div class="flow-step"><div class="flow-step-num">3</div><h4>支援内容のご提案</h4><p>目標から逆算した進め方、体制、費用をご提案します。</p></div><div class="flow-step"><div class="flow-step-num">4</div><h4>実行と定例での改善</h4><p>定例ミーティングとレポートで、結果を見ながら次の打ち手を決めていきます。</p></div></div>
+<div class="price-box"><div class="price-label">料金の目安</div><p>採用の規模と、制作物（採用サイト、原稿、スカウトなど）の範囲によって変わるため、個別にお見積りします。</p></div>
+</div></section>
+<section class="section faq"><div class="section-inner">
 <div class="section-label">FAQ</div>
-<h2 class="section-title">よくあるご質問</h2>
-<div class="faq-list">
-<div class="faq-item">
-<div class="faq-q">他の採用代行・採用コンサル会社とどう違うのですか？</div>
-<div class="faq-a">最大の違いは、デジタルマーケティングのノウハウを採用領域に応用できる点です。SEO・広告・コンテンツの知見を活かし、データに基づいた採用構造設計と採用マーケティングの実行支援を一体で提供します。また戦略立案だけでなく、スカウト代行・コンテンツ制作・採用広告運用まで実行も担当するため、「提案して終わり」になりません。</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">支援開始までどのくらいかかりますか？</div>
-<div class="faq-a">お問い合わせから1営業日以内にご連絡し、通常1〜2週間でご支援を開始できます。まずはヒアリングと現状分析を行い、採用戦略とロードマップを策定した上でご契約となります。お急ぎの場合はお気軽にご相談ください。</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">RPO（代行）とコンサルティング、どちらから依頼すべきですか？</div>
-<div class="faq-a">採用戦略の方向性が定まっていない場合はコンサルティングから、採用業務の工数削減が急務の場合はRPOから始めることをお勧めします。多くの場合、両者を組み合わせた形でご支援しており、状況に応じて最適な提案をいたします。</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">採用コンテンツの制作にも対応していますか？</div>
-<div class="faq-a">はい。社員インタビュー記事・企業紹介動画・採用ピッチ資料・SNS投稿コンテンツ・採用サイトのコピーライティングなど、採用に関わるコンテンツ制作に幅広く対応しています。コンテンツ公開後の効果測定と改善提案も行います。</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="bottom-cta">
-<h2>採用を、戦略的に設計し直しましょう。</h2>
-<p>まずは貴社の採用課題をヒアリングします。採用現状の診断から始められます。</p>
+<h2 class="section-title">よくある質問</h2>
+<div class="faq-list"><div class="faq-item"><div class="faq-q">採用サイトがなくても依頼できますか？</div><div class="faq-a">はい。採用サイトの企画・制作から対応します。まずは求人原稿の改善から始めることもできます。</div></div><div class="faq-item"><div class="faq-q">どの職種でも対応できますか？</div><div class="faq-a">職種は問いません。特に、専門職や中途採用など、求める人に合わせた伝え方が必要な採用でお役に立てます。</div></div><div class="faq-item"><div class="faq-q">採用代行（RPO）もお願いできますか？</div><div class="faq-a">応募者対応や日程調整などの代行は行っていません。採用の仕組みづくりと、伝える内容の改善に集中して支援します。</div></div><div class="faq-item"><div class="faq-q">どのくらいで効果が出ますか？</div><div class="faq-a">求人原稿やスカウト文の改善は1〜2か月で反応の変化が見えることが多いです。採用ブランドの浸透には、より長い期間を見ていただく必要があります。</div></div></div>
+</div></section>
+<section class="section section-alt related-services"><div class="section-inner">
+<div class="section-label">RELATED</div>
+<h2 class="section-title">あわせて検討されることが多い支援</h2>
+<div class="related-grid"><a class="related-service" href="service-10-branding.html"><span class="related-tag">SERVICE 10</span><strong>ブランディング</strong><span class="related-arrow">→</span></a><a class="related-service" href="service-06-sns.html"><span class="related-tag">SERVICE 06</span><strong>SNS運用</strong><span class="related-arrow">→</span></a><a class="related-service" href="service-08-inhouse.html"><span class="related-tag">SERVICE 08</span><strong>組織づくり・内製化</strong><span class="related-arrow">→</span></a></div>
+</div></section>
+<div class="cta-block" id="cta">
+<h2>まずは無料でご相談ください</h2>
+<p>施策が決まっていない段階でも構いません。現状の整理からお手伝いします。</p>
 <div class="cta-buttons">
-<a class="btn-white" href="contact.html">採用戦略の無料相談をする</a>
-<a class="btn-outline-white" href="download.html">資料をダウンロード</a>
+<a class="btn-white" href="contact.html">無料相談を申し込む</a>
+<a class="btn-ghost" href="download.html">資料ダウンロード</a>
 </div>
-</section>
-<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><p>AI時代に、選ばれ続ける企業をつくる。<br/>戦略から実行、内製化まで伴走するマーケティング・採用支援。</p></div><div class="footer-col"><h3>SERVICES</h3><ul><li><a href="service-01-marketing.html">総合マーケティング伴走</a></li><li><a href="service-02-digital.html">デジタル集客</a></li><li><a href="service-03-seo.html">サイト改善（LLMO/SEO）</a></li><li><a href="service-04-lpo.html">LPO / UI・UX / 解析 / AI導入</a></li><li><a href="service-05-content.html">コンテンツマーケティング</a></li><li><a href="service-06-sns.html">SNS運用</a></li><li><a href="service-07-email.html">メール / MA・CRM</a></li><li><a href="service-08-inhouse.html">インハウス化支援</a></li><li><a href="service-09-recruit.html">採用支援</a></li></ul></div><div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div><div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><p>AI時代に、選ばれ続ける企業をつくる。<br/>ブランディングとマーケティングを、戦略から実行・内製化まで伴走します。</p></div><div class="footer-col"><h3>SERVICES</h3><ul><li><a href="service-10-branding.html">ブランディング</a></li><li><a href="service-01-marketing.html">マーケティング伴走支援</a></li><li><a href="service-03-seo.html">SEO・AI検索対策</a></li><li><a href="service-05-content.html">コンテンツ・オウンドメディア</a></li><li><a href="service-04-lpo.html">Webサイト・LP改善</a></li><li><a href="service-02-digital.html">運用型広告</a></li><li><a href="service-06-sns.html">SNS運用</a></li><li><a href="service-07-email.html">メール・MA／CRM</a></li><li><a href="service-08-inhouse.html">組織づくり・内製化</a></li><li><a href="service-09-recruit.html">採用マーケティング</a></li></ul></div><div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div><div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>
 <script defer="" src="assets/js/main.js"></script></body>
 </html>

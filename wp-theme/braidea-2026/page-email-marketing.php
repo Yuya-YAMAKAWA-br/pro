@@ -4,120 +4,65 @@
  */
 get_header();
 ?>
-
+<?php if ( braidea_use_page_body() ) : the_content(); else : ?>
 
 <div class="page-hero">
-<p class="breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">TOP</a> &gt; <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">サービス</a> &gt; メールマーケティング / MA・CRM活用</p>
+<p class="breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">TOP</a> &gt; <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">サービス</a> &gt; メール・MA／CRM</p>
 <div class="service-tag">SERVICE 07</div>
-<h1>メールマーケティング<br/>/ MA・CRM活用</h1>
-<p class="sub">HubSpot / Marketo / Salesforce / メルマガ設計・運用</p>
-<p class="lead">「リードは集まるが商談化しない」「メールを送っても反応がない」——<br/>
-  見込み顧客を「獲得して終わり」にしない。<br/>
-  ナーチャリングシナリオの設計からMAツール導入・CRM活用まで、商談創出を仕組み化します。</p>
+<h1>メールマーケティング・MA／CRM活用</h1>
+<p class="lead">メールマーケティング・MA／CRM活用の支援では、問い合わせや資料請求で得た見込み顧客と、既存の顧客との関係を、メールやMAツールで継続的に育てる仕組みをつくります。BRAIDEAは、ツールの導入だけで終わらせず、誰に、いつ、何を届けるかのシナリオと、営業との連携まで設計します。</p>
 <div class="hero-cta-wrap">
-<a class="btn-primary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">無料相談を申し込む</a>
-<a class="btn-outline" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料をダウンロード</a>
+<a class="btn-primary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">この内容で相談する</a>
+<a class="btn-outline" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料ダウンロード</a>
 </div>
 </div>
-<div class="num-label">平均商談化率改善</div>
-<div class="num-item"><div class="num-value">38<span>%</span></div><div class="num-label">平均メール開封率</div></div>
-<div class="num-item"><div class="num-value">60<span>+</span></div><div class="num-label">MAツール導入・活用支援実績</div></div>
-<div class="num-item"><div class="num-value">90<span>%</span></div><div class="num-label">継続契約率</div></div>
-<section class="section challenges">
-<div class="section-inner">
+<section class="section challenges"><div class="section-inner">
 <div class="section-label">CHALLENGES</div>
-<h2 class="section-title">こんな課題を抱えていませんか？</h2>
-<div class="challenge-grid">
-<div class="challenge-card"><h3>リードは増えているが商談化しない</h3><p>資料ダウンロードやセミナー参加でリードは集まるが、その後のフォローが属人的で商談につながらない。</p></div>
-<div class="challenge-card"><h3>メルマガを送っても開封されない</h3><p>定期的にメールを配信しているが開封率・クリック率が低く、読まれているか実感がない。</p></div>
-<div class="challenge-card"><h3>MAツールを導入したが使いこなせていない</h3><p>HubSpotやMarketoを導入したものの、シナリオ設計が進まず宝の持ち腐れになっている。</p></div>
-<div class="challenge-card"><h3>営業とマーケの連携ができていない</h3><p>マーケが獲得したリードの質が不明で、営業に渡すタイミングや基準が曖昧なまま。</p></div>
-<div class="challenge-card"><h3>顧客データがバラバラで活用できない</h3><p>CRM・MA・広告ツールのデータが連携しておらず、顧客の全体像が見えない。</p></div>
-<div class="challenge-card"><h3>ナーチャリングの設計方法がわからない</h3><p>見込み顧客の検討段階に応じたコミュニケーション設計が属人的で再現性がない。</p></div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="section-inner">
-<div class="section-label">CONCEPT</div>
-<h2 class="section-title">「獲得して終わり」から<br/>「商談を仕組み化する」へ</h2>
-<p class="section-text">リードジェネレーション（見込み顧客獲得）だけでなく、獲得後のリードナーチャリング（育成）こそが受注に直結します。BRAIDEAは、見込み顧客の検討フェーズに応じたメールシナリオの設計、MAツールによる自動化、営業との連携ルール整備まで、BtoBマーケティングの商談創出プロセスを一気通貫で支援します。</p>
-<div class="funnel-wrap" style="margin-top:48px;">
-<div class="funnel-step"><div class="funnel-label">認知 · 流入</div><div class="funnel-sub">広告 / SEO / SNS / コンテンツ</div></div>
-<div class="funnel-step"><div class="funnel-label">リード獲得</div><div class="funnel-sub">資料DL / セミナー / 問い合わせ</div></div>
-<div class="funnel-step"><div class="funnel-label">ナーチャリング（育成）</div><div class="funnel-sub">メール / MA / コンテンツ配信 ← ここを支援</div></div>
-<div class="funnel-step"><div class="funnel-label">商談化 · 受注</div><div class="funnel-sub">ホットリード特定 / 営業連携</div></div>
-</div>
-</div>
-</section>
-<section class="section" style="background:#F4F6F9;">
-<div class="section-inner">
+<h2 class="section-title">こんな状態になっていませんか</h2>
+<p class="section-text">せっかく集めた見込み顧客の情報が、一度の連絡で止まっていることは少なくありません。</p>
+<div class="challenge-grid"><div class="challenge-card"><h3>集めたリストが活かせていない</h3><p>名刺や資料請求のリストがあるのに、その後の連絡ができていない。</p></div><div class="challenge-card"><h3>MAツールを使いこなせていない</h3><p>導入したものの、メールの一斉配信にしか使っていない。</p></div><div class="challenge-card"><h3>営業に渡すタイミングが分からない</h3><p>どの見込み顧客に、いつ営業が連絡すべきかの基準がない。</p></div><div class="challenge-card"><h3>既存顧客との関係が続かない</h3><p>購入や契約のあと、継続や追加の提案につながっていない。</p></div></div>
+</div></section>
+<section class="section"><div class="section-inner">
 <div class="section-label">WHAT WE DO</div>
+<h2 class="section-title">BRAIDEAのメールマーケティング・MA／CRM支援とは</h2>
+<div class="what-grid"><div class="what-text"><p>最初に、見込み顧客が問い合わせや購入に至るまでの段階を整理し、段階ごとに届ける情報と、営業に引き継ぐ基準を決めます。そのうえで、メールのシナリオとコンテンツを設計し、ツールに実装します。</p><p>配信後は、開封やクリックだけでなく、商談や受注、継続率への影響を確認しながら、シナリオと内容を改善します。</p></div>
+<div class="what-visual"><h4>進め方の全体像</h4><div class="cycle"><div class="cycle-item"><div class="cycle-num">1</div><span>顧客の段階と基準の設計</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">2</div><span>シナリオとコンテンツの設計</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">3</div><span>ツールへの実装・連携</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">4</div><span>配信と分析</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">5</div><span>改善とシナリオの追加</span></div></div></div></div>
+</div></section>
+<section class="section section-alt"><div class="section-inner">
+<div class="section-label">SCOPE OF SUPPORT</div>
 <h2 class="section-title">支援内容</h2>
-<div class="scope-list">
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="M3 7l9 6 9-6"></path></svg></span></div><div><h4>メールマーケティング戦略設計</h4><p>ペルソナ・検討フェーズ別のメールシナリオ設計とKPI設定。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="14" x="5" y="5"></rect><path d="M9 9h6v6H9z"></path><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path></svg></span></div><div><h4>MAツール導入・設定・運用支援</h4><p>HubSpot / Marketo / Pardot等の導入からワークフロー設計・運用定着まで。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg></span></div><div><h4>メール件名・本文・CTAの制作代行</h4><p>開封率・クリック率を高めるコピーライティングとA/Bテスト設計。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></span></div><div><h4>CRM活用・データ整備</h4><p>Salesforce / HubSpot CRMのデータクレンジングとセグメント設計。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></span></div><div><h4>マーケ・営業連携ルール設計（SLA）</h4><p>MQL/SQL定義・ホットリード基準・トスアップタイミングを整備。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg></span></div><div><h4>効果測定・レポーティング・改善</h4><p>開封率・CTR・商談化率・ROIを月次で分析し、シナリオを継続改善。</p></div></div>
-</div>
-<div class="section-label" style="margin-top:56px;">TOOLS</div>
-<h3 style="font-size:18px;font-weight:700;color:#151E32;margin-bottom:4px;">対応ツール</h3>
-<div class="tools-grid">
-<div class="tool-card"><div class="tool-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="4"></circle></svg></span></div><h4>HubSpot</h4><p>MA / CRM / メール</p></div>
-<div class="tool-card"><div class="tool-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="4"></circle></svg></span></div><h4>Salesforce</h4><p>CRM / Pardot</p></div>
-<div class="tool-card"><div class="tool-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="4"></circle></svg></span></div><h4>Marketo</h4><p>MA / ナーチャリング</p></div>
-<div class="tool-card"><div class="tool-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4z"></path></svg></span></div><h4>配信ツール各種</h4><p>Mailchimp / SendGrid 等</p></div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="section-inner">
-<div class="section-label">WHY BRAIDEA</div>
-<h2 class="section-title">BRAIDEAが選ばれる6つの理由</h2>
-<div class="features-grid">
-<div class="feature-card"><div class="feature-num">POINT 01</div><h3>BtoB商談創出に特化した設計</h3><p>toC向けのメルマガ運用ではなく、BtoBの長い検討サイクルを見据えたナーチャリング設計が強みです。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 02</div><h3>MAツール導入から活用まで一貫支援</h3><p>ツール選定・初期設定・シナリオ構築・定着化まで、導入後の運用まで責任を持って支援します。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 03</div><h3>マーケ全体と連動した設計</h3><p>広告・SEO・コンテンツと連携し、リードの流入源に応じたパーソナライズメールを実現します。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 04</div><h3>営業連携ルールの整備まで対応</h3><p>MQL/SQL定義・ホットリードの判定基準・トスアップ連携まで、マーケ・営業の分断を解消します。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 05</div><h3>データドリブンな改善サイクル</h3><p>開封率・クリック率・商談化率を可視化し、シナリオを継続的に最適化します。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 06</div><h3>生成AI活用でコンテンツ制作を効率化</h3><p>メール本文・件名のAI生成・最適化を活用し、制作コストを抑えながら品質を維持します。</p></div>
-</div>
-</div>
-</section>
-<section class="section" style="background:#F4F6F9;">
-<div class="section-inner">
+<div class="scope-list"><div class="scope-item"><div class="scope-check"></div><div><h4>シナリオ設計</h4><p>見込み顧客の段階ごとに、届ける情報とタイミングを設計します。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>メールコンテンツの制作</h4><p>件名、本文、資料など、読まれて行動につながる内容をつくります。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>MA・CRMツールの導入と設定</h4><p>HubSpot、Salesforce、国産MAツールなどの選定と設定を支援します。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>営業との連携設計</h4><p>営業に引き継ぐ基準（スコアリング）と、連絡の流れを決めます。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>既存顧客向けの施策</h4><p>オンボーディング、継続、追加提案のためのメールを設計します。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>効果測定と改善</h4><p>商談・受注・継続まで追って、シナリオを改善します。</p></div></div></div>
+</div></section>
+<section class="section features"><div class="section-inner">
+<div class="section-label">OUR APPROACH</div>
+<h2 class="section-title">BRAIDEAの進め方</h2>
+<div class="features-grid features-3"><div class="feature-card"><div class="approach-num">01</div><h3>ツールより先に設計</h3><p>どのツールを使うかの前に、顧客の段階と伝える内容を決めます。</p></div><div class="feature-card"><div class="approach-num">02</div><h3>営業と一緒に決める</h3><p>マーケティングと営業の間で、引き継ぎの基準とルールを揃えます。</p></div><div class="feature-card"><div class="approach-num">03</div><h3>配信の先まで見る</h3><p>開封率だけでなく、商談や受注への影響で判断します。</p></div></div>
+</div></section>
+<section class="section"><div class="section-inner">
 <div class="section-label">FLOW</div>
-<h2 class="section-title">支援の流れ</h2>
-<div class="flow-steps">
-<div class="flow-step"><div class="flow-num">1</div><h4>現状診断・課題整理</h4><p>現在のリード数・商談化率・ツール活用状況を確認し、ボトルネックを特定。</p></div>
-<div class="flow-step"><div class="flow-num">2</div><h4>シナリオ設計・ツール設定</h4><p>ペルソナ別のナーチャリングシナリオを設計しMAツールのワークフローを構築。</p></div>
-<div class="flow-step"><div class="flow-num">3</div><h4>メール制作・配信・運用</h4><p>コンテンツ制作・A/Bテスト・配信タイミング最適化を継続的に実施。</p></div>
-<div class="flow-step"><div class="flow-num">4</div><h4>効果測定・改善・営業連携</h4><p>月次レポートで商談化率を分析し、ホットリードの営業へのトスアップを最適化。</p></div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="section-inner">
+<h2 class="section-title">ご支援の流れ</h2>
+<div class="flow-steps"><div class="flow-step"><div class="flow-step-num">1</div><h4>無料相談・ヒアリング</h4><p>事業の目標、いまの課題、社内の体制を伺います。オンラインで30〜60分です。</p></div><div class="flow-step"><div class="flow-step-num">2</div><h4>現状の診断</h4><p>サイト・データ・競合・これまでの施策を確認し、伸びしろと優先順位を整理します。</p></div><div class="flow-step"><div class="flow-step-num">3</div><h4>支援内容のご提案</h4><p>目標から逆算した進め方、体制、費用をご提案します。</p></div><div class="flow-step"><div class="flow-step-num">4</div><h4>実行と定例での改善</h4><p>定例ミーティングとレポートで、結果を見ながら次の打ち手を決めていきます。</p></div></div>
+<div class="price-box"><div class="price-label">料金の目安</div><p>シナリオの数、ツールの導入有無、コンテンツ制作の量によって変わるため、個別にお見積りします。</p></div>
+</div></section>
+<section class="section faq"><div class="section-inner">
 <div class="section-label">FAQ</div>
-<h2 class="section-title">よくあるご質問</h2>
-<div class="faq-list">
-<div class="faq-item"><div class="faq-q">MAツールを持っていなくても支援してもらえますか？</div><div class="faq-a">はい。ツール未導入の状態からでも対応しています。予算・規模・目的に合わせたツール選定からご支援します。すでに導入済みのツールの活用改善も対応しています。</div></div>
-<div class="faq-item"><div class="faq-q">メールマーケティングはBtoCにも対応していますか？</div><div class="faq-a">はい。EC向けのカート放棄メール・ステップメール・セグメント配信など、BtoC向けのメール施策にも対応しています。</div></div>
-<div class="faq-item"><div class="faq-q">既存のメール配信リストが古くなっている場合はどうすればよいですか？</div><div class="faq-a">リストのクレンジング（無効アドレスの除去・セグメント整理）から着手します。リエンゲージメントキャンペーンで休眠リードを再活性化する施策もご提案できます。</div></div>
-<div class="faq-item"><div class="faq-q">どのくらいの期間で成果が出ますか？</div><div class="faq-a">シナリオ設計完了後、通常2〜3ヶ月で開封率・クリック率の改善が見え始めます。商談化率の向上は3〜6ヶ月が目安です。</div></div>
-</div>
-</div>
-</section>
-<section class="bottom-cta">
-<h2>リードを「商談」に変える<br/>仕組みを作りませんか。</h2>
-<p>まずは現在のリード育成プロセスを無料で診断します。</p>
+<h2 class="section-title">よくある質問</h2>
+<div class="faq-list"><div class="faq-item"><div class="faq-q">MAツールをまだ導入していませんが、相談できますか？</div><div class="faq-a">はい。導入するかどうか、どのツールが合うかの判断からご相談いただけます。メール配信ツールだけで十分な場合もあります。</div></div><div class="faq-item"><div class="faq-q">今使っているツールのままで支援してもらえますか？</div><div class="faq-a">多くの主要ツールに対応しています。まずは現在の設定と配信の状況を確認させてください。</div></div><div class="faq-item"><div class="faq-q">配信するリストが少なくても効果はありますか？</div><div class="faq-a">リストが少ない段階でも、シナリオを整えておくことで、今後増える見込み顧客を取りこぼさずに済みます。リストを増やす施策もあわせてご提案します。</div></div><div class="faq-item"><div class="faq-q">どのくらいで成果が出ますか？</div><div class="faq-a">シナリオの設計と実装を終えてから、2〜3か月で開封やクリックの変化が見え、商談への影響はその後に確認していくことが多いです。</div></div></div>
+</div></section>
+<section class="section section-alt related-services"><div class="section-inner">
+<div class="section-label">RELATED</div>
+<h2 class="section-title">あわせて検討されることが多い支援</h2>
+<div class="related-grid"><a class="related-service" href="<?php echo esc_url( home_url( '/services/content-marketing/' ) ); ?>"><span class="related-tag">SERVICE 05</span><strong>コンテンツ・オウンドメディア</strong><span class="related-arrow">→</span></a><a class="related-service" href="<?php echo esc_url( home_url( '/services/digital/' ) ); ?>"><span class="related-tag">SERVICE 02</span><strong>運用型広告</strong><span class="related-arrow">→</span></a><a class="related-service" href="<?php echo esc_url( home_url( '/services/marketing/' ) ); ?>"><span class="related-tag">SERVICE 01</span><strong>マーケティング伴走支援</strong><span class="related-arrow">→</span></a></div>
+</div></section>
+<div class="cta-block" id="cta">
+<h2>まずは無料でご相談ください</h2>
+<p>施策が決まっていない段階でも構いません。現状の整理からお手伝いします。</p>
 <div class="cta-buttons">
 <a class="btn-white" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">無料相談を申し込む</a>
-<a class="btn-outline-white" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料をダウンロード</a>
+<a class="btn-ghost" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料ダウンロード</a>
 </div>
-</section>
+</div>
 
 
+<?php endif; ?>
 <?php get_footer();

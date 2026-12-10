@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブランディング（AI時代のブランド設計） | BRAIDEA</title>
+<meta name="description" content="ブランディングとは、自社が誰に、どんな価値を約束する会社なのかを定め、それを言葉・デザイン・体験として一貫して伝えることで、選ばれる理由をつくる取り組みです。BRAIDEAは、AIが情報を要約して届ける時代に合わせ、人にもAIにも正しく伝わ">
+
+<meta property="og:title" content="ブランディング（AI時代のブランド設計） | BRAIDEA">
+<meta property="og:description" content="ブランディングとは、自社が誰に、どんな価値を約束する会社なのかを定め、それを言葉・デザイン・体験として一貫して伝えることで、選ばれる理由をつくる取り組みです。BRAIDEAは、AIが情報を要約して届ける時代に合わせ、人にもAIにも正しく伝わ">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151E32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {  color: #1E293B; background: #fff; line-height: 1.8; }
+    .wf-note { background: #FFFDE7; border: 2px dashed #FFC107; padding: 12px 24px; font-size: 13px; color: #795548; text-align: center; position: sticky; top: 0; z-index: 9999; }
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 16px 48px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E2E8F0; margin-top: 38px; }
+    .logo { font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #151E32; text-decoration: none; }
+    nav a { margin-left: 28px; text-decoration: none; color: #475569; font-size: 14px; font-weight: 500; }
+    .nav-cta { background: #151E32; color: #fff !important; padding: 10px 22px; border-radius: 6px; font-weight: 600; }
+
+    /* HERO */
+    .page-hero { padding: 160px 48px 100px; background: linear-gradient(160deg, #F4F6F9 0%, #fff 100%); border-bottom: 1px solid #E2E8F0; }
+    .page-hero .breadcrumb { font-size: 13px; color: #94A3B8; margin-bottom: 20px; }
+    .page-hero .breadcrumb a { color: #94A3B8; text-decoration: none; }
+    .page-hero .service-tag { display: inline-block; background: #151E32; color: #fff; font-size: 11px; letter-spacing: 3px; padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; }
+    .page-hero h1 { font-size: 42px; font-weight: 700; color: #151E32; margin-bottom: 24px; line-height: 1.3; }
+    .page-hero .lead { font-size: 18px; color: #475569; max-width: 700px; line-height: 1.9; margin-bottom: 40px; }
+    .hero-cta-wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { display: inline-block; background: #151E32; color: #fff; padding: 16px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+    .btn-outline { display: inline-block; border: 2px solid #151E32; color: #151E32; padding: 14px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+
+    /* NUMBERS BAR */
+    .numbers-bar { background: #151E32; padding: 40px 48px; display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; }
+    .number-item { text-align: center; color: #fff; }
+    .number-item .num { font-size: 40px; font-weight: 700; background: linear-gradient(135deg, #345B8C, #345B8C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; }
+    .number-item .label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+    /* SECTION COMMON */
+    .section { padding: 100px 48px; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #f97316; margin-bottom: 12px; font-weight: 600; }
+    .section-title { font-size: 32px; font-weight: 700; color: #151E32; margin-bottom: 16px; line-height: 1.4; }
+    .section-text { font-size: 16px; color: #475569; line-height: 1.9; }
+
+    /* CHALLENGES */
+    .challenges { background: #F4F6F9; }
+    .challenge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .challenge-card { background: #fff; border-radius: 12px; padding: 32px 24px; border-left: 4px solid #151E32; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .challenge-card h3 { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 12px; line-height: 1.5; }
+    .challenge-card p { font-size: 13px; color: #64748B; line-height: 1.7; }
+
+    /* WHAT WE DO */
+    .what-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 60px; align-items: start; }
+    .what-text p { font-size: 16px; color: #475569; line-height: 1.9; margin-bottom: 20px; }
+    .what-visual { background: #F4F6F9; border-radius: 16px; padding: 40px; }
+    .what-visual h4 { font-size: 14px; font-weight: 700; color: #151E32; margin-bottom: 20px; letter-spacing: 1px; }
+    .cycle { display: flex; flex-direction: column; gap: 0; }
+    .cycle-item { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #fff; border-radius: 8px; margin-bottom: 4px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .cycle-num { width: 32px; height: 32px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .cycle-item span { font-size: 14px; font-weight: 600; color: #151E32; }
+    .cycle-arrow { text-align: center; color: #ccc; font-size: 20px; padding: 2px 0; }
+
+    /* FEATURES */
+    .features { background: #F4F6F9; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .feature-card { background: #fff; border-radius: 12px; padding: 36px 28px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .feature-icon { font-size: 36px; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 16px; font-weight: 700; color: #151E32; margin-bottom: 12px; }
+    .feature-card p { font-size: 14px; color: #475569; line-height: 1.7; }
+
+    /* SCOPE */
+    .scope-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+    .scope-item { display: flex; align-items: flex-start; gap: 14px; padding: 24px; background: #F4F6F9; border-radius: 10px; }
+    .scope-check { width: 24px; height: 24px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+    .scope-item h4 { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 6px; }
+    .scope-item p { font-size: 13px; color: #64748B; line-height: 1.6; }
+
+    /* FLOW */
+    .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; position: relative; }
+    .flow-step { background: #F4F6F9; border-radius: 12px; padding: 28px 20px; text-align: center; position: relative; }
+    .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: #ccc; font-size: 20px; z-index: 1; }
+    .flow-step-num { width: 40px; height: 40px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; margin: 0 auto 16px; }
+    .flow-step h4 { font-size: 14px; font-weight: 700; color: #151E32; margin-bottom: 8px; }
+    .flow-step p { font-size: 12px; color: #64748B; line-height: 1.6; }
+    .flow-note { margin-top: 24px; text-align: center; font-size: 14px; color: #f97316; font-weight: 600; }
+
+    /* FAQ */
+    .faq { background: #F4F6F9; }
+    .faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: #fff; border-radius: 10px; padding: 28px 32px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .faq-q { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start; }
+    .faq-q::before { content: "Q"; background: #151E32; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+    .faq-a { font-size: 14px; color: #475569; line-height: 1.8; padding-left: 36px; }
+
+    /* CTA BLOCK */
+    .cta-block { background: #151E32; padding: 80px 48px; text-align: center; color: #fff; }
+    .cta-block h2 { font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+    .cta-block p { font-size: 16px; opacity: 0.7; margin-bottom: 36px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { display: inline-block; background: #fff; color: #151E32; padding: 16px 40px; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none; }
+    .btn-ghost { display: inline-block; border: 2px solid rgba(255,255,255,0.5); color: #fff; padding: 14px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+
+    /* FOOTER */
+    footer { background: #0F172A; color: rgba(255,255,255,0.5); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    footer .footer-logo { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 2px; }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin-left: 24px; }
+
+    @media (max-width: 768px) {
+      header { padding: 12px 20px; }
+      nav a { display: none; }
+      .page-hero { padding: 120px 20px 60px; }
+      .page-hero h1 { font-size: 28px; }
+      .section { padding: 60px 20px; }
+      .challenge-grid, .features-grid { grid-template-columns: 1fr; }
+      .what-grid, .scope-list { grid-template-columns: 1fr; }
+      .flow-steps { grid-template-columns: 1fr 1fr; }
+      .numbers-bar { gap: 40px; padding: 40px 20px; }
+    }
+  
+</style>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header"><a aria-label="BRAIDEA トップへ" class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="nav-toggle"><span></span><span></span><span></span></button><nav aria-label="メインメニュー" class="site-nav" id="site-nav"><a aria-current="page" href="services.html">サービス</a><a href="index.html#flow">ご支援の流れ</a><a href="download.html">資料ダウンロード</a><a href="company.html">会社情報</a><a class="nav-cta" href="contact.html">お問い合わせ</a></nav></header><div class="page-hero">
+<p class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="services.html">サービス</a> &gt; ブランディング</p>
+<div class="service-tag">SERVICE 10</div>
+<h1>ブランディング（AI時代のブランド設計）</h1>
+<p class="lead">ブランディングとは、自社が誰に、どんな価値を約束する会社なのかを定め、それを言葉・デザイン・体験として一貫して伝えることで、選ばれる理由をつくる取り組みです。BRAIDEAは、AIが情報を要約して届ける時代に合わせ、人にもAIにも正しく伝わるブランドの設計と、その浸透までを支援します。</p>
+<div class="hero-cta-wrap">
+<a class="btn-primary" href="contact.html">この内容で相談する</a>
+<a class="btn-outline" href="download.html">資料ダウンロード</a>
+</div>
+</div>
+<section class="section challenges"><div class="section-inner">
+<div class="section-label">CHALLENGES</div>
+<h2 class="section-title">こんな状態になっていませんか</h2>
+<p class="section-text">何をしている会社か、なぜ選ぶべきかが一言で伝わらないと、人にもAIにも正しく紹介されません。</p>
+<div class="challenge-grid"><div class="challenge-card"><h3>自社の強みを一言で言えない</h3><p>社内でも説明がばらばらで、外に伝わっていない。</p></div><div class="challenge-card"><h3>価格や条件で比べられてしまう</h3><p>他社との違いが伝わらず、選ばれる理由が価格だけになっている。</p></div><div class="challenge-card"><h3>事業が広がり、印象がぼやけている</h3><p>事業を増やした結果、何の会社なのか分かりにくくなっている。</p></div><div class="challenge-card"><h3>AIに自社を正しく説明してもらえない</h3><p>AIに聞くと、自社の説明が古かったり、別の事業と混ざったりしている。</p></div></div>
+</div></section>
+<section class="section"><div class="section-inner">
+<div class="section-label">WHAT WE DO</div>
+<h2 class="section-title">BRAIDEAのブランディング支援とは</h2>
+<div class="what-grid"><div class="what-text"><p>最初に、経営者や社員、顧客への聞き取りと市場の調査から、自社が約束できる価値と、競合との違いを言葉にします。そのうえで、ブランドの定義、メッセージ、トーン、ロゴや色などの見え方を設計します。</p><p>AI時代のブランディングで大切なのは、何の会社かを一文で言い切れることと、その説明がサイト、会社情報、外部のプロフィールで揃っていることです。BRAIDEAは、ブランドの設計をWebサイト・SEO・AI検索対策・コンテンツまで一続きで実装できることが強みです。</p><p>つくって終わりにせず、社内への浸透と、マーケティングや採用での使い方まで伴走します。</p></div>
+<div class="what-visual"><h4>進め方の全体像</h4><div class="cycle"><div class="cycle-item"><div class="cycle-num">1</div><span>聞き取りと市場の調査</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">2</div><span>価値と違いの言語化</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">3</div><span>ブランドの定義とメッセージ</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">4</div><span>見え方（デザイン）の設計</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">5</div><span>サイト・発信への展開と浸透</span></div></div></div></div>
+</div></section>
+<section class="section section-alt"><div class="section-inner">
+<div class="section-label">SCOPE OF SUPPORT</div>
+<h2 class="section-title">支援内容</h2>
+<div class="scope-list"><div class="scope-item"><div class="scope-check"></div><div><h4>ブランド戦略の策定</h4><p>提供価値、対象顧客、競合との違い、ブランドの約束を定義します。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>事業の定義文・メッセージづくり</h4><p>一文・三文・三百字の説明文と、キャッチコピーを作ります。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>ロゴ・ビジュアルの設計</h4><p>ロゴ、色、書体、写真のトーンなど、見え方の基準をつくります。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>Webサイトへの展開</h4><p>ブランドの考え方をサイトの構成・文章・デザインに落とし込みます。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>AI検索を見据えた情報の整備</h4><p>社名と事業の説明をサイト内外で揃え、AIに正しく伝わるようにします。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>社内浸透・ガイドライン</h4><p>ブランドガイドラインの作成と、社内向けの説明会を行います。</p></div></div></div>
+</div></section>
+<section class="section features"><div class="section-inner">
+<div class="section-label">OUR APPROACH</div>
+<h2 class="section-title">BRAIDEAの進め方</h2>
+<div class="features-grid features-3"><div class="feature-card"><div class="approach-num">01</div><h3>言葉から始める</h3><p>デザインの前に、何を約束する会社かを言葉で決めます。</p></div><div class="feature-card"><div class="approach-num">02</div><h3>AIに伝わる形にする</h3><p>ブランドの定義を、サイトや会社情報、外部プロフィールまで一貫させます。</p></div><div class="feature-card"><div class="approach-num">03</div><h3>マーケティングまでつなげる</h3><p>ブランドの設計を、集客や採用の施策にそのまま活かします。</p></div></div>
+</div></section>
+<section class="section"><div class="section-inner">
+<div class="section-label">FLOW</div>
+<h2 class="section-title">ご支援の流れ</h2>
+<div class="flow-steps"><div class="flow-step"><div class="flow-step-num">1</div><h4>無料相談・ヒアリング</h4><p>事業の目標、いまの課題、社内の体制を伺います。オンラインで30〜60分です。</p></div><div class="flow-step"><div class="flow-step-num">2</div><h4>現状の診断</h4><p>サイト・データ・競合・これまでの施策を確認し、伸びしろと優先順位を整理します。</p></div><div class="flow-step"><div class="flow-step-num">3</div><h4>支援内容のご提案</h4><p>目標から逆算した進め方、体制、費用をご提案します。</p></div><div class="flow-step"><div class="flow-step-num">4</div><h4>実行と定例での改善</h4><p>定例ミーティングとレポートで、結果を見ながら次の打ち手を決めていきます。</p></div></div>
+<div class="price-box"><div class="price-label">料金の目安</div><p>調査の範囲と、ロゴやサイトなど制作物の有無によって変わるため、個別にお見積りします。</p></div>
+</div></section>
+<section class="section faq"><div class="section-inner">
+<div class="section-label">FAQ</div>
+<h2 class="section-title">よくある質問</h2>
+<div class="faq-list"><div class="faq-item"><div class="faq-q">ブランディングとマーケティングは何が違いますか？</div><div class="faq-a">ブランディングは「何の会社として選ばれたいか」を決めて一貫させること、マーケティングはそれを顧客に届けて成果につなげる活動です。BRAIDEAは両方を分けずに支援します。</div></div><div class="faq-item"><div class="faq-q">AI時代のブランディングは、これまでと何が変わりますか？</div><div class="faq-a">AIが企業を要約して紹介するようになったため、自社の説明がWeb上で一貫していることの重要性が増しています。一文で言い切れる定義と、それを裏づける事例や情報を揃えることが、これまで以上に大切になります。</div></div><div class="faq-item"><div class="faq-q">ロゴの作り直しも必要ですか？</div><div class="faq-a">必ずしも必要ではありません。まず言葉と考え方を整え、見え方を変える必要があるかはその後に判断します。</div></div><div class="faq-item"><div class="faq-q">小さな会社でも依頼できますか？</div><div class="faq-a">はい。規模に合わせて、調査や制作の範囲を調整してご提案します。</div></div></div>
+</div></section>
+<section class="section section-alt related-services"><div class="section-inner">
+<div class="section-label">RELATED</div>
+<h2 class="section-title">あわせて検討されることが多い支援</h2>
+<div class="related-grid"><a class="related-service" href="service-03-seo.html"><span class="related-tag">SERVICE 03</span><strong>SEO・AI検索対策</strong><span class="related-arrow">→</span></a><a class="related-service" href="service-01-marketing.html"><span class="related-tag">SERVICE 01</span><strong>マーケティング伴走支援</strong><span class="related-arrow">→</span></a><a class="related-service" href="service-09-recruit.html"><span class="related-tag">SERVICE 09</span><strong>採用マーケティング</strong><span class="related-arrow">→</span></a></div>
+</div></section>
+<div class="cta-block" id="cta">
+<h2>まずは無料でご相談ください</h2>
+<p>施策が決まっていない段階でも構いません。現状の整理からお手伝いします。</p>
+<div class="cta-buttons">
+<a class="btn-white" href="contact.html">無料相談を申し込む</a>
+<a class="btn-ghost" href="download.html">資料ダウンロード</a>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><p>AI時代に、選ばれ続ける企業をつくる。<br/>ブランディングとマーケティングを、戦略から実行・内製化まで伴走します。</p></div><div class="footer-col"><h3>SERVICES</h3><ul><li><a href="service-10-branding.html">ブランディング</a></li><li><a href="service-01-marketing.html">マーケティング伴走支援</a></li><li><a href="service-03-seo.html">SEO・AI検索対策</a></li><li><a href="service-05-content.html">コンテンツ・オウンドメディア</a></li><li><a href="service-04-lpo.html">Webサイト・LP改善</a></li><li><a href="service-02-digital.html">運用型広告</a></li><li><a href="service-06-sns.html">SNS運用</a></li><li><a href="service-07-email.html">メール・MA／CRM</a></li><li><a href="service-08-inhouse.html">組織づくり・内製化</a></li><li><a href="service-09-recruit.html">採用マーケティング</a></li></ul></div><div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div><div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>
+<script defer="" src="assets/js/main.js"></script></body>
+</html>

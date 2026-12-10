@@ -18,6 +18,7 @@ PAGES = {
  'service-07-email': ('email-marketing', 'services'),
  'service-08-inhouse': ('inhouse', 'services'),
  'service-09-recruit': ('recruitment-marketing', 'services'),
+ 'service-10-branding': ('branding', 'services'),
  'cases': ('cases', None),
  'case-detail': ('case-detail', 'cases'),
  'download': ('download', None),
@@ -54,6 +55,16 @@ shutil.copy(SITE+'/assets/js/main.js', OUT+'/assets/js/main.js')
 os.makedirs(OUT+'/assets/video', exist_ok=True)
 open(OUT+'/assets/video/README.txt','w').write('hero.mp4 (と任意で hero-poster.jpg) をここに置くと、トップの背景動画として再生されます。\n')
 
+def wp_path(href):
+    m = re.match(r'^([\w-]+)\.html(#[\w-]+)?$', href)
+    if m and m.group(1) in PAGES: return path_of(m.group(1)) + (m.group(2) or '')
+    if href == 'privacy.html': return '/information-security-policy/'
+    return href
+def convert_wp(html):
+    return re.sub(r'\b(href)=(["\'])([^"\']*)\2', lambda m: f'{m.group(1)}={m.group(2)}{wp_path(m.group(3))}{m.group(2)}', html)
+EXPORT = os.path.join(os.path.dirname(os.path.abspath(OUT)), '..', 'dist', 'wp-page-content')
+os.makedirs(EXPORT, exist_ok=True)
+
 header_html = footer_html = None
 templates = {}
 for page in PAGES:
@@ -67,6 +78,11 @@ for page in PAGES:
         header_html, footer_html = str(h), str(f)
     h.decompose(); f.decompose()
     templates[page] = convert(body.decode_contents())
+    if page.startswith('service-'):
+        # WordPress 固定ページ本文用（編集はテキストタブで）。本文が入っていればテンプレートはそちらを表示する
+        open(os.path.join(EXPORT, PAGES[page][0] + '.html'), 'w', encoding='utf-8').write(convert_wp(body.decode_contents()).strip() + '\n')
+        templates[page] = "<?php if ( braidea_use_page_body() ) : the_content(); else : ?>\n" + templates[page] + "\n<?php endif; ?>"
+
 
 # --- header.php / footer.php ---
 hdr = convert(header_html)
@@ -119,7 +135,7 @@ open(OUT+'/functions.php','w').write(f"""<?php
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.3' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
+define( 'BRAIDEA_VER', '1.0.4' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
 add_action( 'after_setup_theme', function () {{
 \tadd_theme_support( 'title-tag' );
@@ -139,6 +155,19 @@ function braidea_page_key() {{
 \t}}
 \treturn '';
 }}
+
+/** サービスページ: 固定ページ本文が入っていれば、テンプレートの静的本文の代わりに表示する */
+function braidea_use_page_body() {{
+	if ( ! is_page() ) return false;
+	if ( strpos( braidea_page_key(), 'service-' ) !== 0 ) return false;
+	return trim( (string) get_post_field( 'post_content', get_queried_object_id() ) ) !== '';
+}}
+add_action( 'wp', function () {{
+	if ( braidea_use_page_body() ) {{
+		remove_filter( 'the_content', 'wpautop' );
+		remove_filter( 'the_content', 'wptexturize' );
+	}}
+}} );
 
 add_action( 'wp_enqueue_scripts', function () {{
 \t$uri = get_template_directory_uri();

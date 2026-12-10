@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.3' );
+define( 'BRAIDEA_VER', '1.0.4' );
 /** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */
 if ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
@@ -29,6 +29,7 @@ function braidea_page_key() {
 		'email-marketing' => 'service-07-email',
 		'inhouse' => 'service-08-inhouse',
 		'recruitment-marketing' => 'service-09-recruit',
+		'branding' => 'service-10-branding',
 		'cases' => 'cases',
 		'case-detail' => 'case-detail',
 		'download' => 'download',
@@ -41,6 +42,19 @@ function braidea_page_key() {
 	}
 	return '';
 }
+
+/** サービスページ: 固定ページ本文が入っていれば、テンプレートの静的本文の代わりに表示する */
+function braidea_use_page_body() {
+	if ( ! is_page() ) return false;
+	if ( strpos( braidea_page_key(), 'service-' ) !== 0 ) return false;
+	return trim( (string) get_post_field( 'post_content', get_queried_object_id() ) ) !== '';
+}
+add_action( 'wp', function () {
+	if ( braidea_use_page_body() ) {
+		remove_filter( 'the_content', 'wpautop' );
+		remove_filter( 'the_content', 'wptexturize' );
+	}
+} );
 
 add_action( 'wp_enqueue_scripts', function () {
 	$uri = get_template_directory_uri();

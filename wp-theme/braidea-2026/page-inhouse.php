@@ -4,137 +4,65 @@
  */
 get_header();
 ?>
-
+<?php if ( braidea_use_page_body() ) : the_content(); else : ?>
 
 <div class="page-hero">
-<p class="breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">TOP</a> &gt; <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">サービス</a> &gt; マーケティング組織開発・インハウス化支援</p>
+<p class="breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">TOP</a> &gt; <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">サービス</a> &gt; 組織づくり・内製化</p>
 <div class="service-tag">SERVICE 08</div>
-<h1>マーケティング組織開発<br/>/ インハウス化支援</h1>
-<p class="sub">組織設計 / 人材育成 / 体制構築 / 内製化支援</p>
-<p class="lead">「外注依存でノウハウが社内に溜まらない」「マーケ担当を採用したが育て方がわからない」——<br/>
-  BRAIDEAは、マーケティング組織の立ち上げから既存チームの強化・インハウス化まで、<br/>自走できる組織づくりを伴走支援します。</p>
+<h1>マーケティング組織づくり・内製化支援</h1>
+<p class="lead">マーケティング組織づくり・内製化支援では、社内でマーケティングを計画・実行・改善できるよう、体制の設計、担当者の育成、業務の仕組み化を支援します。BRAIDEAは、外部に頼り続ける状態ではなく、貴社が自分たちで判断し動ける状態をゴールにしています。</p>
 <div class="hero-cta-wrap">
-<a class="btn-primary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">無料相談を申し込む</a>
-<a class="btn-outline" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料をダウンロード</a>
+<a class="btn-primary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">この内容で相談する</a>
+<a class="btn-outline" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料ダウンロード</a>
 </div>
 </div>
-<div class="num-label">組織開発・インハウス化支援実績</div>
-<div class="num-item"><div class="num-value">200<span>+</span></div><div class="num-label">育成・研修支援人数</div></div>
-<div class="num-item"><div class="num-value">12<span>ヶ月</span></div><div class="num-label">平均インハウス化達成期間</div></div>
-<div class="num-item"><div class="num-value">88<span>%</span></div><div class="num-label">自走達成率</div></div>
-<section class="section challenges">
-<div class="section-inner">
+<section class="section challenges"><div class="section-inner">
 <div class="section-label">CHALLENGES</div>
-<h2 class="section-title">こんな課題を抱えていませんか？</h2>
-<div class="challenge-grid">
-<div class="challenge-card"><h3>外注に頼りすぎてノウハウが溜まらない</h3><p>代理店や外注パートナーに任せっきりで、社内にマーケティングの知見が蓄積されていない。</p></div>
-<div class="challenge-card"><h3>マーケ担当を採用したが育て方がわからない</h3><p>若手や異職種からの転換メンバーを採用したものの、育成プランも評価基準も整備されていない。</p></div>
-<div class="challenge-card"><h3>マーケ部門を新設したいが設計方法が不明</h3><p>マーケティング組織をゼロから立ち上げたいが、どんな役割・人員構成が必要かわからない。</p></div>
-<div class="challenge-card"><h3>担当者が辞めると施策が止まる</h3><p>特定の担当者に依存した運用になっており、退職・異動のたびにノウハウがリセットされる。</p></div>
-<div class="challenge-card"><h3>各施策が分断されていて全体最適ができない</h3><p>広告・SEO・SNS・コンテンツがそれぞれ別の担当・部署で動いており、連携が取れていない。</p></div>
-<div class="challenge-card"><h3>経営陣とマーケの共通言語がない</h3><p>マーケの成果を経営指標（売上・ROI）で説明できず、予算獲得や優先度設定が難しい。</p></div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="section-inner">
-<div class="section-label">ROADMAP</div>
-<h2 class="section-title">インハウス化の3つのフェーズ</h2>
-<p class="section-text">外注依存から内製化まで、現状に応じた3フェーズで段階的に組織を強化します。</p>
-<div class="roadmap">
-<div class="roadmap-card phase1">
-<div class="roadmap-phase">PHASE 01</div>
-<h3>現状診断・<br/>組織設計</h3>
-<ul class="roadmap-list">
-<li>マーケ組織・体制の現状診断</li>
-<li>ロールデザイン・KPI設計</li>
-<li>採用要件・育成計画の策定</li>
-<li>外注先との役割分担整理</li>
-</ul>
-</div>
-<div class="roadmap-card phase2">
-<div class="roadmap-phase">PHASE 02</div>
-<h3>伴走支援・<br/>スキル移転</h3>
-<ul class="roadmap-list">
-<li>実務を通じたOJTスタイル育成</li>
-<li>施策ごとのマニュアル整備</li>
-<li>ワークショップ・研修の実施</li>
-<li>ツール選定・運用ルール策定</li>
-</ul>
-</div>
-<div class="roadmap-card phase3">
-<div class="roadmap-phase">PHASE 03</div>
-<h3>自走化・<br/>継続改善</h3>
-<ul class="roadmap-list">
-<li>社内チームの独立運用開始</li>
-<li>定例レビュー・顧問支援に移行</li>
-<li>採用・評価制度への組み込み</li>
-<li>次フェーズの成長戦略立案</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-<section class="section" style="background:#F4F6F9;">
-<div class="section-inner">
+<h2 class="section-title">こんな状態になっていませんか</h2>
+<p class="section-text">外部のパートナーに任せきりでは、ノウハウが社内に残らず、担当が替わるたびに振り出しに戻ってしまいます。</p>
+<div class="challenge-grid"><div class="challenge-card"><h3>社内にノウハウが残らない</h3><p>外注先に任せた結果、社内では何がどう動いているか分からない。</p></div><div class="challenge-card"><h3>担当者が育たない</h3><p>教える人も仕組みもなく、担当者が手探りで進めている。</p></div><div class="challenge-card"><h3>マーケティング部門をつくりたい</h3><p>新設や強化をしたいが、どんな役割と人数が必要か分からない。</p></div><div class="challenge-card"><h3>属人化している</h3><p>特定の担当者しか分からない業務が多く、異動や退職のたびに止まる。</p></div></div>
+</div></section>
+<section class="section"><div class="section-inner">
 <div class="section-label">WHAT WE DO</div>
+<h2 class="section-title">BRAIDEAの組織づくり・内製化支援とは</h2>
+<div class="what-grid"><div class="what-text"><p>最初に、いまの業務と体制を棚卸しし、社内で担う領域と外部に任せる領域を分けます。そのうえで、必要な役割、採用や育成の計画、業務の手順と判断基準を整えます。</p><p>当社が実務を担いながら、担当者と一緒に手を動かし、少しずつ社内に移していく進め方が基本です。研修だけで終わらせず、実際の業務の中で身につけていただきます。</p></div>
+<div class="what-visual"><h4>進め方の全体像</h4><div class="cycle"><div class="cycle-item"><div class="cycle-num">1</div><span>業務と体制の棚卸し</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">2</div><span>社内と外部の役割分担</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">3</div><span>育成計画と手順の整備</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">4</div><span>伴走しながら実務を移管</span></div><div class="cycle-arrow">↓</div><div class="cycle-item"><div class="cycle-num">5</div><span>自走の確認と卒業</span></div></div></div></div>
+</div></section>
+<section class="section section-alt"><div class="section-inner">
+<div class="section-label">SCOPE OF SUPPORT</div>
 <h2 class="section-title">支援内容</h2>
-<div class="scope-list">
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span></div><div><h4>マーケティング組織の立ち上げ設計</h4><p>役割定義・人員構成・KPI設計・ツール選定など、組織ゼロからの構築を支援。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span></div><div><h4>採用要件定義・面接支援</h4><p>マーケ担当者・マネージャーの採用要件の整備と選考プロセスへの参画支援。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"></path><path d="M20 4h-6a3 3 0 0 0-1 .2M20 4v14h-7"></path></svg></span></div><div><h4>育成プログラム・ワークショップ設計</h4><p>実務に直結したカリキュラム設計と、ハンズオン型のワークショップ実施。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><rect height="17" rx="2" width="14" x="5" y="4"></rect><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"></path></svg></span></div><div><h4>施策マニュアル・SOP整備</h4><p>広告・SEO・SNS等の施策ごとの標準作業手順書（SOP）を整備し属人化を解消。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg></span></div><div><h4>外注パートナーとの役割分担整理</h4><p>代理店・フリーランスとの業務分担を再設計し、内製と外注の最適バランスを構築。</p></div></div>
-<div class="scope-item"><div class="scope-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span></div><div><h4>顧問・アドバイザリー支援</h4><p>自走後も月次定例・相談対応で継続的なグロースを支援する顧問プランも提供。</p></div></div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="section-inner">
-<div class="section-label">WHY BRAIDEA</div>
-<h2 class="section-title">BRAIDEAが選ばれる6つの理由</h2>
-<div class="features-grid">
-<div class="feature-card"><div class="feature-num">POINT 01</div><h3>「自走」にコミットする伴走スタイル</h3><p>依存関係を作らない支援を方針とし、社内チームが自走できる状態を最終ゴールとして設定します。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 02</div><h3>実務経験者によるOJT育成</h3><p>研修だけでなく実際の施策を通じた現場OJTで、すぐ使えるスキルを習得できます。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 03</div><h3>全施策領域をカバーする知見</h3><p>広告・SEO・SNS・コンテンツ・MAなど全領域のノウハウを持つため、横断的な組織設計が可能です。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 04</div><h3>経営視点でのKPI設計</h3><p>マーケの施策を売上・ROI・LTVと結びつけ、経営陣への説明力を持てる組織づくりを支援。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 05</div><h3>採用から育成まで一気通貫</h3><p>採用要件の定義・面接支援・入社後の育成まで、人材面での組織強化を包括的にサポート。</p></div>
-<div class="feature-card"><div class="feature-num">POINT 06</div><h3>生成AI活用を組み込んだ体制設計</h3><p>ChatGPT / Claude等を業務に組み込み、少人数でも高いアウトプットが出せる組織を構築します。</p></div>
-</div>
-</div>
-</section>
-<section class="section" style="background:#F4F6F9;">
-<div class="section-inner">
+<div class="scope-list"><div class="scope-item"><div class="scope-check"></div><div><h4>体制の設計</h4><p>必要な役割、人数、社外パートナーとの分担を設計します。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>担当者の育成</h4><p>実務に伴走しながら、考え方と手順を身につけていただきます。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>業務の仕組み化</h4><p>手順書、判断基準、レポートの型を整え、属人化を減らします。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>採用の支援</h4><p>マーケティング人材の要件定義や面接の設計を支援します。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>ツールと計測の整備</h4><p>社内で使い続けられる計測とレポートの環境をつくります。</p></div></div><div class="scope-item"><div class="scope-check"></div><div><h4>生成AIの活用</h4><p>業務に生成AIを組み込み、少人数でも回る体制をつくります。</p></div></div></div>
+</div></section>
+<section class="section features"><div class="section-inner">
+<div class="section-label">OUR APPROACH</div>
+<h2 class="section-title">BRAIDEAの進め方</h2>
+<div class="features-grid features-3"><div class="feature-card"><div class="approach-num">01</div><h3>実務の中で育てる</h3><p>研修だけでなく、実際の業務を一緒に進めながら身につけていただきます。</p></div><div class="feature-card"><div class="approach-num">02</div><h3>卒業を前提にする</h3><p>どの状態になったら支援を終えるかを、最初に決めておきます。</p></div><div class="feature-card"><div class="approach-num">03</div><h3>仕組みとして残す</h3><p>手順と判断基準を言葉にし、担当が替わっても続く状態をつくります。</p></div></div>
+</div></section>
+<section class="section"><div class="section-inner">
 <div class="section-label">FLOW</div>
-<h2 class="section-title">支援の流れ</h2>
-<div class="flow-steps">
-<div class="flow-step"><div class="flow-num">1</div><h4>組織診断・ゴール設定</h4><p>現状の体制・スキル・課題を整理し、インハウス化のゴールと期間を設定。</p></div>
-<div class="flow-step"><div class="flow-num">2</div><h4>育成計画・マニュアル整備</h4><p>ロールごとの育成プラン・SOP・ツール選定を行い、組織の基盤を整備。</p></div>
-<div class="flow-step"><div class="flow-num">3</div><h4>OJT・ワークショップ実施</h4><p>実務を通じた育成と定期的なワークショップで、スキルと自信を着実に積み上げる。</p></div>
-<div class="flow-step"><div class="flow-num">4</div><h4>自走・顧問支援へ移行</h4><p>独立運用開始後も月次定例・相談対応で継続的なグロースをサポート。</p></div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="section-inner">
+<h2 class="section-title">ご支援の流れ</h2>
+<div class="flow-steps"><div class="flow-step"><div class="flow-step-num">1</div><h4>無料相談・ヒアリング</h4><p>事業の目標、いまの課題、社内の体制を伺います。オンラインで30〜60分です。</p></div><div class="flow-step"><div class="flow-step-num">2</div><h4>現状の診断</h4><p>サイト・データ・競合・これまでの施策を確認し、伸びしろと優先順位を整理します。</p></div><div class="flow-step"><div class="flow-step-num">3</div><h4>支援内容のご提案</h4><p>目標から逆算した進め方、体制、費用をご提案します。</p></div><div class="flow-step"><div class="flow-step-num">4</div><h4>実行と定例での改善</h4><p>定例ミーティングとレポートで、結果を見ながら次の打ち手を決めていきます。</p></div></div>
+<div class="price-box"><div class="price-label">料金の目安</div><p>体制の規模と支援の期間によって変わるため、個別にお見積りします。</p></div>
+</div></section>
+<section class="section faq"><div class="section-inner">
 <div class="section-label">FAQ</div>
-<h2 class="section-title">よくあるご質問</h2>
-<div class="faq-list">
-<div class="faq-item"><div class="faq-q">マーケ担当が1名もいない状態から支援してもらえますか？</div><div class="faq-a">はい。採用要件の定義・面接支援から入社後の育成まで、ゼロからの組織構築に対応しています。採用前の段階での体制設計相談も歓迎です。</div></div>
-<div class="faq-item"><div class="faq-q">完全インハウス化は難しい場合はどうなりますか？</div><div class="faq-a">完全内製化がゴールでなくても問題ありません。「コア業務は内製、専門領域は外注」というハイブリッド体制の構築も支援しています。</div></div>
-<div class="faq-item"><div class="faq-q">研修・ワークショップはどのような形式で実施しますか？</div><div class="faq-a">オンライン・オフライン両方に対応しています。座学型の研修だけでなく、実際の施策を題材にしたハンズオン型ワークショップが中心です。</div></div>
-<div class="faq-item"><div class="faq-q">自走後も継続的にサポートしてもらえますか？</div><div class="faq-a">はい。月次定例・Slack相談対応・四半期レビューなどの顧問プランをご用意しています。独立後も必要なときに頼れる体制を維持できます。</div></div>
-</div>
-</div>
-</section>
-<section class="bottom-cta">
-<h2>マーケティングを、<br/>「外注する力」から「自社の力」へ。</h2>
-<p>まずは貴社のマーケ組織の現状をヒアリングします。</p>
+<h2 class="section-title">よくある質問</h2>
+<div class="faq-list"><div class="faq-item"><div class="faq-q">内製化までどのくらいかかりますか？</div><div class="faq-a">体制と担当者の経験によりますが、半年から1年程度で主要な業務を社内に移すことを目安にしています。</div></div><div class="faq-item"><div class="faq-q">担当者が一人しかいませんが大丈夫ですか？</div><div class="faq-a">大丈夫です。一人でも回せるよう、業務の優先順位づけと、生成AIや外部パートナーの使い方を一緒に設計します。</div></div><div class="faq-item"><div class="faq-q">研修だけをお願いすることはできますか？</div><div class="faq-a">可能です。ただし、学んだことを実務に移すところで止まりやすいため、実務への伴走とあわせることをおすすめしています。</div></div><div class="faq-item"><div class="faq-q">支援が終わったあとも相談できますか？</div><div class="faq-a">はい。卒業後も、必要なときにスポットで相談いただける形をご用意できます。</div></div></div>
+</div></section>
+<section class="section section-alt related-services"><div class="section-inner">
+<div class="section-label">RELATED</div>
+<h2 class="section-title">あわせて検討されることが多い支援</h2>
+<div class="related-grid"><a class="related-service" href="<?php echo esc_url( home_url( '/services/marketing/' ) ); ?>"><span class="related-tag">SERVICE 01</span><strong>マーケティング伴走支援</strong><span class="related-arrow">→</span></a><a class="related-service" href="<?php echo esc_url( home_url( '/services/lpo/' ) ); ?>"><span class="related-tag">SERVICE 04</span><strong>Webサイト・LP改善</strong><span class="related-arrow">→</span></a><a class="related-service" href="<?php echo esc_url( home_url( '/services/recruitment-marketing/' ) ); ?>"><span class="related-tag">SERVICE 09</span><strong>採用マーケティング</strong><span class="related-arrow">→</span></a></div>
+</div></section>
+<div class="cta-block" id="cta">
+<h2>まずは無料でご相談ください</h2>
+<p>施策が決まっていない段階でも構いません。現状の整理からお手伝いします。</p>
 <div class="cta-buttons">
 <a class="btn-white" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">無料相談を申し込む</a>
-<a class="btn-outline-white" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料をダウンロード</a>
+<a class="btn-ghost" href="<?php echo esc_url( home_url( '/download/' ) ); ?>">資料ダウンロード</a>
 </div>
-</section>
+</div>
 
 
+<?php endif; ?>
 <?php get_footer();
