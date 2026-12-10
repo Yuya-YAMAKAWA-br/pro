@@ -129,13 +129,14 @@ for page, content in templates.items():
 
 # --- functions.php ---
 page_map = ',\n'.join(f"\t\t'{('front' if p=='index' else PAGES[p][0])}' => '{p}'" for p in PAGES)
+page_map += ",\n\t\t'contact-confirm' => 'contact',\n\t\t'contact-error' => 'contact',\n\t\t'contact-thanks' => 'contact'"
 open(OUT+'/functions.php','w').write(f"""<?php
 /**
  * BRAIDEA 2026 theme
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.5' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
+define( 'BRAIDEA_VER', '1.0.6' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
 add_action( 'after_setup_theme', function () {{
 \tadd_theme_support( 'title-tag' );

@@ -49,12 +49,7 @@ get_header();
 <div class="info-block">
 <h3>サービスページ</h3>
 <p style="margin-bottom:16px;">ご相談前に各サービスの詳細をご確認いただけます。</p>
-<ul class="service-links">
-<li><a href="<?php echo esc_url( home_url( '/services/marketing/' ) ); ?>">総合マーケティング伴走 <span>→</span></a></li>
-<li><a href="<?php echo esc_url( home_url( '/services/digital/' ) ); ?>">デジタル集客（運用型広告） <span>→</span></a></li>
-<li><a href="<?php echo esc_url( home_url( '/services/seo/' ) ); ?>">サイト改善（LLMO / SEO） <span>→</span></a></li>
-<li><a href="<?php echo esc_url( home_url( '/services/lpo/' ) ); ?>">LPO / UI・UX / 解析 / 生成AI導入 <span>→</span></a></li>
-</ul>
+<ul class="service-links"><li><a href="<?php echo esc_url( home_url( '/services/branding/' ) ); ?>">ブランディング <span>→</span></a></li><li><a href="<?php echo esc_url( home_url( '/services/marketing/' ) ); ?>">マーケティング伴走支援 <span>→</span></a></li><li><a href="<?php echo esc_url( home_url( '/services/seo/' ) ); ?>">SEO・AI検索対策 <span>→</span></a></li><li><a href="<?php echo esc_url( home_url( '/services/content-marketing/' ) ); ?>">コンテンツ・オウンドメディア <span>→</span></a></li><li><a href="<?php echo esc_url( home_url( '/services/sales/' ) ); ?>">営業支援 <span>→</span></a></li><li><a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">サービス一覧 <span>→</span></a></li></ul>
 </div>
 <div class="info-block">
 <h3>直接のお問い合わせ</h3>

@@ -277,6 +277,12 @@ for page in PAGES:
             if h4 and h4.get_text(strip=True)=='最寄り駅': item.decompose()
         for a in body.select('a.btn-map'): a['href']='contact.html'
     if page=='contact':
+        ul = body.select_one('ul.service-links')
+        if ul:
+            ul.clear()
+            for k in ['service-10-branding','service-01-marketing','service-03-seo','service-05-content','service-09-sales']:
+                ul.append(BeautifulSoup(f'<li><a href="{k}.html">{SHORT[k]} <span>→</span></a></li>','html.parser'))
+            ul.append(BeautifulSoup('<li><a href="services.html">サービス一覧 <span>→</span></a></li>','html.parser'))
         grp = body.select_one('.checkbox-item')
         if grp:
             grp = grp.parent

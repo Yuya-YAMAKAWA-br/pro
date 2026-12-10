@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.5' );
+define( 'BRAIDEA_VER', '1.0.6' );
 /** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */
 if ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
@@ -34,7 +34,10 @@ function braidea_page_key() {
 		'case-detail' => 'case-detail',
 		'download' => 'download',
 		'company' => 'company',
-		'contact' => 'contact'
+		'contact' => 'contact',
+		'contact-confirm' => 'contact',
+		'contact-error' => 'contact',
+		'contact-thanks' => 'contact'
 	);
 	if ( is_page() ) {
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
