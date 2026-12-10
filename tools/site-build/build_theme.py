@@ -34,7 +34,7 @@ def php_url(href):
     if m and m.group(1) in PAGES:
         return "<?php echo esc_url( home_url( '%s' ) ); ?>%s" % (path_of(m.group(1)), m.group(2) or '')
     m = re.match(r'^privacy\.html$', href)
-    if m: return "<?php echo esc_url( home_url( '/privacy/' ) ); ?>"
+    if m: return "<?php echo esc_url( home_url( '/information-security-policy/' ) ); ?>"
     if href.startswith('assets/'):
         return "<?php echo esc_url( get_theme_file_uri( '%s' ) ); ?>" % href
     return href
@@ -90,10 +90,24 @@ for page, content in templates.items():
     fname = 'front-page.php' if page=='index' else f'page-{slug}.php'
     extra = ''
     if page == 'contact':
-        # MW WP Form 等のショートコードを固定ページ本文に入れた場合はそちらを優先表示
+        # MW WP Form（フォーム識別子は functions.php の BRAIDEA_FORM_KEY）を表示。プラグインが無ければ静的フォーム
         content = re.sub(r'(<form id="contactForm".*?</form>)',
-            r"<?php if ( trim( get_post_field( 'post_content', get_the_ID() ) ) ) : the_content(); else : ?>\1<?php endif; ?>",
+            lambda m: "<?php if ( shortcode_exists( 'mwform_formkey' ) ) : echo do_shortcode( '[mwform_formkey key=\"' . BRAIDEA_FORM_KEY . '\"]' ); else : ?>" + m.group(1) + "<?php endif; ?>",
             content, flags=re.S)
+        # 確認・エラー・完了画面（MW WP Form の遷移先 /contact-confirm/ 等）
+        for sub, label, h1, lead, heading in [
+            ('confirm', 'CONFIRM', '入力内容のご確認', '入力内容をご確認のうえ、「送信する」を押してください。', '入力内容の確認'),
+            ('error', 'CONTACT', '入力内容をご確認ください', '未入力または正しくない項目があります。赤字の項目を修正してください。', '無料相談を申し込む'),
+            ('thanks', 'THANK YOU', '送信が完了しました', 'お問い合わせありがとうございました。<br/>通常2営業日以内に、担当者よりご連絡いたします。', '送信完了'),
+        ]:
+            c = re.sub(r'(<div class="page-hero">\s*<div class="label">)CONTACT(</div>\s*<h1>)お問い合わせ(</h1>\s*<p>).*?(</p>)',
+                       lambda m: m.group(1)+label+m.group(2)+h1+m.group(3)+lead+m.group(4), content, count=1, flags=re.S)
+            c = re.sub(r'<div class="form-heading">.*?</div>', f'<div class="form-heading">{heading}</div>', c, count=1, flags=re.S)
+            c = re.sub(r'<div class="form-lead">.*?</div>', '', c, count=1, flags=re.S)
+            if sub == 'thanks':
+                c = c.replace("<?php endif; ?>", "<?php endif; ?><p class=\"thanks-back\"><a class=\"btn-secondary\" href=\"<?php echo esc_url( home_url( '/' ) ); ?>\">トップページへ戻る</a></p>", 1)
+            open(f'{OUT}/page-contact-{sub}.php','w').write(
+                f"<?php\n/**\n * contact-{sub}（page-contact.php と同じ構成）\n */\nget_header();\n?>\n{c}\n<?php get_footer();\n")
     open(f'{OUT}/{fname}','w').write(
         f"<?php\n/**\n * {page}（静的版 site/{page}.html から生成）\n */\nget_header();\n?>\n{content}\n<?php get_footer();\n")
 
@@ -105,7 +119,7 @@ open(OUT+'/functions.php','w').write(f"""<?php
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.1' );
+define( 'BRAIDEA_VER', '1.0.2' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
 add_action( 'after_setup_theme', function () {{
 \tadd_theme_support( 'title-tag' );

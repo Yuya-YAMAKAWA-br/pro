@@ -476,3 +476,27 @@ section.flow { background: var(--gray-bg); }
 .section-title .nb { display: inline-block; }
 @media (min-width: 641px) { .hero-braid { width: 44vw; right: 0; } }
 @media (min-width: 641px) { .hero-braid { width: 38vw; } }
+
+/* own media links */
+.own-media-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
+.own-media-link { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: var(--radius-lg); background: #fff; color: var(--navy); text-decoration: none; border-left: 4px solid var(--orange); transition: transform .2s ease; }
+.own-media-link:hover { transform: translateY(-2px); }
+.own-media-link strong { font-size: 17px; }
+.own-media-tag { font-family: var(--font-en); font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--blue); }
+.own-media-url { font-family: var(--font-en); font-size: 13px; color: var(--slate); }
+@media (max-width: 640px) { .own-media-links { grid-template-columns: 1fr; } }
+
+/* MW WP Form（WordPress版お問い合わせ） */
+.mw_wp_form .checkbox-group, .mw_wp_form .radio-group { display: grid; gap: 10px; }
+.mw_wp_form .horizontal-item + .horizontal-item { margin-left: 0 !important; }
+.mw_wp_form .field-group .mwform-checkbox-field label,
+.mw_wp_form .field-group .mwform-radio-field label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 400; color: var(--navy); margin: 0; cursor: pointer; }
+.mw_wp_form .mwform-checkbox-field input, .mw_wp_form .mwform-radio-field input { width: 18px; height: 18px; margin: 0; accent-color: var(--orange); flex-shrink: 0; }
+.mw_wp_form .error { display: block; color: #B42318; font-size: 12px; margin-top: 6px; }
+.mw_wp_form .form-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.mw_wp_form .btn-submit { width: 100%; border: 0; cursor: pointer; }
+.mw_wp_form .btn-back { width: 100%; padding: 14px 20px; border-radius: var(--radius); border: 1px solid #CBD5E1; background: #fff; color: var(--navy); font-weight: 700; cursor: pointer; }
+.mw_wp_form_confirm .field-group { padding-bottom: 14px; border-bottom: 1px solid #E2E8F0; font-size: 15px; color: var(--navy); }
+.mw_wp_form_confirm .field-group .req, .mw_wp_form_confirm .field-group .opt { display: none; }
+.mw_wp_form_complete { font-size: 15px; line-height: 1.9; color: var(--navy); }
+.thanks-back { margin-top: 24px; }

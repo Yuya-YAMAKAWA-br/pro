@@ -72,7 +72,7 @@ get_header();
 <div class="contact-form-wrap">
 <div class="form-heading">無料相談を申し込む</div>
 <div class="form-lead">フォームに入力後、担当者よりご連絡いたします。<br/>すべての相談・見積りは無料です。</div>
-<?php if ( trim( get_post_field( 'post_content', get_the_ID() ) ) ) : the_content(); else : ?><form id="contactForm" onsubmit="handleSubmit(event)">
+<?php if ( shortcode_exists( 'mwform_formkey' ) ) : echo do_shortcode( '[mwform_formkey key="' . BRAIDEA_FORM_KEY . '"]' ); else : ?><form id="contactForm" onsubmit="handleSubmit(event)">
 <div class="field-group">
 <label>会社名 <span class="req">必須</span></label>
 <input placeholder="株式会社〇〇" required="" type="text"/>
@@ -114,7 +114,7 @@ get_header();
 </div>
 <button class="btn-submit" type="submit">送信する →</button>
 <div class="submit-note">
-        送信することで<a href="<?php echo esc_url( home_url( '/privacy/' ) ); ?>" style="color:#64748B;">プライバシーポリシー</a>に同意したものとみなします。
+        送信することで<a href="<?php echo esc_url( home_url( '/information-security-policy/' ) ); ?>" style="color:#64748B;">プライバシーポリシー</a>に同意したものとみなします。
       </div>
 </form><?php endif; ?>
 <div class="form-complete" id="formComplete">

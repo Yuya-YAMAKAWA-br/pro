@@ -61,7 +61,10 @@ get_header();
 <div class="own-media-step"><span class="own-media-num">03</span><h3>記事制作・運用</h3><p>キーワード設計、構成、執筆・編集、公開後のリライト</p></div>
 <div class="own-media-step"><span class="own-media-num">04</span><h3>AI検索への最適化</h3><p>構造化・一次情報・専門性の示し方まで、LLMOを見据えて改善</p></div>
 </div>
-<!-- TODO: メディア名・URL・画面キャプチャが決まったら差し込む -->
+<div class="own-media-links">
+<a class="own-media-link" href="https://www.datasmart.co.jp/smartphone-howto/" rel="noopener" target="_blank"><span class="own-media-tag">BtoC</span><strong>スマホお助けガイド</strong><span class="own-media-url">datasmart.co.jp/smartphone-howto/</span></a>
+<a class="own-media-link" href="https://www.datasmart.co.jp/incident/" rel="noopener" target="_blank"><span class="own-media-tag">BtoB</span><strong>情報漏えい・社内不正 初動ハンドブック</strong><span class="own-media-url">datasmart.co.jp/incident/</span></a>
+</div>
 </div>
 </section>
 <section class="section" style="background:#F4F6F9;">

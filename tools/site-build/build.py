@@ -82,7 +82,10 @@ OWN_MEDIA = """<section class="section own-media">
       <div class="own-media-step"><span class="own-media-num">03</span><h3>記事制作・運用</h3><p>キーワード設計、構成、執筆・編集、公開後のリライト</p></div>
       <div class="own-media-step"><span class="own-media-num">04</span><h3>AI検索への最適化</h3><p>構造化・一次情報・専門性の示し方まで、LLMOを見据えて改善</p></div>
     </div>
-    <!-- TODO: メディア名・URL・画面キャプチャが決まったら差し込む -->
+    <div class="own-media-links">
+      <a class="own-media-link" href="https://www.datasmart.co.jp/smartphone-howto/" target="_blank" rel="noopener"><span class="own-media-tag">BtoC</span><strong>スマホお助けガイド</strong><span class="own-media-url">datasmart.co.jp/smartphone-howto/</span></a>
+      <a class="own-media-link" href="https://www.datasmart.co.jp/incident/" target="_blank" rel="noopener"><span class="own-media-tag">BtoB</span><strong>情報漏えい・社内不正 初動ハンドブック</strong><span class="own-media-url">datasmart.co.jp/incident/</span></a>
+    </div>
   </div>
 </section>"""
 
@@ -138,9 +141,9 @@ def top_hero():
   <div class="hero-content">
     <p class="hero-eyebrow">INTEGRATED MARKETING PARTNER</p>
     <h1><span class="nb">AI時代に、</span><br><span class="nb">選ばれ続ける</span><span class="nb">企業をつくる。</span></h1>
-    <p class="hero-lead">戦略立案から広告運用・サイト改善・AI導入まで。<br>成果にコミットする、伴走型マーケティング支援。</p>
+    <p class="hero-lead">戦略から実行、そして内製化まで。<br>マーケティング・AI活用・採用を横断し、企業が自ら成長できる仕組みをつくります。</p>
     <div class="hero-buttons">
-      <a href="contact.html" class="btn-primary">無料相談はこちら</a>
+      <a href="contact.html" class="btn-primary">マーケティングの課題を相談する</a>
       <a href="download.html" class="btn-secondary">資料ダウンロード</a>
     </div>
     <p class="hero-note">具体的な施策が決まっていない段階でも、お気軽にご相談ください。</p>

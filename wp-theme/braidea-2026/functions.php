@@ -4,7 +4,9 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.1' );
+define( 'BRAIDEA_VER', '1.0.2' );
+/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */
+if ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
