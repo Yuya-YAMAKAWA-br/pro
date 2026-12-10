@@ -245,6 +245,14 @@ for page in PAGES:
                 if tags:
                     for sp in tags.find_all('span'):
                         if sp.get_text()=='コンテンツマーケ': sp.string='オウンドメディア構築'
+    if page=='contact':
+        grp = body.select_one('.checkbox-item')
+        if grp:
+            grp = grp.parent
+            opts = ['ブランディング','マーケティング伴走支援','組織づくり・内製化','SEO・AI検索対策','コンテンツ・オウンドメディア','Webサイト・LP改善','運用型広告','SNS運用','メール・MA／CRM','営業支援','その他・まだ決まっていない']
+            grp.clear()
+            for o in opts:
+                grp.append(BeautifulSoup(f'<label class="checkbox-item"><input type="checkbox"/> {o}</label>','html.parser'))
     # inline style の色も置換
     for el in body.select('[style]'): el['style'] = recolor(el['style'])
     # 内部リンクの # を補正
