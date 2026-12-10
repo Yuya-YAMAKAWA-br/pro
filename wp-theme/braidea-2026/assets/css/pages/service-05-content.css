@@ -1,0 +1,6 @@
+
+
+    .flow-steps { grid-template-columns: repeat(4, 1fr); }
+    .scope-item { padding: 20px; }
+    @media (max-width: 768px) { .flow-step:nth-child(2)::after { display: none; } }
+  

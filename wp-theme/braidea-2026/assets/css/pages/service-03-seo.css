@@ -1,0 +1,11 @@
+
+
+    .flow-steps { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .flow-step { background: #F4F6F9; border-radius: 12px; padding: 28px 20px; }
+    .flow-step-num { width: 40px; height: 40px; font-size: 16px; }
+    .faq-list { display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: #fff; border-radius: 10px; padding: 28px 32px; border-bottom: none; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .faq-q::before { content: "Q"; background: #151E32; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+    .faq-a { padding-left: 36px; }
+    @media (max-width: 1100px) { .flow-steps { grid-template-columns: repeat(3, 1fr); } }
+  

@@ -1,0 +1,8 @@
+
+
+    .flow-steps { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 1000px) {
+      .flow-steps { grid-template-columns: repeat(3, 1fr); }
+      .flow-step:nth-child(3)::after { display: none; }
+    }
+  

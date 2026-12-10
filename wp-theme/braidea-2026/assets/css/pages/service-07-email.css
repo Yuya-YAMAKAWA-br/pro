@@ -1,0 +1,19 @@
+
+
+    .funnel-wrap { margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .funnel-step { width: 100%; max-width: 640px; text-align: center; padding: 20px 32px; position: relative; }
+    .funnel-step:nth-child(1) { background: #151E32; clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%); color: #fff; }
+    .funnel-step:nth-child(2) { background: #203B5C; clip-path: polygon(8% 0, 92% 0, 84% 100%, 16% 100%); color: #fff; margin-top: -2px; }
+    .funnel-step:nth-child(3) { background: #345B8C; clip-path: polygon(16% 0, 84% 0, 76% 100%, 24% 100%); color: #fff; margin-top: -2px; }
+    .funnel-step:nth-child(4) { background: #345B8C; clip-path: polygon(24% 0, 76% 0, 68% 100%, 32% 100%); color: #151E32; margin-top: -2px; }
+    .funnel-label { font-size: 13px; font-weight: 700; }
+    .funnel-sub { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+    .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+    .tool-card { border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 20px 16px; text-align: center; }
+    .tool-icon { font-size: 28px; margin-bottom: 8px; }
+    .tool-card h4 { font-size: 13px; font-weight: 700; color: #151E32; margin-bottom: 4px; }
+    .tool-card p { font-size: 11px; color: #64748B; }
+    .scope-item { padding: 20px; }
+    .flow-steps { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 768px) { .tools-grid { grid-template-columns: 1fr 1fr; } }
+  

@@ -424,3 +424,54 @@ section.flow { background: var(--gray-bg); }
 .own-media-step p { color: rgba(255,255,255,.65); font-size: 13px; line-height: 1.8; }
 @media (max-width: 900px) { .own-media-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .own-media-grid { grid-template-columns: 1fr; } }
+
+/* ============ v2: ChatGPTレビュー反映 ============ */
+/* FV: 下線と発光を削除、補足文、グリッドを控えめに */
+.btn-primary, .btn-contact, .btn-submit { box-shadow: none; }
+.hero-note { margin-top: 16px; font-size: 13px; color: rgba(255,255,255,.6); }
+.hero-grid { background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); }
+.hero-braid { right: 0; top: 50%; width: 52vw; max-width: 900px; height: auto; opacity: 1; }
+.hero-braid path { fill: none; stroke-linecap: round; stroke-dasharray: none; animation: none; }
+.hero-braid path.accent { stroke-dasharray: 2 0; }
+@keyframes braid-breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.hero-braid { animation: braid-breathe 20s ease-in-out infinite; transform-origin: center; }
+.hero-braid { transform: translateY(-50%); animation: none; }
+.hero h1 { font-size: clamp(34px, 5.2vw, 70px); line-height: 1.4; }
+
+/* CHALLENGES: カードをやめたエディトリアル型 */
+.challenges-ed { background: var(--gray-bg); padding: clamp(80px, 9vw, 112px) 24px; }
+.ed-inner { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: 35fr 65fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.ed-head .section-title { font-size: clamp(26px, 3vw, 38px); }
+.ed-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #CBD5E1; }
+.ed-list li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 32px 0; border-bottom: 1px solid #CBD5E1; }
+.ed-num { font-family: var(--font-en); font-weight: 800; font-size: 34px; line-height: 1; color: var(--blue); letter-spacing: .02em; }
+.ed-list h3 { font-size: clamp(18px, 1.8vw, 23px); margin-bottom: 6px; }
+.ed-list p { color: var(--slate); font-size: 15px; }
+
+/* BRAIDEA METHOD */
+.method { padding: clamp(80px, 10vw, 128px) 24px; background: #fff; }
+.method-inner { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: 40fr 60fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.method-text .section-title { font-size: clamp(26px, 3vw, 38px); }
+.method-diagram { position: relative; }
+.method-lines { width: 100%; height: auto; display: block; margin-bottom: -40px; }
+.method-lines path { fill: none; stroke-width: 1.2; stroke-linecap: round; }
+.method-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; }
+.method-steps li { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 0 0 var(--radius-lg) var(--radius-lg); padding: 24px 22px; }
+.method-steps li:nth-child(3) { border-top-color: var(--orange); }
+.method-num { font-family: var(--font-en); font-weight: 800; color: var(--muted); font-size: 12px; letter-spacing: .1em; margin-right: 8px; }
+.method-en { font-family: var(--font-en); font-weight: 700; color: var(--blue); font-size: 12px; letter-spacing: .18em; }
+.method-steps strong { display: block; font-size: 20px; color: var(--navy); margin: 8px 0 6px; }
+.method-steps p { color: var(--slate); font-size: 14px; line-height: 1.8; }
+
+@media (max-width: 900px) {
+  .ed-inner, .method-inner { grid-template-columns: 1fr; }
+  .method-steps { grid-template-columns: 1fr; }
+  .method-lines { display: none; }
+}
+@media (max-width: 640px) {
+  .hero-braid { width: 150vw; right: -45%; top: 26%; opacity: .55; }
+  .ed-list li { grid-template-columns: 52px 1fr; }
+  .ed-num { font-size: 26px; }
+}
+.section-title .nb { display: inline-block; }
+@media (min-width: 641px) { .hero-braid { width: 44vw; right: 0; } }

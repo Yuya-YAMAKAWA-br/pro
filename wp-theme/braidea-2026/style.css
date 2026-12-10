@@ -1,0 +1,20 @@
+/*
+Theme Name: BRAIDEA 2026
+Theme URI: https://www.braidea.com/
+Author: BRAIDEA
+Description: BRAIDEA コーポレートサイト リニューアル用テーマ（静的版から生成）。
+Version: 1.0.0
+Requires at least: 5.1
+Requires PHP: 7.0
+Text Domain: braidea
+*/
+/* 実際のスタイルは assets/css/ 以下。ここは WP 用の補足のみ */
+.wp-content { max-width: 800px; margin: 0 auto; padding: 80px 24px; }
+.wp-content img { height: auto; }
+.wp-content h2 { margin: 2em 0 .8em; font-size: 26px; }
+.wp-content h3 { margin: 1.6em 0 .6em; font-size: 20px; }
+.wp-content p { margin-bottom: 1.4em; }
+.post-list { list-style: none; max-width: 800px; margin: 0 auto; padding: 80px 24px; }
+.post-list li { border-bottom: 1px solid var(--line); padding: 20px 0; }
+.post-list time { font-family: var(--font-en); color: var(--muted); font-size: 13px; margin-right: 16px; }
+.post-list a { color: var(--navy); text-decoration: none; font-weight: 700; }

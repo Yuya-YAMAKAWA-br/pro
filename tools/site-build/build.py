@@ -57,16 +57,19 @@ def footer():
      '<div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>'
      '</div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>')
 
-BRAID = '''<svg class="hero-braid" viewBox="0 0 900 600" aria-hidden="true">
-<defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#345B8C" stop-opacity="0"/><stop offset=".5" stop-color="#5B86BD"/><stop offset="1" stop-color="#345B8C" stop-opacity=".2"/></linearGradient>
-<linearGradient id="bg2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
-<linearGradient id="bg3" x1="0" x2="1"><stop offset="0" stop-color="#F97316" stop-opacity="0"/><stop offset=".7" stop-color="#F97316" stop-opacity=".9"/><stop offset="1" stop-color="#F97316" stop-opacity=".3"/></linearGradient></defs>
-<path class="solid" stroke="url(#bg1)" d="M0 420 C150 420 220 180 380 180 S600 420 760 420 S880 260 900 240"/>
-<path class="solid" stroke="url(#bg2)" d="M0 180 C150 180 220 420 380 420 S600 180 760 180 S880 340 900 360"/>
-<path class="solid" stroke="url(#bg3)" stroke-width="2" d="M0 300 C160 300 230 300 380 300 S600 300 760 300 S880 300 900 300"/>
-<path stroke="rgba(255,255,255,.25)" d="M0 480 C170 480 240 120 400 120 S620 480 780 480 S880 300 900 290"/>
-<path stroke="rgba(91,134,189,.5)" d="M0 120 C170 120 240 480 400 480 S620 120 780 120 S880 300 900 310"/>
-</svg>'''
+def make_braid(n=11, w=900, h=600):
+    """複数の線が交差（編み込み）しながら、右で一つの束にまとまるモチーフ"""
+    paths=[]
+    for i in range(n):
+        y=70+i*(h-140)/(n-1); ym=h-y; yb=h/2+(i-(n-1)/2)*7
+        cls='accent' if i==3 else ''
+        sw=1.8 if cls else 1.0
+        op=0.9 if cls else 0.22+0.5*(1-abs(i-(n-1)/2)/((n-1)/2))
+        col='#F97316' if cls else ('#8FB0D9' if i%2 else '#FFFFFF')
+        d=f"M0 {y:.0f} C{w*.22:.0f} {y:.0f} {w*.28:.0f} {ym:.0f} {w*.5:.0f} {ym:.0f} S{w*.72:.0f} {yb:.0f} {w:.0f} {yb:.0f}"
+        paths.append(f'<path class="{cls}" d="{d}" stroke="{col}" stroke-opacity="{op:.2f}" stroke-width="{sw}"/>')
+    return f'<svg class="hero-braid" viewBox="0 0 {w} {h}" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">'+''.join(paths)+'</svg>'
+BRAID = make_braid()
 
 OWN_MEDIA = """<section class="section own-media">
   <div class="section-inner">
@@ -83,6 +86,45 @@ OWN_MEDIA = """<section class="section own-media">
   </div>
 </section>"""
 
+CHALLENGES = """<section class="challenges-ed" id="challenges">
+  <div class="ed-inner">
+    <div class="ed-head">
+      <div class="section-label">CHALLENGES</div>
+      <h2 class="section-title">こんな課題は<br>ありませんか？</h2>
+      <p class="section-text">マーケティング施策の断片的な運用では、成果は最大化できません。</p>
+    </div>
+    <ol class="ed-list">
+      <li><span class="ed-num">01</span><div><h3>広告費をかけているが、成果が見えない</h3><p>運用型広告のROIが不透明で、投資判断ができない。</p></div></li>
+      <li><span class="ed-num">02</span><div><h3>SEO対策が追いつかない</h3><p>LLMO時代の検索最適化に、既存の手法では対応しきれない。</p></div></li>
+      <li><span class="ed-num">03</span><div><h3>生成AIを活用したいが、何から始めるべきか</h3><p>導入は検討中だが、自社に合った活用法がわからない。</p></div></li>
+    </ol>
+  </div>
+</section>"""
+
+METHOD = """<section class="method" id="method">
+  <div class="method-inner">
+    <div class="method-text">
+      <div class="section-label">BRAIDEA METHOD</div>
+      <h2 class="section-title"><span class="nb">施策を増やすのではなく、</span><br><span class="nb">成果が生まれる</span><span class="nb">構造をつくる。</span></h2>
+      <p class="section-text">広告、SEO・LLMO、サイト改善、AI活用、採用。ばらばらに動きがちな施策を、事業のゴールから逆算して一本に編み上げます。戦略を描いて終わりではなく、実行に入り込み、最後は貴社のチームが自走できる状態まで伴走します。</p>
+    </div>
+    <div class="method-diagram" aria-label="戦略設計、実行支援、内製化支援の3段階">
+      <svg class="method-lines" viewBox="0 0 600 360" aria-hidden="true">
+        <path d="M0 40 C150 40 150 180 300 180 S450 180 600 180" stroke="#345B8C" stroke-opacity=".35"/>
+        <path d="M0 110 C150 110 150 180 300 180 S450 180 600 180" stroke="#345B8C" stroke-opacity=".5"/>
+        <path d="M0 180 C150 180 150 180 300 180 S450 180 600 180" stroke="#F97316" stroke-width="2"/>
+        <path d="M0 250 C150 250 150 180 300 180 S450 180 600 180" stroke="#345B8C" stroke-opacity=".5"/>
+        <path d="M0 320 C150 320 150 180 300 180 S450 180 600 180" stroke="#345B8C" stroke-opacity=".35"/>
+      </svg>
+      <ol class="method-steps">
+        <li><span class="method-num">01</span><span class="method-en">STRATEGY</span><strong>戦略設計</strong><p>事業目標からKGI・KPIを逆算し、施策の優先順位を決める。</p></li>
+        <li><span class="method-num">02</span><span class="method-en">EXECUTION</span><strong>実行支援</strong><p>広告・SEO/LLMO・サイト改善・AI導入をワンチームで回す。</p></li>
+        <li><span class="method-num">03</span><span class="method-en">ENABLEMENT</span><strong>内製化支援</strong><p>仕組みとノウハウを残し、自走できる組織をつくる。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>"""
+
 def top_hero():
     return f'''<section class="hero" id="hero">
   <div class="hero-media">
@@ -95,12 +137,13 @@ def top_hero():
   {BRAID}
   <div class="hero-content">
     <p class="hero-eyebrow">INTEGRATED MARKETING PARTNER</p>
-    <h1><span class="nb">AI時代に、</span><br><span class="nb">選ばれ続ける</span><span class="nb accent">企業をつくる。</span></h1>
+    <h1><span class="nb">AI時代に、</span><br><span class="nb">選ばれ続ける</span><span class="nb">企業をつくる。</span></h1>
     <p class="hero-lead">戦略立案から広告運用・サイト改善・AI導入まで。<br>成果にコミットする、伴走型マーケティング支援。</p>
     <div class="hero-buttons">
       <a href="contact.html" class="btn-primary">無料相談はこちら</a>
       <a href="download.html" class="btn-secondary">資料ダウンロード</a>
     </div>
+    <p class="hero-note">具体的な施策が決まっていない段階でも、お気軽にご相談ください。</p>
   </div>
   <div class="hero-scroll" aria-hidden="true">SCROLL</div>
   <button class="hero-video-toggle" type="button" aria-label="背景動画を停止">❚❚</button>
@@ -155,6 +198,9 @@ for page in PAGES:
     if page=='index':
         hero = body.select_one('section.hero')
         hero.replace_with(BeautifulSoup(top_hero(),'html.parser'))
+        probs = body.select_one('section.problems')
+        if probs:
+            probs.replace_with(BeautifulSoup(CHALLENGES + METHOD,'html.parser'))
         body['class'] = (body.get('class') or []) + ['is-top']
     # 絵文字アイコンを線アイコンへ
     for el in body.select('[class*="icon"]'):

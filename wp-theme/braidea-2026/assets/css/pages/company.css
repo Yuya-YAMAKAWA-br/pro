@@ -1,0 +1,64 @@
+
+
+    /* SECTION TITLE — company version (margin-bottom: 40px) */
+    .section-title { margin-bottom: 40px; }
+
+    /* MISSION / VISION */
+    .mv-section { background: #151E32; padding: 100px 48px; color: #fff; text-align: center; }
+    .mv-inner { max-width: 800px; margin: 0 auto; }
+    .mv-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 12px; }
+    .mv-title { font-size: 13px; letter-spacing: 3px; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
+    .mv-text { font-size: 28px; font-weight: 700; line-height: 1.6; margin-bottom: 60px; }
+    .mv-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 60px; text-align: left; }
+    .mv-card { background: rgba(255,255,255,0.07); border-radius: 12px; padding: 32px 28px; }
+    .mv-card .tag { font-size: 11px; letter-spacing: 3px; color: rgba(255,255,255,0.4); margin-bottom: 12px; }
+    .mv-card h3 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 12px; line-height: 1.4; }
+    .mv-card p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.8; }
+
+    /* COMPANY TABLE */
+    .company-table { width: 100%; border-collapse: collapse; }
+    .company-table tr { border-bottom: 1px solid #EEF2F6; }
+    .company-table tr:first-child { border-top: 1px solid #EEF2F6; }
+    .company-table th {
+      width: 200px; padding: 24px 20px; font-size: 14px; font-weight: 600;
+      color: #151E32; text-align: left; vertical-align: top;
+      background: #F4F6F9;
+    }
+    .company-table td { padding: 24px 20px; font-size: 15px; color: #475569; vertical-align: top; line-height: 1.8; }
+
+    /* CEO */
+    .ceo-section { background: #F4F6F9; }
+    .ceo-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 60px; align-items: start; }
+    .ceo-photo { background: #ddd; border-radius: 12px; height: 320px; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 14px; border: 2px dashed #ccc; }
+    .ceo-name { font-size: 28px; font-weight: 700; color: #151E32; margin-bottom: 4px; }
+    .ceo-name-en { font-size: 14px; color: #94A3B8; letter-spacing: 2px; margin-bottom: 24px; }
+    .ceo-title { display: inline-block; background: #151E32; color: #fff; font-size: 12px; padding: 6px 16px; border-radius: 20px; margin-bottom: 24px; }
+    .ceo-bio { font-size: 15px; color: #475569; line-height: 1.9; }
+    .ceo-bio p { margin-bottom: 16px; }
+
+    /* VALUES */
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .value-card { padding: 32px 28px; border-radius: 12px; border: 1px solid #E2E8F0; }
+    .value-num { font-size: 12px; font-weight: 700; color: #345B8C; letter-spacing: 2px; margin-bottom: 12px; }
+    .value-card h3 { font-size: 18px; font-weight: 700; color: #151E32; margin-bottom: 12px; }
+    .value-card p { font-size: 14px; color: #475569; line-height: 1.7; }
+
+    /* MAP */
+    .map-section { background: #F4F6F9; }
+    .map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .map-placeholder { background: #e8e8e8; border-radius: 12px; height: 320px; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 14px; border: 2px dashed #ccc; }
+    .map-info h3 { font-size: 20px; font-weight: 700; color: #151E32; margin-bottom: 24px; }
+    .map-info-item { display: flex; gap: 12px; margin-bottom: 20px; align-items: flex-start; }
+    .map-info-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .map-info-item h4 { font-size: 13px; font-weight: 600; color: #94A3B8; margin-bottom: 4px; }
+    .map-info-item p { font-size: 15px; color: #1E293B; }
+    .btn-map { display: inline-block; margin-top: 24px; background: #151E32; color: #fff; padding: 14px 32px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .mv-cards, .values-grid, .map-grid { grid-template-columns: 1fr; }
+      .ceo-inner { grid-template-columns: 1fr; }
+      .mv-section { padding: 60px 20px; }
+      .company-table th { width: 120px; padding: 16px 12px; font-size: 13px; }
+      .company-table td { padding: 16px 12px; font-size: 14px; }
+    }
+  
