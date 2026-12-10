@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サービス一覧 | BRAIDEA</title>
+<meta name="description" content="BRAIDEAの伴走型マーケティング支援。">
+
+<meta property="og:title" content="サービス一覧 | BRAIDEA">
+<meta property="og:description" content="BRAIDEAの伴走型マーケティング支援。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151E32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+
+    /* wireframe-note margin-top fix (page-hero follows sticky note) */
+    .wireframe-note { margin-top: 0; }
+
+    /* PAGE HERO — services version (text-align: center) */
+    .page-hero {
+      text-align: center;
+    }
+
+    /* OVERVIEW SECTION */
+    .overview {
+      padding: 80px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .overview-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+    .overview-center {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: #151E32;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.6;
+      position: relative;
+      z-index: 2;
+    }
+    .overview-center small {
+      font-size: 11px;
+      opacity: 0.6;
+      font-weight: 400;
+    }
+    .overview-arms {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .category-header {
+      grid-column: 1 / -1;
+      text-align: left;
+      padding: 8px 0 4px;
+      border-bottom: 2px solid #151E32;
+      margin-bottom: 4px;
+    }
+    .category-header h2 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #151E32;
+    }
+    .category-header p {
+      font-size: 13px;
+      color: #64748B;
+      margin-top: 4px;
+    }
+    /* 採用支援グリッド内のサブサービス */
+    .recruit-sub-grid {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .recruit-sub-item {
+      background: #fff;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 20px 18px;
+      text-align: left;
+    }
+    .recruit-sub-item .sub-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      background: #f97316;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .recruit-sub-item h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #151E32;
+      margin-bottom: 6px;
+    }
+    .recruit-sub-item p {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.6;
+    }
+    @media (max-width: 900px) {
+      .overview-arms { grid-template-columns: 1fr 1fr; }
+      .recruit-sub-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .overview-arm {
+      background: #F4F6F9;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .overview-arm > div:last-child {
+      margin-top: auto;
+      padding-top: 16px;
+    }
+    .overview-arm:hover {
+      border-color: #f97316;
+      transform: translateY(-2px);
+    }
+    .overview-arm h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #151E32;
+      margin-bottom: 8px;
+    }
+    .overview-arm p {
+      font-size: 13px;
+      color: #64748B;
+      line-height: 1.6;
+    }
+    .overview-arm .arm-num {
+      display: inline-block;
+      background: #f97316;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 28px;
+      margin-bottom: 12px;
+    }
+
+    /* SERVICE DETAIL SECTIONS */
+    .service-detail {
+      padding: 100px 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .service-detail:nth-child(odd) {
+      direction: rtl;
+    }
+    .service-detail:nth-child(odd) > * {
+      direction: ltr;
+    }
+    .service-detail-border {
+      border-top: 1px solid #E2E8F0;
+    }
+    .service-text {}
+    .service-text .num {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      background: #f97316;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .service-text h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #151E32;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .service-text p {
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .service-features {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+    .service-features li {
+      font-size: 14px;
+      color: #475569;
+      padding: 8px 0;
+      border-bottom: 1px solid #EEF2F6;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .service-features li::before {
+      content: "✓";
+      color: #f97316;
+      font-weight: 700;
+    }
+    .service-visual {
+      background: #F4F6F9;
+      border-radius: 16px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #bbb;
+      font-size: 14px;
+      border: 2px dashed #e0e0e0;
+    }
+    .service-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #151E32;
+      text-decoration: none;
+      border: 1px solid #151E32;
+      padding: 12px 28px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .service-cta-link:hover {
+      background: #151E32;
+      color: #fff;
+    }
+
+    /* COMPARISON TABLE */
+    .comparison {
+      padding: 80px 48px;
+      text-align: center;
+      background: #F4F6F9;
+    }
+    .comparison h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #151E32;
+      margin-bottom: 12px;
+    }
+    .comparison > p {
+      font-size: 15px;
+      color: #64748B;
+      margin-bottom: 48px;
+    }
+    .comparison-table {
+      max-width: 900px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 100%;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .comparison-table th,
+    .comparison-table td {
+      padding: 16px 20px;
+      font-size: 14px;
+      text-align: center;
+      border-bottom: 1px solid #EEF2F6;
+    }
+    .comparison-table th:first-child,
+    .comparison-table td:first-child {
+      text-align: left;
+    }
+    .comparison-table th {
+      background: #151E32;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .comparison-table td:first-child {
+      font-weight: 600;
+      color: #151E32;
+    }
+    .check { color: #f97316; font-weight: 700; }
+    .dash { color: #ddd; }
+
+    /* BOTTOM CTA — services version (light background) */
+    .bottom-cta {
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .bottom-cta h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #151E32;
+      margin-bottom: 16px;
+    }
+    .bottom-cta p {
+      font-size: 15px;
+      color: #64748B;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 768px) {
+      .overview { padding: 60px 20px; }
+      .overview-arms { grid-template-columns: 1fr; }
+      .service-detail { grid-template-columns: 1fr; padding: 60px 20px; gap: 30px; }
+      .service-detail:nth-child(odd) { direction: ltr; }
+      .comparison { padding: 60px 20px; }
+      .comparison-table { font-size: 12px; }
+      .bottom-cta { padding: 60px 20px; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+    }
+  
+</style>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+
+
+<header class="site-header" id="site-header"><a aria-label="BRAIDEA トップへ" class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="nav-toggle"><span></span><span></span><span></span></button><nav aria-label="メインメニュー" class="site-nav" id="site-nav"><a aria-current="page" href="services.html">サービス</a><a href="index.html#flow">ご支援の流れ</a><a href="download.html">資料ダウンロード</a><a href="company.html">会社情報</a><a class="nav-cta" href="contact.html">お問い合わせ</a></nav></header>
+
+<div class="page-hero">
+<div class="label">SERVICES</div>
+<h1>サービス一覧</h1>
+<p>マーケティング支援から採用支援まで、<br/>事業成長に必要な戦略・実行・組織づくりを一気通貫で支援します。</p>
+</div>
+
+<section class="overview" id="services">
+<div class="overview-arms">
+
+<div class="category-header">
+<h2>Marketing</h2>
+<p>マーケティング支援 — デジタル集客から組織内製化まで</p>
+</div>
+<a class="overview-arm" href="service-01-marketing.html" style="text-decoration:none;">
+<div class="arm-num">1</div>
+<h3>総合マーケティング伴走</h3>
+<p>戦略設計〜施策実行〜効果測定<br/>全体最適をワンチームで伴走</p>
+<div style="margin-top:12px;font-size:12px;color:#f97316;font-weight:600;">詳細を見る →</div>
+</a>
+<a class="overview-arm" href="service-02-digital.html" style="text-decoration:none;">
+<div class="arm-num">2</div>
+<h3>デジタル集客</h3>
+<p>リスティング・SNS・運用型広告<br/>最適な配分でリードを獲得</p>
+<div style="margin-top:12px;font-size:12px;color:#f97316;font-weight:600;">詳細を見る →</div>
+</a>
+<a class="overview-arm" href="service-03-seo.html" style="text-decoration:none;">
+<div class="arm-num">3</div>
+<h3>サイト改善（LLMO/SEO）</h3>
+<p>生成AI時代の検索最適化<br/>コンテンツ戦略〜テクニカルSEO</p>
+<div style="margin-top:12px;font-size:12px;color:#f97316;font-weight:600;">詳細を見る →</div>
+</a>
+<a class="overview-arm" href="service-04-lpo.html" style="text-decoration:none;">
+<div class="arm-num">4</div>
+<h3>LPO / UI・UX / 解析 / AI導入</h3>
+<p>データドリブンなLP改善<br/>生成AIの業務導入支援</p>
+<div style="margin-top:12px;font-size:12px;color:#f97316;font-weight:600;">詳細を見る →</div>
+</a>
+<a class="overview-arm" href="service-05-content.html" style="text-decoration:none;">
+<div class="arm-num">5</div>
+<h3>コンテンツマーケティング / オウンドメディア</h3>
+<p>戦略設計〜記事制作〜<br/>オウンドメディア運用</p>
+<div style="margin-top:12px;font-size:12px;color:#f97316;font-weight:600;">詳細を見る →</div>
+</a>
+<a class="overview-arm" href="service-06-sns.html" style="text-decoration:none;">
+<div class="arm-num">6</div>
+<h3>SNS運用・アカウント運用</h3>
+<p>Instagram / X / LinkedIn<br/>TikTok / YouTube</p>
+<div style="margin-top:12px;font-size:12px;color:#f97316;font-weight:600;">詳細を見る →</div>
+</a>
+<a class="overview-arm" href="service-07-email.html" style="text-decoration:none;">
+<div class="arm-num">7</div>
+<h3>メールマーケティング / MA・CRM</h3>
+<p>ナーチャリング設計〜MAツール<br/>導入〜商談創出の仕組み化</p>
+<div style="margin-top:12px;font-size:12px;color:#f97316;font-weight:600;">詳細を見る →</div>
+</a>
+<a class="overview-arm" href="service-08-inhouse.html" style="text-decoration:none;">
+<div class="arm-num">8</div>
+<h3>マーケティング組織開発・インハウス化</h3>
+<p>組織設計〜人材育成〜<br/>自走できるチームづくり</p>
+<div style="margin-top:12px;font-size:12px;color:#f97316;font-weight:600;">詳細を見る →</div>
+</a>
+
+<div class="category-header" style="margin-top:32px;">
+<h2>Recruitment</h2>
+<p>採用支援 — 採用戦略から母集団形成・エンプロイヤーブランディングまで</p>
+</div>
+<div class="recruit-sub-grid">
+<a class="overview-arm" href="service-09-recruit.html" style="text-decoration:none;grid-column:1/-1;display:block;padding:24px 28px;">
+<div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+<div class="arm-num" style="flex-shrink:0;">9</div>
+<div>
+<h3 style="font-size:18px;margin-bottom:4px;">採用コンサルティング / 採用マーケティング</h3>
+<p style="font-size:13px;color:#64748B;">「優秀な人材が自ずと集まる時代は終わりを告げました」——採用を、マーケティング思考で設計し直す。</p>
+</div>
+<div style="margin-left:auto;font-size:12px;color:#f97316;font-weight:600;flex-shrink:0;">詳細を見る →</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+<div class="recruit-sub-item">
+<div class="sub-tag">01</div>
+<h4>採用戦略立案</h4>
+<p>ターゲット設計・チャネル戦略・採用KPI設計</p>
+</div>
+<div class="recruit-sub-item">
+<div class="sub-tag">02</div>
+<h4>RPO（採用代行）</h4>
+<p>スカウト代行・母集団形成・選考プロセス管理</p>
+</div>
+<div class="recruit-sub-item">
+<div class="sub-tag">03</div>
+<h4>採用マーケティング</h4>
+<p>採用サイト・コンテンツ・SNS・求人広告運用</p>
+</div>
+<div class="recruit-sub-item">
+<div class="sub-tag">04</div>
+<h4>エンプロイヤーブランディング</h4>
+<p>採用広報・社員インタビュー・Wantedly運用</p>
+</div>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+<div class="service-detail service-detail-border" id="s1">
+<div class="service-text">
+<div class="num">SERVICE 01</div>
+<h2>総合マーケティング伴走</h2>
+<p>
+      「何をやればいいかわからない」「施策が点になっている」——<br/>
+      そんな課題に、戦略〜実行〜改善を一貫して伴走。
+      自社のマーケティングチームのように機能します。
+    </p>
+<ul class="service-features">
+<li>マーケティング戦略立案・KPI設計</li>
+<li>チャネル横断の施策ロードマップ作成</li>
+<li>月次レポート・改善提案</li>
+<li>定例ミーティングでPDCA運用</li>
+</ul>
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
+<a class="service-cta-link" href="service-01-marketing.html">詳細を見る →</a>
+<a class="service-cta-link" href="download.html" style="border-color:#f97316;color:#f97316;">資料をダウンロード</a>
+</div>
+</div>
+<div class="service-visual">
+    イメージ画像 / 図解<br/>
+    （戦略→実行→改善の循環図など）
+  </div>
+</div>
+
+<div class="service-detail" id="s2">
+<div class="service-text">
+<div class="num">SERVICE 02</div>
+<h2>デジタル集客<br/><small style="font-size:16px;color:#64748B;font-weight:400;">運用型広告 / リスティング / SNS広告</small></h2>
+<p>
+      広告費を「かけている」から「効かせている」へ。<br/>
+      Google・Meta・LINE等の主要媒体を横断で最適化し、
+      費用対効果を最大化します。
+    </p>
+<ul class="service-features">
+<li>Google広告（検索・ディスプレイ・P-MAX）</li>
+<li>Meta広告（Facebook / Instagram）</li>
+<li>LINE広告 / X(Twitter)広告</li>
+<li>クリエイティブ制作・A/Bテスト</li>
+<li>ROAS改善・予算配分最適化</li>
+</ul>
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
+<a class="service-cta-link" href="service-02-digital.html">詳細を見る →</a>
+<a class="service-cta-link" href="download.html" style="border-color:#f97316;color:#f97316;">資料をダウンロード</a>
+</div>
+</div>
+<div class="service-visual">
+    イメージ画像 / 図解<br/>
+    （広告チャネル × ROAS改善のグラフなど）
+  </div>
+</div>
+
+<div class="service-detail service-detail-border" id="s3">
+<div class="service-text">
+<div class="num">SERVICE 03</div>
+<h2>サイト改善<br/><small style="font-size:16px;color:#64748B;font-weight:400;">LLMO / SEO / コンテンツマーケティング</small></h2>
+<p>
+      ChatGPT・Perplexity等のAI検索にも最適化する「LLMO」時代へ。<br/>
+      従来のSEOに加え、LLMに選ばれるコンテンツ戦略を設計します。
+    </p>
+<ul class="service-features">
+<li>LLMO対策（AI検索最適化）</li>
+<li>テクニカルSEO監査・改善</li>
+<li>コンテンツ戦略設計・記事制作</li>
+<li>内部リンク・サイト構造最適化</li>
+<li>Search Console / GA4分析</li>
+</ul>
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
+<a class="service-cta-link" href="service-03-seo.html">詳細を見る →</a>
+<a class="service-cta-link" href="download.html" style="border-color:#f97316;color:#f97316;">資料をダウンロード</a>
+</div>
+</div>
+<div class="service-visual">
+    イメージ画像 / 図解<br/>
+    （従来SEO vs LLMO の比較図など）
+  </div>
+</div>
+
+<div class="service-detail" id="s4">
+<div class="service-text">
+<div class="num">SERVICE 04</div>
+<h2>LPO / UI・UXデザイン /<br/>アクセス解析 / 生成AI導入</h2>
+<p>
+      集客した後の「受け皿」を最適化。<br/>
+      データに基づくLP改善・UX設計で CVRを向上させます。
+      生成AIの業務導入コンサルティングも対応。
+    </p>
+<ul class="service-features">
+<li>LP最適化（LPO）・A/Bテスト設計</li>
+<li>UI/UXデザイン改善</li>
+<li>GA4 / ヒートマップによるアクセス解析</li>
+<li>生成AI導入支援（業務効率化・マーケ活用）</li>
+<li>ChatGPT / Claude 等の社内活用設計</li>
+</ul>
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
+<a class="service-cta-link" href="service-04-lpo.html">詳細を見る →</a>
+<a class="service-cta-link" href="download.html" style="border-color:#f97316;color:#f97316;">資料をダウンロード</a>
+</div>
+</div>
+<div class="service-visual">
+    イメージ画像 / 図解<br/>
+    （ヒートマップ / AI導入フローなど）
+  </div>
+</div>
+
+<section class="comparison">
+<h2>サービス対応範囲</h2>
+<p>各サービスでカバーする領域の一覧です</p>
+<table class="comparison-table">
+<thead>
+<tr>
+<th>対応領域</th>
+<th>総合伴走</th>
+<th>デジタル集客</th>
+<th>サイト改善</th>
+<th>LPO/UX/AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>戦略立案・KPI設計</td>
+<td class="check">●</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td>リスティング広告運用</td>
+<td class="check">●</td>
+<td class="check">●</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td>SNS広告運用</td>
+<td class="check">●</td>
+<td class="check">●</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td>SEO / LLMO</td>
+<td class="check">●</td>
+<td class="dash">—</td>
+<td class="check">●</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td>コンテンツ制作</td>
+<td class="check">●</td>
+<td class="dash">—</td>
+<td class="check">●</td>
+<td class="dash">—</td>
+</tr>
+<tr>
+<td>LPO / A/Bテスト</td>
+<td class="check">●</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+<td class="check">●</td>
+</tr>
+<tr>
+<td>UI/UXデザイン</td>
+<td class="check">●</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+<td class="check">●</td>
+</tr>
+<tr>
+<td>アクセス解析</td>
+<td class="check">●</td>
+<td class="check">●</td>
+<td class="check">●</td>
+<td class="check">●</td>
+</tr>
+<tr>
+<td>生成AI導入支援</td>
+<td class="check">●</td>
+<td class="dash">—</td>
+<td class="dash">—</td>
+<td class="check">●</td>
+</tr>
+<tr>
+<td>月次レポート・定例</td>
+<td class="check">●</td>
+<td class="check">●</td>
+<td class="check">●</td>
+<td class="check">●</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section class="bottom-cta">
+<h2>サービスについて詳しく知りたい方へ</h2>
+<p>各サービスの詳細資料をご用意しています。お気軽にご相談ください。</p>
+<div class="cta-buttons">
+<a class="btn-dark" href="contact.html">お問い合わせ</a>
+<a class="btn-outline" href="download.html">資料ダウンロード</a>
+</div>
+</section>
+
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><p>AI時代に、選ばれ続ける企業をつくる。<br/>戦略から実行、内製化まで伴走するマーケティング・採用支援。</p></div><div class="footer-col"><h3>SERVICES</h3><ul><li><a href="service-01-marketing.html">総合マーケティング伴走</a></li><li><a href="service-02-digital.html">デジタル集客</a></li><li><a href="service-03-seo.html">サイト改善（LLMO/SEO）</a></li><li><a href="service-04-lpo.html">LPO / UI・UX / 解析 / AI導入</a></li><li><a href="service-05-content.html">コンテンツマーケティング</a></li><li><a href="service-06-sns.html">SNS運用</a></li><li><a href="service-07-email.html">メール / MA・CRM</a></li><li><a href="service-08-inhouse.html">インハウス化支援</a></li><li><a href="service-09-recruit.html">採用支援</a></li></ul></div><div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div><div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>
+<script defer="" src="assets/js/main.js"></script></body>
+</html>

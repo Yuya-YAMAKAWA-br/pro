@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お問い合わせ | BRAIDEA</title>
+<meta name="description" content="BRAIDEAの伴走型マーケティング支援。">
+
+<meta property="og:title" content="お問い合わせ | BRAIDEA">
+<meta property="og:description" content="BRAIDEAの伴走型マーケティング支援。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151E32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+
+    /* PAGE HERO — contact version (text-align: center) */
+    .page-hero { text-align: center; }
+
+    /* CONTENT LAYOUT */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 460px;
+      gap: 64px;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 60px 48px 100px;
+    }
+
+    /* LEFT — info */
+    .contact-info {}
+    .info-block {
+      margin-bottom: 40px;
+    }
+    .info-block h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #151E32;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .info-block p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.9;
+    }
+
+    .step-list { list-style: none; }
+    .step-list li {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid #EEF2F6;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #151E32;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-text strong { display: block; font-size: 14px; color: #151E32; margin-bottom: 2px; }
+    .step-text span { font-size: 13px; color: #64748B; }
+
+    .service-links { list-style: none; }
+    .service-links li a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #EEF2F6;
+      text-decoration: none;
+      color: #334155;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .service-links li a:hover { color: #345B8C; }
+    .service-links li a span { color: #ccc; }
+
+    /* RIGHT — form */
+    .contact-form-wrap {
+      background: #F4F6F9;
+      border-radius: 16px;
+      padding: 40px 36px;
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+    .form-heading {
+      font-size: 20px;
+      font-weight: 700;
+      color: #151E32;
+      margin-bottom: 6px;
+    }
+    .form-lead {
+      font-size: 13px;
+      color: #64748B;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .field-group { margin-bottom: 18px; }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .field-group label .req {
+      background: #151E32;
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+    .field-group label .opt {
+      color: #bbb;
+      font-size: 11px;
+      font-weight: 400;
+      margin-left: 6px;
+    }
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #1E293B;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .field-group input:focus,
+    .field-group textarea:focus,
+    .field-group select:focus { border-color: #345B8C; }
+    .field-group input::placeholder,
+    .field-group textarea::placeholder { color: #ccc; }
+    .field-group textarea { height: 100px; resize: vertical; }
+
+    /* CHECKBOX GROUP */
+    .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #475569;
+      cursor: pointer;
+    }
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #345B8C;
+      cursor: pointer;
+    }
+
+    /* BUDGET RADIO */
+    .radio-group { display: flex; flex-direction: column; gap: 8px; }
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #475569;
+      cursor: pointer;
+      padding: 8px 12px;
+      border: 1.5px solid #e8e8e8;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    .radio-item:hover { border-color: #345B8C; }
+    .radio-item input[type="radio"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #345B8C;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: #151E32;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: #203B5C; }
+    .submit-note {
+      font-size: 11px;
+      color: #bbb;
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    /* COMPLETE STATE (hidden by default, shown after submit in JS) */
+    .form-complete {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .form-complete .check-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    .form-complete h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #151E32;
+      margin-bottom: 10px;
+    }
+    .form-complete p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 800px) {
+      .page-hero { padding: 120px 24px 48px; }
+      .contact-layout { grid-template-columns: 1fr; padding: 40px 24px 80px; gap: 40px; }
+      .contact-form-wrap { position: static; }
+    }
+  
+</style>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+
+
+<header class="site-header" id="site-header"><a aria-label="BRAIDEA トップへ" class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="nav-toggle"><span></span><span></span><span></span></button><nav aria-label="メインメニュー" class="site-nav" id="site-nav"><a href="services.html">サービス</a><a href="index.html#flow">ご支援の流れ</a><a href="download.html">資料ダウンロード</a><a href="company.html">会社情報</a><a class="nav-cta" href="contact.html">お問い合わせ</a></nav></header>
+
+<div class="page-hero">
+<div class="label">CONTACT</div>
+<h1>お問い合わせ</h1>
+<p>サービスのご相談・お見積りは無料です。<br/>
+     まずはお気軽にご連絡ください。<br/>
+<strong style="color:#151E32;">通常2営業日以内にご返信いたします。</strong></p>
+</div>
+
+<div class="contact-layout">
+
+<div class="contact-info">
+<div class="info-block">
+<h3>ご相談の流れ</h3>
+<ul class="step-list">
+<li>
+<div class="step-num">1</div>
+<div class="step-text">
+<strong>フォームを送信</strong>
+<span>右のフォームに必要事項を入力し、送信してください。</span>
+</div>
+</li>
+<li>
+<div class="step-num">2</div>
+<div class="step-text">
+<strong>担当者からご連絡（2営業日以内）</strong>
+<span>内容を確認後、担当者よりメールにてご連絡します。</span>
+</div>
+</li>
+<li>
+<div class="step-num">3</div>
+<div class="step-text">
+<strong>オンライン無料相談（30〜60分）</strong>
+<span>現状の課題や目標をヒアリング。Zoom / Google Meetにて実施。</span>
+</div>
+</li>
+<li>
+<div class="step-num">4</div>
+<div class="step-text">
+<strong>ご提案・お見積り</strong>
+<span>ヒアリング内容をもとに、具体的な支援プランをご提案します。</span>
+</div>
+</li>
+</ul>
+</div>
+<div class="info-block">
+<h3>サービスページ</h3>
+<p style="margin-bottom:16px;">ご相談前に各サービスの詳細をご確認いただけます。</p>
+<ul class="service-links">
+<li><a href="service-01-marketing.html">総合マーケティング伴走 <span>→</span></a></li>
+<li><a href="service-02-digital.html">デジタル集客（運用型広告） <span>→</span></a></li>
+<li><a href="service-03-seo.html">サイト改善（LLMO / SEO） <span>→</span></a></li>
+<li><a href="service-04-lpo.html">LPO / UI・UX / 解析 / 生成AI導入 <span>→</span></a></li>
+</ul>
+</div>
+<div class="info-block">
+<h3>直接のお問い合わせ</h3>
+<p>メールでのご連絡も受け付けております。</p>
+<p style="margin-top:12px;font-size:16px;font-weight:700;color:#151E32;">
+        info@braidea.com
+      </p>
+<p style="margin-top:8px;font-size:13px;color:#64748B;">
+        ※ 返信まで2営業日程度いただく場合があります。
+      </p>
+</div>
+</div>
+
+<div class="contact-form-wrap">
+<div class="form-heading">無料相談を申し込む</div>
+<div class="form-lead">フォームに入力後、担当者よりご連絡いたします。<br/>すべての相談・見積りは無料です。</div>
+<form id="contactForm" onsubmit="handleSubmit(event)">
+<div class="field-group">
+<label>会社名 <span class="req">必須</span></label>
+<input placeholder="株式会社〇〇" required="" type="text"/>
+</div>
+<div class="field-group">
+<label>お名前 <span class="req">必須</span></label>
+<input placeholder="山田 太郎" required="" type="text"/>
+</div>
+<div class="field-group">
+<label>メールアドレス <span class="req">必須</span></label>
+<input placeholder="taro@example.com" required="" type="email"/>
+</div>
+<div class="field-group">
+<label>電話番号 <span class="opt">任意</span></label>
+<input placeholder="03-0000-0000" type="tel"/>
+</div>
+<div class="field-group">
+<label>ご相談内容 <span class="req">必須</span><span class="opt">（複数選択可）</span></label>
+<div class="checkbox-group">
+<label class="checkbox-item"><input type="checkbox"/> 総合マーケティング伴走</label>
+<label class="checkbox-item"><input type="checkbox"/> デジタル集客（広告運用）</label>
+<label class="checkbox-item"><input type="checkbox"/> サイト改善（LLMO / SEO）</label>
+<label class="checkbox-item"><input type="checkbox"/> LPO / UI・UX / 解析 / AI導入</label>
+<label class="checkbox-item"><input type="checkbox"/> その他・複数のサービスについて</label>
+</div>
+</div>
+<div class="field-group">
+<label>ご予算感 <span class="opt">任意</span></label>
+<div class="radio-group">
+<label class="radio-item"><input name="budget" type="radio"/> 〜50万円 / 月</label>
+<label class="radio-item"><input name="budget" type="radio"/> 50〜100万円 / 月</label>
+<label class="radio-item"><input name="budget" type="radio"/> 100万円〜 / 月</label>
+<label class="radio-item"><input name="budget" type="radio"/> 未定・まず相談したい</label>
+</div>
+</div>
+<div class="field-group">
+<label>ご連絡内容 <span class="opt">任意</span></label>
+<textarea placeholder="現状の課題や、お問い合わせの背景などをご記入ください。"></textarea>
+</div>
+<button class="btn-submit" type="submit">送信する →</button>
+<div class="submit-note">
+        送信することで<a href="privacy.html" style="color:#64748B;">プライバシーポリシー</a>に同意したものとみなします。
+      </div>
+</form>
+
+<div class="form-complete" id="formComplete">
+<div class="check-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg></span></div>
+<h3>送信が完了しました</h3>
+<p>お問い合わせありがとうございます。<br/>
+         2営業日以内に担当者よりご連絡いたします。<br/><br/>
+<a href="index.html" style="color:#345B8C;font-weight:600;">トップページへ戻る</a>
+</p>
+</div>
+</div>
+</div>
+
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><p>AI時代に、選ばれ続ける企業をつくる。<br/>戦略から実行、内製化まで伴走するマーケティング・採用支援。</p></div><div class="footer-col"><h3>SERVICES</h3><ul><li><a href="service-01-marketing.html">総合マーケティング伴走</a></li><li><a href="service-02-digital.html">デジタル集客</a></li><li><a href="service-03-seo.html">サイト改善（LLMO/SEO）</a></li><li><a href="service-04-lpo.html">LPO / UI・UX / 解析 / AI導入</a></li><li><a href="service-05-content.html">コンテンツマーケティング</a></li><li><a href="service-06-sns.html">SNS運用</a></li><li><a href="service-07-email.html">メール / MA・CRM</a></li><li><a href="service-08-inhouse.html">インハウス化支援</a></li><li><a href="service-09-recruit.html">採用支援</a></li></ul></div><div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div><div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formComplete').style.display = 'block';
+  }
+</script>
+<script defer="" src="assets/js/main.js"></script></body>
+</html>

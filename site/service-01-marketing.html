@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>総合マーケティング伴走 | BRAIDEA</title>
+<meta name="description" content="戦略立案から施策実行・効果測定まで、マーケティングの全体最適を一気通貫でご支援します。「外注先」ではなく、貴社のマーケティングチームとして機能するパートナーです。">
+
+<meta property="og:title" content="総合マーケティング伴走 | BRAIDEA">
+<meta property="og:description" content="戦略立案から施策実行・効果測定まで、マーケティングの全体最適を一気通貫でご支援します。「外注先」ではなく、貴社のマーケティングチームとして機能するパートナーです。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151E32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {  color: #1E293B; background: #fff; line-height: 1.8; }
+    .wf-note { background: #FFFDE7; border: 2px dashed #FFC107; padding: 12px 24px; font-size: 13px; color: #795548; text-align: center; position: sticky; top: 0; z-index: 9999; }
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 16px 48px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E2E8F0; margin-top: 38px; }
+    .logo { font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #151E32; text-decoration: none; }
+    nav a { margin-left: 28px; text-decoration: none; color: #475569; font-size: 14px; font-weight: 500; }
+    .nav-cta { background: #151E32; color: #fff !important; padding: 10px 22px; border-radius: 6px; font-weight: 600; }
+
+    /* HERO */
+    .page-hero { padding: 160px 48px 100px; background: linear-gradient(160deg, #F4F6F9 0%, #fff 100%); border-bottom: 1px solid #E2E8F0; }
+    .page-hero .breadcrumb { font-size: 13px; color: #94A3B8; margin-bottom: 20px; }
+    .page-hero .breadcrumb a { color: #94A3B8; text-decoration: none; }
+    .page-hero .service-tag { display: inline-block; background: #151E32; color: #fff; font-size: 11px; letter-spacing: 3px; padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; }
+    .page-hero h1 { font-size: 42px; font-weight: 700; color: #151E32; margin-bottom: 24px; line-height: 1.3; }
+    .page-hero .lead { font-size: 18px; color: #475569; max-width: 700px; line-height: 1.9; margin-bottom: 40px; }
+    .hero-cta-wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { display: inline-block; background: #151E32; color: #fff; padding: 16px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+    .btn-outline { display: inline-block; border: 2px solid #151E32; color: #151E32; padding: 14px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+
+    /* NUMBERS BAR */
+    .numbers-bar { background: #151E32; padding: 40px 48px; display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; }
+    .number-item { text-align: center; color: #fff; }
+    .number-item .num { font-size: 40px; font-weight: 700; background: linear-gradient(135deg, #345B8C, #345B8C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; }
+    .number-item .label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+    /* SECTION COMMON */
+    .section { padding: 100px 48px; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #f97316; margin-bottom: 12px; font-weight: 600; }
+    .section-title { font-size: 32px; font-weight: 700; color: #151E32; margin-bottom: 16px; line-height: 1.4; }
+    .section-text { font-size: 16px; color: #475569; line-height: 1.9; }
+
+    /* CHALLENGES */
+    .challenges { background: #F4F6F9; }
+    .challenge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .challenge-card { background: #fff; border-radius: 12px; padding: 32px 24px; border-left: 4px solid #151E32; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .challenge-card h3 { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 12px; line-height: 1.5; }
+    .challenge-card p { font-size: 13px; color: #64748B; line-height: 1.7; }
+
+    /* WHAT WE DO */
+    .what-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 60px; align-items: start; }
+    .what-text p { font-size: 16px; color: #475569; line-height: 1.9; margin-bottom: 20px; }
+    .what-visual { background: #F4F6F9; border-radius: 16px; padding: 40px; }
+    .what-visual h4 { font-size: 14px; font-weight: 700; color: #151E32; margin-bottom: 20px; letter-spacing: 1px; }
+    .cycle { display: flex; flex-direction: column; gap: 0; }
+    .cycle-item { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #fff; border-radius: 8px; margin-bottom: 4px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .cycle-num { width: 32px; height: 32px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .cycle-item span { font-size: 14px; font-weight: 600; color: #151E32; }
+    .cycle-arrow { text-align: center; color: #ccc; font-size: 20px; padding: 2px 0; }
+
+    /* FEATURES */
+    .features { background: #F4F6F9; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .feature-card { background: #fff; border-radius: 12px; padding: 36px 28px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .feature-icon { font-size: 36px; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 16px; font-weight: 700; color: #151E32; margin-bottom: 12px; }
+    .feature-card p { font-size: 14px; color: #475569; line-height: 1.7; }
+
+    /* SCOPE */
+    .scope-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+    .scope-item { display: flex; align-items: flex-start; gap: 14px; padding: 24px; background: #F4F6F9; border-radius: 10px; }
+    .scope-check { width: 24px; height: 24px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+    .scope-item h4 { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 6px; }
+    .scope-item p { font-size: 13px; color: #64748B; line-height: 1.6; }
+
+    /* FLOW */
+    .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; position: relative; }
+    .flow-step { background: #F4F6F9; border-radius: 12px; padding: 28px 20px; text-align: center; position: relative; }
+    .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: #ccc; font-size: 20px; z-index: 1; }
+    .flow-step-num { width: 40px; height: 40px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; margin: 0 auto 16px; }
+    .flow-step h4 { font-size: 14px; font-weight: 700; color: #151E32; margin-bottom: 8px; }
+    .flow-step p { font-size: 12px; color: #64748B; line-height: 1.6; }
+    .flow-note { margin-top: 24px; text-align: center; font-size: 14px; color: #f97316; font-weight: 600; }
+
+    /* FAQ */
+    .faq { background: #F4F6F9; }
+    .faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: #fff; border-radius: 10px; padding: 28px 32px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .faq-q { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start; }
+    .faq-q::before { content: "Q"; background: #151E32; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+    .faq-a { font-size: 14px; color: #475569; line-height: 1.8; padding-left: 36px; }
+
+    /* CTA BLOCK */
+    .cta-block { background: #151E32; padding: 80px 48px; text-align: center; color: #fff; }
+    .cta-block h2 { font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+    .cta-block p { font-size: 16px; opacity: 0.7; margin-bottom: 36px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { display: inline-block; background: #fff; color: #151E32; padding: 16px 40px; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none; }
+    .btn-ghost { display: inline-block; border: 2px solid rgba(255,255,255,0.5); color: #fff; padding: 14px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+
+    /* FOOTER */
+    footer { background: #0F172A; color: rgba(255,255,255,0.5); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    footer .footer-logo { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 2px; }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin-left: 24px; }
+
+    @media (max-width: 768px) {
+      header { padding: 12px 20px; }
+      nav a { display: none; }
+      .page-hero { padding: 120px 20px 60px; }
+      .page-hero h1 { font-size: 28px; }
+      .section { padding: 60px 20px; }
+      .challenge-grid, .features-grid { grid-template-columns: 1fr; }
+      .what-grid, .scope-list { grid-template-columns: 1fr; }
+      .flow-steps { grid-template-columns: 1fr 1fr; }
+      .numbers-bar { gap: 40px; padding: 40px 20px; }
+    }
+  
+</style>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header"><a aria-label="BRAIDEA トップへ" class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="nav-toggle"><span></span><span></span><span></span></button><nav aria-label="メインメニュー" class="site-nav" id="site-nav"><a aria-current="page" href="services.html">サービス</a><a href="index.html#flow">ご支援の流れ</a><a href="download.html">資料ダウンロード</a><a href="company.html">会社情報</a><a class="nav-cta" href="contact.html">お問い合わせ</a></nav></header>
+
+<div class="page-hero">
+<p class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="services.html">サービス</a> &gt; 総合マーケティング伴走</p>
+<div class="service-tag">SERVICE 01</div>
+<h1>総合マーケティング伴走</h1>
+<p class="lead">
+    戦略立案から施策実行・効果測定まで、マーケティングの全体最適を一気通貫でご支援します。<br/>
+    「外注先」ではなく、貴社のマーケティングチームとして機能するパートナーです。
+  </p>
+<div class="hero-cta-wrap">
+<a class="btn-primary" href="#cta">無料相談はこちら</a>
+<a class="btn-outline" href="download.html">資料ダウンロード</a>
+</div>
+</div>
+
+<section class="section challenges">
+<div class="section-inner">
+<div class="section-label">CHALLENGES</div>
+<h2 class="section-title">こんな課題はありませんか？</h2>
+<p class="section-text">マーケティング施策が「点」になっていませんか。各施策を別々に対応していては、全体最適は生まれません。</p>
+<div class="challenge-grid">
+<div class="challenge-card">
+<h3>マーケティング専任担当が社内にいない</h3>
+<p>兼務での対応が限界を迎え、施策が後手に回っている。戦略的に動ける人材が不足している。</p>
+</div>
+<div class="challenge-card">
+<h3>施策がバラバラで全体の方向性が見えない</h3>
+<p>広告・SEO・SNSそれぞれが独立して動いており、チャネル横断での最適化ができていない。</p>
+</div>
+<div class="challenge-card">
+<h3>代理店任せになっており改善が進まない</h3>
+<p>レポートを受け取るだけで、戦略的な提案が来ない。PDCAが回っているか把握できない。</p>
+</div>
+<div class="challenge-card">
+<h3>事業転換・新規事業でマーケ戦略を再構築したい</h3>
+<p>既存の施策が新しい事業モデルに合っていない。ゼロから戦略を設計し直す必要がある。</p>
+</div>
+<div class="challenge-card">
+<h3>KGI・KPIの設計が曖昧で成果が測れない</h3>
+<p>何を目標に動けばいいかが不明確で、施策の優先順位がつけられない。</p>
+</div>
+<div class="challenge-card">
+<h3>インハウス化を進めたいがノウハウがない</h3>
+<p>社内でマーケティングを自走できる体制を作りたいが、教育・設計のリソースがない。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-inner">
+<div class="section-label">WHAT WE DO</div>
+<h2 class="section-title">BRAIDEAの総合マーケティング伴走とは</h2>
+<div class="what-grid">
+<div class="what-text">
+<p>
+          BRAIDEAは、マーケティング戦略の立案から施策実行・効果測定まで、新規サービスやプロダクトのプロジェクト全体をマネジメントし、立ち上げから事業グロースに至るまで、マーケティングの中核パートナーとして総合的に支援します。
+        </p>
+<p>
+          取り組み内容はクライアントの業界・業種、課題、体制などによって毎回異なります。パッケージや手段を売るのではなく、課題解決や目標から逆算して戦略を立て、最適な施策を設計・実行します。
+        </p>
+<p>
+          また、デジタルマーケティング部門の新設・既存組織の強化・インハウス化支援も対応。事業成長のために「自走できる組織」の構築まで一貫して伴走します。
+        </p>
+</div>
+<div class="what-visual">
+<h4>支援サイクル</h4>
+<div class="cycle">
+<div class="cycle-item"><div class="cycle-num">1</div><span>現状分析・課題の特定</span></div>
+<div class="cycle-arrow">↓</div>
+<div class="cycle-item"><div class="cycle-num">2</div><span>KGI・KPI設計 / 戦略立案</span></div>
+<div class="cycle-arrow">↓</div>
+<div class="cycle-item"><div class="cycle-num">3</div><span>チャネル横断の施策ロードマップ</span></div>
+<div class="cycle-arrow">↓</div>
+<div class="cycle-item"><div class="cycle-num">4</div><span>施策実行・プロジェクトマネジメント</span></div>
+<div class="cycle-arrow">↓</div>
+<div class="cycle-item"><div class="cycle-num">5</div><span>効果測定・レポーティング・改善</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" style="background: #F4F6F9;">
+<div class="section-inner">
+<div class="section-label">SCOPE OF SUPPORT</div>
+<h2 class="section-title">支援内容</h2>
+<p class="section-text">統合型プロジェクトでは、複数の専門領域のプロフェッショナルがチームを組み、最適な体制で施策を実行します。</p>
+<div class="scope-list">
+<div class="scope-item">
+<div class="scope-check"></div>
+<div>
+<h4>マーケティング戦略立案・KPI設計</h4>
+<p>事業目標から逆算し、達成に向けた最短ルートの戦略・KGI/KPI体系を設計します。</p>
+</div>
+</div>
+<div class="scope-item">
+<div class="scope-check"></div>
+<div>
+<h4>チャネル横断の施策ロードマップ作成</h4>
+<p>広告・SEO・SNS・コンテンツ等を統合し、最適な投資配分と優先順位を設計します。</p>
+</div>
+</div>
+<div class="scope-item">
+<div class="scope-check"></div>
+<div>
+<h4>プロジェクトマネジメント・進行管理</h4>
+<p>複数施策を横断的に管理し、スケジュール・品質・コストを一元管理します。</p>
+</div>
+</div>
+<div class="scope-item">
+<div class="scope-check"></div>
+<div>
+<h4>月次レポート・定例ミーティング</h4>
+<p>データに基づいたレポートと改善提案を毎月実施。PDCAを高速で回します。</p>
+</div>
+</div>
+<div class="scope-item">
+<div class="scope-check"></div>
+<div>
+<h4>マーケティング組織開発・インハウス化支援</h4>
+<p>デジタルマーケ部門の新設、若手育成、自走できる体制構築までサポートします。</p>
+</div>
+</div>
+<div class="scope-item">
+<div class="scope-check"></div>
+<div>
+<h4>各施策の実行支援（広告・SEO・LP等）</h4>
+<p>戦略立案だけでなく、各施策の実行フェーズも専門担当が一貫して対応します。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section features">
+<div class="section-inner">
+<div class="section-label">WHY BRAIDEA</div>
+<h2 class="section-title">BRAIDEAが選ばれる理由</h2>
+<div class="features-grid">
+<div class="feature-card">
+<div class="feature-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span></div>
+<h3>目標・数値へのコミット力</h3>
+<p>「やり切るための手段を伴走しながら一緒に考え続ける」。KGIから逆算し、成果が出るまで手を離しません。</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></span></div>
+<h3>一気通貫の支援体制</h3>
+<p>戦略立案から施策実行・効果測定まで、専門領域ごとにバラバラにならず一貫した体制で支援します。</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg></span></div>
+<h3>専門家によるチーム編成</h3>
+<p>広告・SEO・UX・AIなど各領域のプロフェッショナルが最適なチームを編成。専門外の施策を担当しません。</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg></span></div>
+<h3>データドリブンな意思決定</h3>
+<p>感覚や経験則に頼らず、データと数値に基づいた仮説構築〜効果測定で、再現性のある改善を実現します。</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span></div>
+<h3>組織の自走化を見据えた支援</h3>
+<p>「外注依存」からの脱却を支援。インハウス化・組織開発まで見据えた、中長期的なパートナーシップを提供します。</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M21 12a9 9 0 0 1-15.5 6.2"></path><path d="M3 12A9 9 0 0 1 18.5 5.8"></path><path d="M18 2v4h-4M6 22v-4h4"></path></svg></span></div>
+<h3>平均14.2ヶ月の継続取引</h3>
+<p>短期的な施策提供ではなく、クライアントの事業・経営課題解決に徹底的に向き合う伴走型支援を展開しています。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-inner">
+<div class="section-label">FLOW</div>
+<h2 class="section-title">ご支援の流れ</h2>
+<p class="section-text">お問い合わせから支援開始まで、最短1週間。まずは現状の課題をヒアリングさせてください。</p>
+<div class="flow-steps">
+<div class="flow-step">
+<div class="flow-step-num">1</div>
+<h4>無料相談・ヒアリング</h4>
+<p>事業課題・目標・現状の施策体制をヒアリングします</p>
+</div>
+<div class="flow-step">
+<div class="flow-step-num">2</div>
+<h4>現状分析・診断</h4>
+<p>既存施策・データ・競合を分析し、課題を特定します</p>
+</div>
+<div class="flow-step">
+<div class="flow-step-num">3</div>
+<h4>戦略・体制提案</h4>
+<p>目標から逆算した戦略とチーム編成をご提案します</p>
+</div>
+<div class="flow-step">
+<div class="flow-step-num">4</div>
+<h4>施策実行・PDCA</h4>
+<p>定例MTGと月次レポートで継続的に改善を実施します</p>
+</div>
+</div>
+<p class="flow-note">※ 支援開始前に無料でヒアリング・現状診断を実施します</p>
+</div>
+</section>
+
+<section class="section faq">
+<div class="section-inner">
+<div class="section-label">FAQ</div>
+<h2 class="section-title">よくある質問</h2>
+<div class="faq-list">
+<div class="faq-item">
+<div class="faq-q">料金プランはありますか？</div>
+<div class="faq-a">明確な料金パッケージはなく、クライアントの課題・規模・体制に応じてご提案しています。課題解決や目標から逆算して最適な支援内容と費用を設計するため、まずはお気軽にご相談ください。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">社内にマーケ担当がいなくても依頼できますか？</div>
+<div class="faq-a">はい、むしろそのようなケースが多いです。マーケティング担当が不在の状態から、戦略設計・施策実行・組織体制の構築まで一貫してサポートします。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">特定の施策（広告やSEOのみ）だけの依頼も可能ですか？</div>
+<div class="faq-a">可能です。単独施策からスタートし、成果に応じて支援範囲を広げるケースも多くあります。まずはご相談ください。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">契約期間の縛りはありますか？</div>
+<div class="faq-a">最低契約期間は3ヶ月からとなっています。平均取引継続期間は14.2ヶ月で、成果を出しながら長期的なパートナーシップを築くケースが多いです。</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="cta-block" id="cta">
+<h2>まずは無料でご相談ください</h2>
+<p>現状の課題整理から対応します。お気軽にどうぞ。</p>
+<div class="cta-buttons">
+<a class="btn-white" href="contact.html">お問い合わせ</a>
+<a class="btn-ghost" href="download.html">資料ダウンロード</a>
+</div>
+</div>
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><p>AI時代に、選ばれ続ける企業をつくる。<br/>戦略から実行、内製化まで伴走するマーケティング・採用支援。</p></div><div class="footer-col"><h3>SERVICES</h3><ul><li><a href="service-01-marketing.html">総合マーケティング伴走</a></li><li><a href="service-02-digital.html">デジタル集客</a></li><li><a href="service-03-seo.html">サイト改善（LLMO/SEO）</a></li><li><a href="service-04-lpo.html">LPO / UI・UX / 解析 / AI導入</a></li><li><a href="service-05-content.html">コンテンツマーケティング</a></li><li><a href="service-06-sns.html">SNS運用</a></li><li><a href="service-07-email.html">メール / MA・CRM</a></li><li><a href="service-08-inhouse.html">インハウス化支援</a></li><li><a href="service-09-recruit.html">採用支援</a></li></ul></div><div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div><div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>
+<script defer="" src="assets/js/main.js"></script></body>
+</html>

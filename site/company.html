@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会社概要 | BRAIDEA</title>
+<meta name="description" content="2014年創業。事業成長にコミットする、伴走型マーケティングカンパニー。デジタルマーケティングを手段に、クライアントの課題解決と事業グロースを支援します。">
+
+<meta property="og:title" content="会社概要 | BRAIDEA">
+<meta property="og:description" content="2014年創業。事業成長にコミットする、伴走型マーケティングカンパニー。デジタルマーケティングを手段に、クライアントの課題解決と事業グロースを支援します。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151E32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+
+    /* SECTION TITLE — company version (margin-bottom: 40px) */
+    .section-title { margin-bottom: 40px; }
+
+    /* MISSION / VISION */
+    .mv-section { background: #151E32; padding: 100px 48px; color: #fff; text-align: center; }
+    .mv-inner { max-width: 800px; margin: 0 auto; }
+    .mv-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 12px; }
+    .mv-title { font-size: 13px; letter-spacing: 3px; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
+    .mv-text { font-size: 28px; font-weight: 700; line-height: 1.6; margin-bottom: 60px; }
+    .mv-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 60px; text-align: left; }
+    .mv-card { background: rgba(255,255,255,0.07); border-radius: 12px; padding: 32px 28px; }
+    .mv-card .tag { font-size: 11px; letter-spacing: 3px; color: rgba(255,255,255,0.4); margin-bottom: 12px; }
+    .mv-card h3 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 12px; line-height: 1.4; }
+    .mv-card p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.8; }
+
+    /* COMPANY TABLE */
+    .company-table { width: 100%; border-collapse: collapse; }
+    .company-table tr { border-bottom: 1px solid #EEF2F6; }
+    .company-table tr:first-child { border-top: 1px solid #EEF2F6; }
+    .company-table th {
+      width: 200px; padding: 24px 20px; font-size: 14px; font-weight: 600;
+      color: #151E32; text-align: left; vertical-align: top;
+      background: #F4F6F9;
+    }
+    .company-table td { padding: 24px 20px; font-size: 15px; color: #475569; vertical-align: top; line-height: 1.8; }
+
+    /* CEO */
+    .ceo-section { background: #F4F6F9; }
+    .ceo-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 60px; align-items: start; }
+    .ceo-photo { background: #ddd; border-radius: 12px; height: 320px; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 14px; border: 2px dashed #ccc; }
+    .ceo-name { font-size: 28px; font-weight: 700; color: #151E32; margin-bottom: 4px; }
+    .ceo-name-en { font-size: 14px; color: #94A3B8; letter-spacing: 2px; margin-bottom: 24px; }
+    .ceo-title { display: inline-block; background: #151E32; color: #fff; font-size: 12px; padding: 6px 16px; border-radius: 20px; margin-bottom: 24px; }
+    .ceo-bio { font-size: 15px; color: #475569; line-height: 1.9; }
+    .ceo-bio p { margin-bottom: 16px; }
+
+    /* VALUES */
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .value-card { padding: 32px 28px; border-radius: 12px; border: 1px solid #E2E8F0; }
+    .value-num { font-size: 12px; font-weight: 700; color: #345B8C; letter-spacing: 2px; margin-bottom: 12px; }
+    .value-card h3 { font-size: 18px; font-weight: 700; color: #151E32; margin-bottom: 12px; }
+    .value-card p { font-size: 14px; color: #475569; line-height: 1.7; }
+
+    /* MAP */
+    .map-section { background: #F4F6F9; }
+    .map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .map-placeholder { background: #e8e8e8; border-radius: 12px; height: 320px; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 14px; border: 2px dashed #ccc; }
+    .map-info h3 { font-size: 20px; font-weight: 700; color: #151E32; margin-bottom: 24px; }
+    .map-info-item { display: flex; gap: 12px; margin-bottom: 20px; align-items: flex-start; }
+    .map-info-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .map-info-item h4 { font-size: 13px; font-weight: 600; color: #94A3B8; margin-bottom: 4px; }
+    .map-info-item p { font-size: 15px; color: #1E293B; }
+    .btn-map { display: inline-block; margin-top: 24px; background: #151E32; color: #fff; padding: 14px 32px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .mv-cards, .values-grid, .map-grid { grid-template-columns: 1fr; }
+      .ceo-inner { grid-template-columns: 1fr; }
+      .mv-section { padding: 60px 20px; }
+      .company-table th { width: 120px; padding: 16px 12px; font-size: 13px; }
+      .company-table td { padding: 16px 12px; font-size: 14px; }
+    }
+  
+</style>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header"><a aria-label="BRAIDEA トップへ" class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="nav-toggle"><span></span><span></span><span></span></button><nav aria-label="メインメニュー" class="site-nav" id="site-nav"><a href="services.html">サービス</a><a href="index.html#flow">ご支援の流れ</a><a href="download.html">資料ダウンロード</a><a aria-current="page" href="company.html">会社情報</a><a class="nav-cta" href="contact.html">お問い合わせ</a></nav></header>
+
+<div class="page-hero">
+<p class="breadcrumb"><a href="index.html">TOP</a> &gt; 会社概要</p>
+<h1>会社概要</h1>
+<p class="lead">
+    2014年創業。事業成長にコミットする、伴走型マーケティングカンパニー。<br/>
+    デジタルマーケティングを手段に、クライアントの課題解決と事業グロースを支援します。
+  </p>
+</div>
+
+<section class="mv-section">
+<div class="mv-inner">
+<div class="mv-label">OUR MISSION</div>
+<p class="mv-title">MISSION</p>
+<p class="mv-text">
+      「マーケティングの力で、<br/>すべての事業成長を加速させる。」
+    </p>
+<p style="font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.9; max-width: 600px; margin: 0 auto;">
+      マーケティングは、手段です。<br/>
+      私たちは手段を売るのではなく、クライアントの事業課題・目標から逆算して戦略を立て、成果が出るまで伴走します。
+    </p>
+<div class="mv-cards">
+<div class="mv-card">
+<div class="tag">VISION</div>
+<h3>デジタルマーケティングで、日本企業の競争力を高める</h3>
+<p>LLMO・AI・データ活用など、変化の速いデジタル領域で常に最先端の支援を提供し続けます。</p>
+</div>
+<div class="mv-card">
+<div class="tag">VALUE</div>
+<h3>成果へのコミット。伴走という姿勢。</h3>
+<p>「外注先」ではなく、クライアントのチームの一員として機能する。その姿勢がBRAIDEAの根幹です。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-inner">
+<div class="section-label">COMPANY INFO</div>
+<h2 class="section-title">会社情報</h2>
+<table class="company-table">
+<tr>
+<th>会社名</th>
+<td>株式会社ブレイディア（BRAIDEA Inc.）</td>
+</tr>
+<tr>
+<th>代表取締役</th>
+<td>山川 祐矢（やまかわ ゆうや）</td>
+</tr>
+<tr>
+<th>設立</th>
+<td>2014年11月11日</td>
+</tr>
+<tr>
+<th>所在地</th>
+<td>〒103-0024<br/>東京都中央区日本橋小舟町8-6</td>
+</tr>
+<tr>
+<th>事業内容</th>
+<td>
+          ・総合マーケティング伴走支援<br/>
+          ・デジタル集客（運用型広告 / リスティング広告 / SNS広告）<br/>
+          ・サイト改善（LLMO / SEO / コンテンツマーケティング）<br/>
+          ・LPO / UI・UXデザイン / アクセス解析 / 生成AI導入支援
+        </td>
+</tr>
+<tr>
+<th>主要取引先</th>
+<td>※ 掲載可能な企業名を記載予定</td>
+</tr>
+<tr>
+<th>URL</th>
+<td>https://www.braidea.com</td>
+</tr>
+</table>
+</div>
+</section>
+
+<section class="section ceo-section">
+<div class="ceo-inner">
+<div class="ceo-photo">代表者写真<br/>（差し替え予定）</div>
+<div>
+<div class="ceo-title">代表取締役</div>
+<p class="ceo-name">山川 祐矢</p>
+<p class="ceo-name-en">YAMAKAWA YUYA</p>
+<div class="ceo-bio">
+<p>
+          IT系ベンチャー企業に入社後、シンガポール関連会社へ出向。シンガポールにて日系2社（株式会社ADDIX・株式会社TMC）による合弁会社の代表取締役に就任し、東南アジア市場でのデジタルマーケティング支援を展開。
+        </p>
+<p>
+          2013年11月に代表職を退任し帰国。2014年11月、株式会社ブレイディアを設立し代表取締役に就任。
+        </p>
+<p>
+          創業以来、デジタルマーケティングを軸とした事業成長支援に従事。2025年より総合マーケティング伴走・LLMO/SEO・生成AI導入支援を中心としたサービス体制へと転換し、法人クライアントの成果創出にコミットしている。
+        </p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-inner">
+<div class="section-label">OUR VALUES</div>
+<h2 class="section-title">私たちが大切にしていること</h2>
+<div class="values-grid">
+<div class="value-card">
+<div class="value-num">VALUE 01</div>
+<h3>目標から逆算する</h3>
+<p>手段や施策から入らない。クライアントのKGI・KPIを起点に、課題解決への最短ルートを設計します。</p>
+</div>
+<div class="value-card">
+<div class="value-num">VALUE 02</div>
+<h3>成果が出るまで手を離さない</h3>
+<p>「提案して終わり」ではなく、実行・検証・改善まで一貫して伴走します。コミット力がBRAIDEAの強みです。</p>
+</div>
+<div class="value-card">
+<div class="value-num">VALUE 03</div>
+<h3>専門性を妥協しない</h3>
+<p>広告・SEO・UX・AIなど各領域で専門性を持つプロフェッショナルが担当。専門外の施策をあいまいに行いません。</p>
+</div>
+<div class="value-card">
+<div class="value-num">VALUE 04</div>
+<h3>データを根拠にする</h3>
+<p>感覚や経験則だけに頼らず、データと数値に基づいた意思決定と改善サイクルを回し続けます。</p>
+</div>
+<div class="value-card">
+<div class="value-num">VALUE 05</div>
+<h3>クライアントの自走を支援する</h3>
+<p>依存関係ではなく、クライアントが自走できる組織・ノウハウの構築まで見据えた伴走を行います。</p>
+</div>
+<div class="value-card">
+<div class="value-num">VALUE 06</div>
+<h3>変化に対応し続ける</h3>
+<p>LLMO・生成AIなど、マーケティングの変化スピードは加速しています。常に最新の知識と手法で支援します。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section map-section">
+<div class="section-inner">
+<div class="section-label">ACCESS</div>
+<h2 class="section-title">アクセス</h2>
+<div class="map-grid">
+<div class="map-placeholder">
+        Google マップ埋め込みエリア<br/>
+        （実装時に差し替え）
+      </div>
+<div class="map-info">
+<h3>株式会社ブレイディア</h3>
+<div class="map-info-item">
+<div class="map-info-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M12 21s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span></div>
+<div>
+<h4>所在地</h4>
+<p>〒103-0024<br/>東京都中央区日本橋小舟町8-6</p>
+</div>
+</div>
+<div class="map-info-item">
+<div class="map-info-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><rect height="14" rx="3" width="14" x="5" y="3"></rect><path d="M5 11h14M9 21l-2-4M15 21l2-4"></path><circle cx="9" cy="14" r=".5"></circle><circle cx="15" cy="14" r=".5"></circle></svg></span></div>
+<div>
+<h4>最寄り駅</h4>
+<p>東京メトロ 日本橋駅 徒歩○分<br/>※ 実際の経路に差し替えてください</p>
+</div>
+</div>
+<div class="map-info-item">
+<div class="map-info-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></span></div>
+<div>
+<h4>お問い合わせ</h4>
+<p>フォームよりご連絡ください</p>
+</div>
+</div>
+<a class="btn-map" href="#contact">お問い合わせフォームへ</a>
+</div>
+</div>
+</div>
+</section>
+
+<div class="cta-block" id="contact">
+<h2>BRAIDEAと一緒に、事業成長を加速しませんか</h2>
+<p>まずは無料でご相談ください。</p>
+<div class="cta-buttons">
+<a class="btn-white" href="#">お問い合わせ</a>
+<a class="btn-ghost" href="#">資料ダウンロード</a>
+</div>
+</div>
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><p>AI時代に、選ばれ続ける企業をつくる。<br/>戦略から実行、内製化まで伴走するマーケティング・採用支援。</p></div><div class="footer-col"><h3>SERVICES</h3><ul><li><a href="service-01-marketing.html">総合マーケティング伴走</a></li><li><a href="service-02-digital.html">デジタル集客</a></li><li><a href="service-03-seo.html">サイト改善（LLMO/SEO）</a></li><li><a href="service-04-lpo.html">LPO / UI・UX / 解析 / AI導入</a></li><li><a href="service-05-content.html">コンテンツマーケティング</a></li><li><a href="service-06-sns.html">SNS運用</a></li><li><a href="service-07-email.html">メール / MA・CRM</a></li><li><a href="service-08-inhouse.html">インハウス化支援</a></li><li><a href="service-09-recruit.html">採用支援</a></li></ul></div><div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div><div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>
+<script defer="" src="assets/js/main.js"></script></body>
+</html>

@@ -1,0 +1,169 @@
+import re, sys, os
+from bs4 import BeautifulSoup, Comment
+sys.path.insert(0, os.path.dirname(__file__))
+from icons import svg, for_emoji, CHANNEL
+
+SRC = sys.argv[1]; OUT = sys.argv[2]
+PAGES = ['index','services','service-01-marketing','service-02-digital','service-03-seo','service-04-lpo',
+ 'service-05-content','service-06-sns','service-07-email','service-08-inhouse','service-09-recruit',
+ 'cases','case-detail','download','company','contact']
+NOINDEX = {'cases','case-detail'}   # 実績非表示の方針のため、事例データ確定まで検索除外
+SERVICES = [('service-01-marketing','総合マーケティング伴走'),('service-02-digital','デジタル集客'),
+ ('service-03-seo','サイト改善（LLMO/SEO）'),('service-04-lpo','LPO / UI・UX / 解析 / AI導入'),
+ ('service-05-content','コンテンツマーケティング'),('service-06-sns','SNS運用'),
+ ('service-07-email','メール / MA・CRM'),('service-08-inhouse','インハウス化支援'),('service-09-recruit','採用支援')]
+DESC = {
+ 'index':'BRAIDEA（ブレイディア）は、戦略立案から広告運用・サイト改善・生成AI導入まで、成果にコミットする伴走型マーケティング支援会社です。',
+}
+
+COLOR_MAP = [
+ (r'#1a1a2e\b','#151E32'),(r'#4a6cf7\b','#345B8C'),(r'#667eea\b','#345B8C'),(r'#a78bfa\b','#345B8C'),
+ (r'#7b1fa2\b','#345B8C'),(r'#2d3a6e\b','#203B5C'),(r'#0f3460\b','#203B5C'),(r'#0a0a1a\b','#0E1524'),
+ (r'#f8f9fa\b','#F4F6F9'),(r'#f0f2f5\b','#F4F6F9'),(r'#eef0fe\b','#EAF0F7'),(r'#f0f4ff\b','#EAF0F7'),
+ (r'#f3e5f5\b','#EAF0F7'),(r'#e65100\b','#C2410C'),(r'#ff7043\b','#C2410C'),
+ (r'#555\b','#475569'),(r'#666\b','#475569'),(r'#777\b','#475569'),(r'#444\b','#334155'),
+ (r'#888\b','#64748B'),(r'#999\b','#64748B'),(r'#aaa\b','#94A3B8'),(r'#333\b','#1E293B'),(r'#111\b','#0F172A'),
+ (r'#eee\b','#E2E8F0'),(r'#f0f0f0\b','#EEF2F6'),
+ (r'rgba\(26,\s*26,\s*46','rgba(21,30,50'),(r'rgba\(10,\s*10,\s*26','rgba(14,21,36'),
+]
+def recolor(css):
+    for a,b in COLOR_MAP: css = re.sub(a, b, css, flags=re.I)
+    css = re.sub(r'font-family:\s*"Helvetica Neue"[^;]*;', '', css)
+    return css
+
+LOGO_MARK = ('<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">'
+ '<path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-width="2.4" stroke-linecap="round"/>'
+ '<path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'
+ '<circle cx="28" cy="16" r="2.6" fill="#F97316"/></svg>')
+
+NAV = [('services','サービス','services.html'),('flow','ご支援の流れ','index.html#flow'),
+       ('download','資料ダウンロード','download.html'),('company','会社情報','company.html')]
+def header(page):
+    cur = {'services':'services','download':'download','company':'company'}.get(page)
+    if page.startswith('service-'): cur='services'
+    links=''.join(f'<a href="{h}"{" aria-current=\"page\"" if k==cur else ""}>{t}</a>' for k,t,h in NAV)
+    return (f'<header class="site-header" id="site-header">'
+      f'<a href="index.html" class="logo" aria-label="BRAIDEA トップへ">{LOGO_MARK}<span>BRAIDEA</span></a>'
+      f'<button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>'
+      f'<nav class="site-nav" id="site-nav" aria-label="メインメニュー">{links}<a href="contact.html" class="nav-cta">お問い合わせ</a></nav></header>')
+
+def footer():
+    svc=''.join(f'<li><a href="{s}.html">{t}</a></li>' for s,t in SERVICES)
+    return ('<footer class="site-footer"><div class="footer-inner">'
+     f'<div class="footer-brand"><a href="index.html" class="logo">{LOGO_MARK}<span>BRAIDEA</span></a>'
+     '<p>AI時代に、選ばれ続ける企業をつくる。<br>戦略から実行、内製化まで伴走するマーケティング・採用支援。</p></div>'
+     f'<div class="footer-col"><h3>SERVICES</h3><ul>{svc}</ul></div>'
+     '<div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div>'
+     '<div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>'
+     '</div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>')
+
+BRAID = '''<svg class="hero-braid" viewBox="0 0 900 600" aria-hidden="true">
+<defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#345B8C" stop-opacity="0"/><stop offset=".5" stop-color="#5B86BD"/><stop offset="1" stop-color="#345B8C" stop-opacity=".2"/></linearGradient>
+<linearGradient id="bg2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+<linearGradient id="bg3" x1="0" x2="1"><stop offset="0" stop-color="#F97316" stop-opacity="0"/><stop offset=".7" stop-color="#F97316" stop-opacity=".9"/><stop offset="1" stop-color="#F97316" stop-opacity=".3"/></linearGradient></defs>
+<path class="solid" stroke="url(#bg1)" d="M0 420 C150 420 220 180 380 180 S600 420 760 420 S880 260 900 240"/>
+<path class="solid" stroke="url(#bg2)" d="M0 180 C150 180 220 420 380 420 S600 180 760 180 S880 340 900 360"/>
+<path class="solid" stroke="url(#bg3)" stroke-width="2" d="M0 300 C160 300 230 300 380 300 S600 300 760 300 S880 300 900 300"/>
+<path stroke="rgba(255,255,255,.25)" d="M0 480 C170 480 240 120 400 120 S620 480 780 480 S880 300 900 290"/>
+<path stroke="rgba(91,134,189,.5)" d="M0 120 C170 120 240 480 400 480 S620 120 780 120 S880 300 900 310"/>
+</svg>'''
+
+def top_hero():
+    return f'''<section class="hero" id="hero">
+  <div class="hero-media">
+    <div class="hero-poster"></div>
+    <!-- 背景動画: assets/video/hero.mp4 と hero-poster.jpg を置くと自動で再生（スマホ・モーション軽減設定では静止画） -->
+    <video class="hero-video" muted loop playsinline preload="none" poster="" data-src="assets/video/hero.mp4"></video>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  {BRAID}
+  <div class="hero-content">
+    <p class="hero-eyebrow">INTEGRATED MARKETING PARTNER</p>
+    <h1><span class="nb">AI時代に、</span><br><span class="nb">選ばれ続ける</span><span class="nb accent">企業をつくる。</span></h1>
+    <p class="hero-lead">戦略立案から広告運用・サイト改善・AI導入まで。<br>成果にコミットする、伴走型マーケティング支援。</p>
+    <div class="hero-buttons">
+      <a href="contact.html" class="btn-primary">無料相談はこちら</a>
+      <a href="download.html" class="btn-secondary">資料ダウンロード</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">SCROLL</div>
+  <button class="hero-video-toggle" type="button" aria-label="背景動画を停止">❚❚</button>
+</section>'''
+
+base_css = recolor(open(os.path.join(SRC,'style.css')).read())
+os.makedirs(os.path.join(OUT,'assets/css'), exist_ok=True)
+open(os.path.join(OUT,'assets/css/base.css'),'w').write('/* ワイヤーフレーム由来のレイアウト（配色は新デザインに置換済み） */\n'+base_css)
+
+for page in PAGES:
+    raw = open(os.path.join(SRC, page+'.html'), encoding='utf-8').read()
+    # 壊れたコメント(実績数値)の残骸を除去: <!-- 実績...--> の直後に残る number-item 群を numbers-bar ごと消す
+    raw = re.sub(r'<!-- NUMBERS BAR -->.*?(?=<!-- CHALLENGES|<section)', '', raw, flags=re.S)
+    soup = BeautifulSoup(raw, 'html.parser')
+    for c in soup.find_all(string=lambda t: isinstance(t, Comment)): c.extract()
+    for el in soup.select('.wf-note, .wireframe-note, .numbers-bar, .numbers, .results-bar, .number-item'):
+        el.decompose()
+    # title / head
+    t = soup.title.string if soup.title else 'BRAIDEA'
+    t = re.sub(r'\s*ワイヤーフレーム\s*','',t).strip()
+    m = re.match(r'BRAIDEA - (.*)', t)
+    if m: t = f'{m.group(1)} | BRAIDEA'
+    if page=='index': t='BRAIDEA（ブレイディア）| AI時代に、選ばれ続ける企業をつくる。'
+    page_css = '\n'.join(recolor(s.get_text()) for s in soup.head.find_all('style'))
+    if page=='index':
+        page_css = re.sub(r'\.hero[^{]*\{[^}]*\}', '', page_css)  # 新ヒーローに置換
+    lead = soup.select_one('.page-hero .lead, .page-hero p.sub, .hero-content p')
+    desc = DESC.get(page) or (re.sub(r'\s+','',lead.get_text())[:120] if lead else 'BRAIDEAの伴走型マーケティング支援。')
+    head = f'''<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{t}</title>
+<meta name="description" content="{desc}">
+{'<meta name="robots" content="noindex">' if page in NOINDEX else ''}
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="{'website' if page=='index' else 'article'}">
+<meta name="theme-color" content="#151E32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+{page_css}
+</style>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>'''
+    body = soup.body
+    # header/footer
+    for h in body.find_all('header', recursive=True): h.replace_with(BeautifulSoup(header(page),'html.parser'))
+    for f in body.find_all('footer'): f.replace_with(BeautifulSoup(footer(),'html.parser'))
+    if page=='index':
+        hero = body.select_one('section.hero')
+        hero.replace_with(BeautifulSoup(top_hero(),'html.parser'))
+        body['class'] = (body.get('class') or []) + ['is-top']
+    # 絵文字アイコンを線アイコンへ
+    for el in body.select('[class*="icon"]'):
+        cls = ' '.join(el.get('class', []))
+        txt = el.get_text(strip=True)
+        if 'channel-icon' in cls:
+            ab = next((v for k,v in CHANNEL.items() if txt.startswith(k)), txt[:2])
+            el.clear(); el.append(BeautifulSoup(f'<span class="channel-abbr">{ab}</span>','html.parser')); continue
+        name = for_emoji(txt) if txt else None
+        if name:
+            el.clear(); el['class'] = el.get('class', []) + ['has-svg']
+            el.append(BeautifulSoup(f'<span class="icon-mark">{svg(name)}</span>','html.parser'))
+    # 残りの装飾絵文字（見出し・タグ内）を除去
+    EMO = re.compile('[\U0001F300-\U0001FAFF☀-➿️‍]')
+    for s in body.find_all(string=True):
+        if EMO.search(s) and s.parent.name not in ('script','style'):
+            s.replace_with(EMO.sub('', s))
+    # inline style の色も置換
+    for el in body.select('[style]'): el['style'] = recolor(el['style'])
+    # 内部リンクの # を補正
+    for a in body.find_all('a', href=True):
+        if a['href'] in ('#contact','#cta') and not body.select_one(a['href']): a['href']='contact.html'
+        if a['href']=='#' and 'プライバシー' in a.get_text(): a['href']='privacy.html'
+    body.append(BeautifulSoup('<script src="assets/js/main.js" defer></script>','html.parser'))
+    html = '<!DOCTYPE html>\n<html lang="ja">\n' + head + '\n' + str(body) + '\n</html>\n'
+    open(os.path.join(OUT, page+'.html'),'w',encoding='utf-8').write(html)
+    print('built', page)

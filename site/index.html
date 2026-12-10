@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRAIDEA（ブレイディア）| AI時代に、選ばれ続ける企業をつくる。</title>
+<meta name="description" content="BRAIDEA（ブレイディア）は、戦略立案から広告運用・サイト改善・生成AI導入まで、成果にコミットする伴走型マーケティング支援会社です。">
+
+<meta property="og:title" content="BRAIDEA（ブレイディア）| AI時代に、選ばれ続ける企業をつくる。">
+<meta property="og:description" content="BRAIDEA（ブレイディア）は、戦略立案から広告運用・サイト改善・生成AI導入まで、成果にコミットする伴走型マーケティング支援会社です。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#151E32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+
+    /* ============================
+       HERO - VIDEO BACKGROUND
+    ============================ */
+    
+    
+    
+    
+    
+    
+    
+    
+    .btn-primary {
+      background: #fff;
+      color: #151E32;
+      padding: 16px 40px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.5);
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: #fff; }
+
+    /* ============================
+       SECTIONS COMMON (index overrides)
+    ============================ */
+    .section-label {
+      color: #64748B;
+    }
+    .section-title {
+      font-size: 36px;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      color: #475569;
+      margin-bottom: 60px;
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    /* ============================
+       PROBLEMS / PAIN POINTS
+    ============================ */
+    .problems {
+      background: #F4F6F9;
+      text-align: center;
+      padding: 100px 48px;
+    }
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .problem-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .problem-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+    .problem-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #151E32;
+    }
+    .problem-card p {
+      font-size: 14px;
+      color: #64748B;
+      line-height: 1.7;
+    }
+
+    /* ============================
+       SERVICES
+    ============================ */
+    .services { text-align: center; padding: 100px 48px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .service-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 40px 32px;
+      text-align: left;
+      transition: box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transform: translateY(-4px);
+    }
+    .service-num {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      background: #f97316;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .service-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #151E32;
+    }
+    .service-card p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .service-tags span {
+      background: #ebebeb;
+      color: #334155;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .service-link {
+      display: inline-block;
+      margin-top: 20px;
+      align-self: flex-end;
+      font-size: 13px;
+      color: #151E32;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1.5px solid #151E32;
+      padding: 8px 20px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .service-link:hover {
+      background: rgba(21,30,50,0.06);
+    }
+
+    /* ============================
+       NUMBERS / TRUST
+    ============================ */
+    .numbers {
+      background: #151E32;
+      color: #fff;
+      text-align: center;
+      padding: 100px 48px;
+    }
+    .numbers .section-label { color: rgba(255,255,255,0.5); }
+    .numbers .section-title { color: #fff; }
+    .numbers .section-subtitle { color: rgba(255,255,255,0.6); margin: 0 auto 60px; }
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .number-item h2 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #345B8C, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .number-item p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ============================
+       WHITEPAPER CTA
+    ============================ */
+    .wp-cta {
+      background: #F4F6F9;
+      text-align: center;
+      padding: 100px 48px;
+    }
+    .wp-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto 40px;
+    }
+    .wp-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: left;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .wp-card-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 64px;
+      background: #151E32;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+    }
+    .wp-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #151E32;
+    }
+    .wp-card p {
+      font-size: 13px;
+      color: #64748B;
+      line-height: 1.6;
+    }
+    .btn-download {
+      display: inline-block;
+      background: #f97316;
+      color: #fff;
+      padding: 16px 48px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-download:hover { opacity: 0.85; }
+
+    /* ============================
+       FLOW / PROCESS
+    ============================ */
+    .flow { text-align: center; padding: 100px 48px; }
+    .flow-steps {
+      display: flex !important;
+      justify-content: center;
+      align-items: stretch;
+      gap: 0;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .flow-step {
+      flex: 1;
+      background: #F4F6F9;
+      border-radius: 12px;
+      padding: 32px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .flow-step:not(:last-child)::after { display: none; }
+    .flow-step-num {
+      width: 40px;
+      height: 40px;
+      background: #151E32;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 auto 16px;
+    }
+    .flow-step h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #151E32;
+    }
+    .flow-step p {
+      font-size: 13px;
+      color: #64748B;
+      line-height: 1.6;
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      color: #ccc;
+      font-size: 24px;
+      flex-shrink: 0;
+      padding: 0 4px;
+    }
+
+    /* ============================
+       CONTACT CTA
+    ============================ */
+    .contact-cta {
+      background: #151E32;
+      text-align: center;
+      color: #fff;
+      padding: 80px 48px;
+    }
+    .contact-cta h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .contact-cta p {
+      font-size: 16px;
+      opacity: 0.7;
+      margin-bottom: 36px;
+    }
+    .btn-contact {
+      display: inline-block;
+      background: #fff;
+      color: #151E32;
+      padding: 18px 56px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 768px) {
+      
+      
+      .problems-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .wp-cards { grid-template-columns: 1fr; }
+      .flow-steps { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); justify-content: center; }
+    }
+  
+</style>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="is-top">
+
+
+
+<header class="site-header" id="site-header"><a aria-label="BRAIDEA トップへ" class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="nav-toggle"><span></span><span></span><span></span></button><nav aria-label="メインメニュー" class="site-nav" id="site-nav"><a href="services.html">サービス</a><a href="index.html#flow">ご支援の流れ</a><a href="download.html">資料ダウンロード</a><a href="company.html">会社情報</a><a class="nav-cta" href="contact.html">お問い合わせ</a></nav></header>
+
+<section class="hero" id="hero">
+<div class="hero-media">
+<div class="hero-poster"></div>
+<!-- 背景動画: assets/video/hero.mp4 と hero-poster.jpg を置くと自動で再生（スマホ・モーション軽減設定では静止画） -->
+<video class="hero-video" data-src="assets/video/hero.mp4" loop="" muted="" playsinline="" poster="" preload="none"></video>
+</div>
+<div class="hero-overlay"></div>
+<div class="hero-grid"></div>
+<svg aria-hidden="true" class="hero-braid" viewbox="0 0 900 600">
+<defs><lineargradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#345B8C" stop-opacity="0"></stop><stop offset=".5" stop-color="#5B86BD"></stop><stop offset="1" stop-color="#345B8C" stop-opacity=".2"></stop></lineargradient>
+<lineargradient id="bg2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset=".6" stop-color="#fff" stop-opacity=".55"></stop><stop offset="1" stop-color="#fff" stop-opacity=".1"></stop></lineargradient>
+<lineargradient id="bg3" x1="0" x2="1"><stop offset="0" stop-color="#F97316" stop-opacity="0"></stop><stop offset=".7" stop-color="#F97316" stop-opacity=".9"></stop><stop offset="1" stop-color="#F97316" stop-opacity=".3"></stop></lineargradient></defs>
+<path class="solid" d="M0 420 C150 420 220 180 380 180 S600 420 760 420 S880 260 900 240" stroke="url(#bg1)"></path>
+<path class="solid" d="M0 180 C150 180 220 420 380 420 S600 180 760 180 S880 340 900 360" stroke="url(#bg2)"></path>
+<path class="solid" d="M0 300 C160 300 230 300 380 300 S600 300 760 300 S880 300 900 300" stroke="url(#bg3)" stroke-width="2"></path>
+<path d="M0 480 C170 480 240 120 400 120 S620 480 780 480 S880 300 900 290" stroke="rgba(255,255,255,.25)"></path>
+<path d="M0 120 C170 120 240 480 400 480 S620 120 780 120 S880 300 900 310" stroke="rgba(91,134,189,.5)"></path>
+</svg>
+<div class="hero-content">
+<p class="hero-eyebrow">INTEGRATED MARKETING PARTNER</p>
+<h1><span class="nb">AI時代に、</span><br/><span class="nb">選ばれ続ける</span><span class="nb accent">企業をつくる。</span></h1>
+<p class="hero-lead">戦略立案から広告運用・サイト改善・AI導入まで。<br/>成果にコミットする、伴走型マーケティング支援。</p>
+<div class="hero-buttons">
+<a class="btn-primary" href="contact.html">無料相談はこちら</a>
+<a class="btn-secondary" href="download.html">資料ダウンロード</a>
+</div>
+</div>
+<div aria-hidden="true" class="hero-scroll">SCROLL</div>
+<button aria-label="背景動画を停止" class="hero-video-toggle" type="button"></button>
+</section>
+
+<section class="problems">
+<div class="section-label">CHALLENGES</div>
+<h2 class="section-title">こんな課題はありませんか？</h2>
+<p class="section-subtitle" style="margin: 0 auto 60px;">
+    マーケティング施策の断片的な運用では、成果は最大化できません。
+  </p>
+<div class="problems-grid">
+<div class="problem-card">
+<div class="problem-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg></span></div>
+<h3>広告費をかけているが<br/>成果が見えない</h3>
+<p>運用型広告のROIが不透明で、投資判断ができない</p>
+</div>
+<div class="problem-card">
+<div class="problem-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg></span></div>
+<h3>SEO対策が<br/>追いつかない</h3>
+<p>LLMO時代の検索最適化に、既存の手法では対応しきれない</p>
+</div>
+<div class="problem-card">
+<div class="problem-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="14" x="5" y="5"></rect><path d="M9 9h6v6H9z"></path><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path></svg></span></div>
+<h3>生成AIを活用したいが<br/>何から始めるべきか</h3>
+<p>導入は検討中だが、自社に合った活用法がわからない</p>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="section-label">SERVICES</div>
+<h2 class="section-title">サービス</h2>
+<p class="section-subtitle" style="margin: 0 auto 60px;">
+    戦略から実行まで、一気通貫で支援します。
+  </p>
+<div class="services-grid">
+<div class="service-card">
+<div class="service-num">01</div>
+<h3>総合マーケティング伴走</h3>
+<p>戦略設計から施策実行・効果測定まで、マーケティングの全体最適をワンチームで伴走。</p>
+<div class="service-tags">
+<span>戦略立案</span>
+<span>KPI設計</span>
+<span>施策管理</span>
+<span>PDCA運用</span>
+</div>
+<a class="service-link" href="service-01-marketing.html">詳しく見る →</a>
+</div>
+<div class="service-card">
+<div class="service-num">02</div>
+<h3>デジタル集客</h3>
+<p>リスティング広告・SNS広告・運用型広告を最適配分し、効率的にリードを獲得。</p>
+<div class="service-tags">
+<span>Google広告</span>
+<span>Meta広告</span>
+<span>LINE広告</span>
+<span>運用最適化</span>
+</div>
+<a class="service-link" href="service-02-digital.html">詳しく見る →</a>
+</div>
+<div class="service-card">
+<div class="service-num">03</div>
+<h3>サイト改善（LLMO/SEO）</h3>
+<p>生成AI時代の検索最適化に対応。コンテンツ戦略からテクニカルSEOまで包括的に支援。</p>
+<div class="service-tags">
+<span>LLMO</span>
+<span>SEO</span>
+<span>コンテンツマーケ</span>
+<span>記事制作</span>
+</div>
+<a class="service-link" href="service-03-seo.html">詳しく見る →</a>
+</div>
+<div class="service-card">
+<div class="service-num">04</div>
+<h3>LPO / UI・UX / 解析 / AI導入</h3>
+<p>データに基づくLP最適化・UI改善で CVRを向上。生成AIの業務導入も支援。</p>
+<div class="service-tags">
+<span>LPO</span>
+<span>UI/UXデザイン</span>
+<span>GA4解析</span>
+<span>生成AI導入</span>
+</div>
+<a class="service-link" href="service-04-lpo.html">詳しく見る →</a>
+</div>
+</div>
+</section>
+
+
+<section class="wp-cta" id="wp">
+<div class="section-label">WHITEPAPER</div>
+<h2 class="section-title">お役立ち資料</h2>
+<p class="section-subtitle" style="margin: 0 auto 60px;">
+    マーケティング課題を解決するためのノウハウを無料で公開中。
+  </p>
+<div class="wp-cards">
+<div class="wp-card">
+<div class="wp-card-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg></span></div>
+<div>
+<h4>LLMO/SEO × 生成AI時代の集客戦略</h4>
+<p>検索行動の変化に対応する、最新のSEO・LLMO戦略をまとめた資料</p>
+</div>
+</div>
+<div class="wp-card">
+<div>
+<div class="wp-card-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg></span></div>
+</div>
+<div>
+<h4>運用型広告で成果を出す企業がやっていること</h4>
+<p>広告費を無駄にしないための運用ノウハウと改善事例集</p>
+</div>
+</div>
+<div class="wp-card">
+<div class="wp-card-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg></span></div>
+<div>
+<h4>LPO改善で問い合わせ率を上げる実践ガイド</h4>
+<p>CVR改善の具体的手法とA/Bテストの進め方</p>
+</div>
+</div>
+<div class="wp-card">
+<div class="wp-card-icon has-svg"><span class="icon-mark"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="22"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg></span></div>
+<div>
+<h4>中小・中堅企業向け 生成AI導入ロードマップ</h4>
+<p>業務効率化からマーケ活用まで、段階的な導入ステップを解説</p>
+</div>
+</div>
+</div>
+<a class="btn-download" href="download.html">資料一覧を見る</a>
+</section>
+
+<section class="flow" id="flow">
+<div class="section-label">FLOW</div>
+<h2 class="section-title">ご支援の流れ</h2>
+<p class="section-subtitle" style="margin: 0 auto 60px;">
+    お問い合わせから支援開始まで、最短1週間。
+  </p>
+<div class="flow-steps">
+<div class="flow-step">
+<div class="flow-step-num">1</div>
+<h4>無料相談</h4>
+<p>課題・目標を<br/>ヒアリング</p>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-step">
+<div class="flow-step-num">2</div>
+<h4>戦略提案</h4>
+<p>最適な施策を<br/>ご提案</p>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-step">
+<div class="flow-step-num">3</div>
+<h4>施策実行</h4>
+<p>広告・SEO・<br/>改善を実行</p>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-step">
+<div class="flow-step-num">4</div>
+<h4>効果測定・改善</h4>
+<p>データに基づく<br/>PDCA運用</p>
+</div>
+</div>
+</section>
+
+<section class="contact-cta" id="contact">
+<h2>まずは無料でご相談ください</h2>
+<p>マーケティングの課題整理から、お気軽にどうぞ。</p>
+<a class="btn-contact" href="contact.html">お問い合わせ</a>
+</section>
+
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><p>AI時代に、選ばれ続ける企業をつくる。<br/>戦略から実行、内製化まで伴走するマーケティング・採用支援。</p></div><div class="footer-col"><h3>SERVICES</h3><ul><li><a href="service-01-marketing.html">総合マーケティング伴走</a></li><li><a href="service-02-digital.html">デジタル集客</a></li><li><a href="service-03-seo.html">サイト改善（LLMO/SEO）</a></li><li><a href="service-04-lpo.html">LPO / UI・UX / 解析 / AI導入</a></li><li><a href="service-05-content.html">コンテンツマーケティング</a></li><li><a href="service-06-sns.html">SNS運用</a></li><li><a href="service-07-email.html">メール / MA・CRM</a></li><li><a href="service-08-inhouse.html">インハウス化支援</a></li><li><a href="service-09-recruit.html">採用支援</a></li></ul></div><div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div><div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>
+<script defer="" src="assets/js/main.js"></script></body>
+</html>

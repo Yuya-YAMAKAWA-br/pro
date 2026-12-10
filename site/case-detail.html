@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>支援事例詳細 | BRAIDEA</title>
+<meta name="description" content="BRAIDEAの伴走型マーケティング支援。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="支援事例詳細 | BRAIDEA">
+<meta property="og:description" content="BRAIDEAの伴走型マーケティング支援。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151E32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      padding: 120px 48px 0;
+      font-size: 13px;
+      color: #64748B;
+    }
+    .breadcrumb a { color: #64748B; text-decoration: none; }
+    .breadcrumb a:hover { color: #151E32; }
+    .breadcrumb span { margin: 0 8px; }
+
+    /* PAGE HERO */
+    .case-hero {
+      padding: 32px 48px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .case-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #345B8C;
+      background: #EAF0F7;
+      padding: 5px 12px;
+      border-radius: 100px;
+    }
+    .case-tag.tag-04 { color: #C2410C; background: #fff3e0; }
+    .case-hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #151E32;
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+    .case-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: #64748B;
+    }
+    .case-meta-item strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #bbb;
+      margin-bottom: 4px;
+    }
+    .case-meta-item span {
+      color: #334155;
+      font-weight: 500;
+    }
+
+    /* KEY VISUAL */
+    .key-visual {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      padding: 0 48px;
+    }
+    .key-visual-img {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, #F4F6F9 0%, #e8ebf0 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #bbb;
+      font-size: 14px;
+      border: 2px dashed #e0e0e0;
+    }
+
+    /* RESULTS BAR */
+    .results-bar {
+      background: #151E32;
+      padding: 56px 48px;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .results-bar .label {
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    }
+    .results-grid {
+      display: flex;
+      justify-content: center;
+      gap: 64px;
+      flex-wrap: wrap;
+    }
+    .result-item {
+      text-align: center;
+      color: #fff;
+    }
+    .result-value {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .result-value .unit {
+      font-size: 24px;
+      font-weight: 700;
+      color: #345B8C;
+    }
+    .result-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* BODY CONTENT */
+    .content-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+    .content-section {
+      margin-bottom: 72px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #345B8C;
+      margin-bottom: 12px;
+    }
+    .content-section h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #151E32;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+    .content-section p {
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    /* CHALLENGE + SOLUTION COLUMNS */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 16px;
+    }
+    .col-box {
+      background: #F4F6F9;
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    .col-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #151E32;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .col-box h3.challenge { border-color: #C2410C; }
+    .col-box h3.solution { border-color: #345B8C; }
+    .col-box ul {
+      list-style: none;
+    }
+    .col-box ul li {
+      font-size: 14px;
+      color: #475569;
+      padding: 8px 0;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.6;
+    }
+    .col-box ul li:last-child { border-bottom: none; }
+    .col-box ul li::before {
+      content: "→";
+      color: #345B8C;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .col-box.challenge-box ul li::before { content: "×"; color: #C2410C; }
+
+    /* TIMELINE */
+    .timeline {
+      margin-top: 16px;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 24px;
+      padding-bottom: 32px;
+      position: relative;
+    }
+    .timeline-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: 0;
+      width: 2px;
+      background: #E2E8F0;
+    }
+    .timeline-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #151E32;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .timeline-content h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #151E32;
+      margin-bottom: 6px;
+    }
+    .timeline-content p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    /* VOICE */
+    .voice-box {
+      background: #F4F6F9;
+      border-left: 4px solid #345B8C;
+      border-radius: 0 12px 12px 0;
+      padding: 28px 32px;
+      margin-top: 16px;
+    }
+    .voice-box blockquote {
+      font-size: 15px;
+      color: #334155;
+      line-height: 1.9;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+    .voice-meta {
+      font-size: 13px;
+      color: #64748B;
+      font-weight: 600;
+    }
+
+    /* RELATED CASES */
+    .related-section {
+      padding: 80px 48px;
+      background: #F4F6F9;
+    }
+    .related-section h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #151E32;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .related-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s;
+    }
+    .related-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .related-thumb {
+      height: 140px;
+      background: #F4F6F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ccc;
+      font-size: 13px;
+    }
+    .related-thumb.own { background: linear-gradient(135deg, #151E32, #203B5C); color: rgba(255,255,255,0.4); }
+    .related-body { padding: 20px; }
+    .related-client { font-size: 11px; color: #64748B; font-weight: 600; letter-spacing: 1px; margin-bottom: 6px; }
+    .related-title { font-size: 14px; font-weight: 700; color: #151E32; line-height: 1.4; }
+
+    @media (max-width: 768px) {
+      .case-hero { padding: 32px 24px 48px; }
+      .key-visual { padding: 0 24px; }
+      .content-wrap { padding: 0 24px; }
+      .case-hero h1 { font-size: 26px; }
+      .two-col { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+      .results-grid { gap: 32px; }
+      .result-value { font-size: 40px; }
+    }
+  
+</style>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+
+
+<header class="site-header" id="site-header"><a aria-label="BRAIDEA トップへ" class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="nav-toggle"><span></span><span></span><span></span></button><nav aria-label="メインメニュー" class="site-nav" id="site-nav"><a href="services.html">サービス</a><a href="index.html#flow">ご支援の流れ</a><a href="download.html">資料ダウンロード</a><a href="company.html">会社情報</a><a class="nav-cta" href="contact.html">お問い合わせ</a></nav></header>
+
+<div class="breadcrumb">
+<a href="index.html">TOP</a>
+<span>›</span>
+<a href="cases.html">支援事例</a>
+<span>›</span>
+  株式会社PRODIG
+</div>
+
+<div class="case-hero">
+<div class="case-tags">
+<span class="case-tag">デジタル集客</span>
+<span class="case-tag tag-04">LPO / UI・UX</span>
+</div>
+<h1>中古スマートフォン EC事業の<br/>広告ROAS改善とLP最適化で<br/>月間問い合わせ数を1.8倍に</h1>
+<div class="case-meta">
+<div class="case-meta-item">
+<strong>クライアント</strong>
+<span>株式会社PRODIG</span>
+</div>
+<div class="case-meta-item">
+<strong>業種</strong>
+<span>リユースモバイル / EC・BtoB</span>
+</div>
+<div class="case-meta-item">
+<strong>支援期間</strong>
+<span>6ヶ月</span>
+</div>
+<div class="case-meta-item">
+<strong>支援サービス</strong>
+<span>デジタル集客 / LPO</span>
+</div>
+</div>
+</div>
+
+<div class="key-visual">
+<div class="key-visual-img">
+    クライアントのキービジュアル ／ サービス・製品イメージ画像<br/>
+    （横幅フル・高さ400px程度 / 実際の画像に差し替え）
+  </div>
+</div>
+
+
+
+<div class="content-wrap">
+
+<div class="content-section">
+<div class="section-label">BACKGROUND</div>
+<h2>プロジェクトの背景</h2>
+<p>
+      株式会社PRODIGは、リユースモバイル（中古スマートフォン・タブレット）の
+      リファビッシュ（再整備）および流通を手がける成長企業です。設立から4年で売上500%成長を達成し、
+      EC・BtoB両軸での事業拡大を進めていました。
+    </p>
+<p>
+      急速な事業拡大の一方、デジタルマーケティングの体制は追いついておらず、
+      Google広告のROASが目標を下回る状態が続いていました。また、
+      BtoB向けランディングページの問い合わせ率も低く、せっかく流入した法人顧客を
+      取りこぼしている課題がありました。
+    </p>
+</div>
+
+<div class="content-section">
+<div class="section-label">CHALLENGE &amp; SOLUTION</div>
+<h2>課題と解決アプローチ</h2>
+<div class="two-col">
+<div class="col-box challenge-box">
+<h3 class="challenge"> 支援前の課題</h3>
+<ul>
+<li>広告キャンペーン構成が最適化されておらず、ROAS が目標の半分以下</li>
+<li>BtoB・一般消費者向けのターゲティングが混在し、CPAが高騰</li>
+<li>LPの訴求が商品スペック中心で、法人購買の意思決定に刺さらない</li>
+<li>ヒートマップ分析を行っておらず、離脱ポイントが不明</li>
+<li>A/Bテストの仕組みが未整備で、改善の根拠がない</li>
+</ul>
+</div>
+<div class="col-box">
+<h3 class="solution"> BRAIDEAの解決アプローチ</h3>
+<ul>
+<li>キャンペーン構造をBtoB / BtoC に完全分離し、入札戦略を最適化</li>
+<li>顧客セグメント別のクリエイティブA/Bテストを実施し、CTR改善</li>
+<li>法人向けLPをゼロから設計し直し、社会的証明と信頼性を前面化</li>
+<li>GA4 + ヒートマップ導入で離脱ポイントを特定し、UX改善を実施</li>
+<li>週次でPDCAサイクルを回し、月次で施策インパクトを定量評価</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="content-section">
+<div class="section-label">PROCESS</div>
+<h2>支援プロセス</h2>
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-dot">1</div>
+<div class="timeline-content">
+<h4>現状診断・課題整理（1〜2週目）</h4>
+<p>広告アカウント全体の審査、GA4データの分析、競合調査を実施。
+             優先度の高い改善テーマを特定し、KPIと目標値を設定。</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-dot">2</div>
+<div class="timeline-content">
+<h4>広告構造の再設計・LPリニューアル（3〜6週目）</h4>
+<p>BtoB・BtoC分離によるキャンペーン再構成を実施。
+             法人向けLPはファーストビューから訴求を一新し、
+             問い合わせフォームのUXも改善。</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-dot">3</div>
+<div class="timeline-content">
+<h4>クリエイティブA/Bテスト・継続最適化（7〜16週目）</h4>
+<p>バナー・見出し・CTAボタンを軸に複数パターンのA/Bテストを実施。
+             週次レポートで改善仮説を検証しながらROASを段階的に引き上げ。</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-dot">4</div>
+<div class="timeline-content">
+<h4>成果確認・次フェーズ戦略立案（17〜24週目）</h4>
+<p>目標ROAS達成を確認した後、SNS広告（LinkedIn / Meta）への
+             チャネル拡張と、SEO戦略の立案に着手。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="content-section">
+<div class="section-label">CLIENT VOICE</div>
+<h2>クライアントの声</h2>
+<div class="voice-box">
+<blockquote>
+        「広告費を使っているのに成果が見えない、という状態が続いていました。
+        BRAIDEAさんに入っていただいてから、数値の見方から改善の優先順位まで、
+        データに基づいて一緒に考えてもらえるようになりました。
+        半年でROASが3倍以上になり、法人向けの問い合わせも着実に増えています。
+        マーケティングに専任リソースを持てないスタートアップにとって、
+        こういう伴走スタイルは本当にありがたい。」
+      </blockquote>
+<div class="voice-meta">株式会社PRODIG ／ 事業責任者</div>
+</div>
+</div>
+</div>
+
+<section class="related-section">
+<h2>他の支援事例</h2>
+<div class="related-grid">
+<a class="related-card" href="case-detail.html">
+<div class="related-thumb">
+        クライアント画像
+      </div>
+<div class="related-body">
+<div class="related-client">アイリボンテラキ</div>
+<div class="related-title">EC専門店のオーガニック流入をSEO戦略で3倍増</div>
+</div>
+</a>
+<a class="related-card" href="case-detail.html">
+<div class="related-thumb own">
+        自社事業
+      </div>
+<div class="related-body">
+<div class="related-client">データスマート（自社事業）</div>
+<div class="related-title">自社データ復旧サービスのリード獲得数を3.5倍に</div>
+</div>
+</a>
+<a class="related-card" href="case-detail.html">
+<div class="related-thumb own">
+        自社事業
+      </div>
+<div class="related-body">
+<div class="related-client">SMARTFIX（自社事業）</div>
+<div class="related-title">iPhoneデリバリー修理の新規依頼を広告×LPOで2.6倍に</div>
+</div>
+</a>
+</div>
+</section>
+
+<section class="bottom-cta">
+<h2>同じような課題を抱えていませんか？</h2>
+<p>まずは貴社の現状を聞かせてください。無料相談を受け付けています。</p>
+<div class="cta-buttons">
+<a class="btn-white" href="contact.html">無料相談を申し込む</a>
+<a class="btn-outline-white" href="cases.html">事例一覧に戻る</a>
+</div>
+</section>
+
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><p>AI時代に、選ばれ続ける企業をつくる。<br/>戦略から実行、内製化まで伴走するマーケティング・採用支援。</p></div><div class="footer-col"><h3>SERVICES</h3><ul><li><a href="service-01-marketing.html">総合マーケティング伴走</a></li><li><a href="service-02-digital.html">デジタル集客</a></li><li><a href="service-03-seo.html">サイト改善（LLMO/SEO）</a></li><li><a href="service-04-lpo.html">LPO / UI・UX / 解析 / AI導入</a></li><li><a href="service-05-content.html">コンテンツマーケティング</a></li><li><a href="service-06-sns.html">SNS運用</a></li><li><a href="service-07-email.html">メール / MA・CRM</a></li><li><a href="service-08-inhouse.html">インハウス化支援</a></li><li><a href="service-09-recruit.html">採用支援</a></li></ul></div><div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div><div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>
+<script defer="" src="assets/js/main.js"></script></body>
+</html>
