@@ -68,6 +68,21 @@ BRAID = '''<svg class="hero-braid" viewBox="0 0 900 600" aria-hidden="true">
 <path stroke="rgba(91,134,189,.5)" d="M0 120 C170 120 240 480 400 480 S620 120 780 120 S880 300 900 310"/>
 </svg>'''
 
+OWN_MEDIA = """<section class="section own-media">
+  <div class="section-inner">
+    <div class="section-label">OUR OWN MEDIA</div>
+    <h2 class="section-title">オウンドメディアは、自社でも立ち上げ・運営しています。</h2>
+    <p class="section-text">BRAIDEAは、グループで運営するデータ復旧サービス「データスマート」の領域で、オウンドメディアを自ら企画・構築し、運営しています。支援先にご提供するノウハウは、この実運用で検証したものです。</p>
+    <div class="own-media-grid">
+      <div class="own-media-step"><span class="own-media-num">01</span><h3>メディア設計</h3><p>読者・テーマ・カテゴリ設計、編集方針、KPI設計</p></div>
+      <div class="own-media-step"><span class="own-media-num">02</span><h3>CMS構築</h3><p>WordPressの設計・構築、テンプレート、計測環境の整備</p></div>
+      <div class="own-media-step"><span class="own-media-num">03</span><h3>記事制作・運用</h3><p>キーワード設計、構成、執筆・編集、公開後のリライト</p></div>
+      <div class="own-media-step"><span class="own-media-num">04</span><h3>AI検索への最適化</h3><p>構造化・一次情報・専門性の示し方まで、LLMOを見据えて改善</p></div>
+    </div>
+    <!-- TODO: メディア名・URL・画面キャプチャが決まったら差し込む -->
+  </div>
+</section>"""
+
 def top_hero():
     return f'''<section class="hero" id="hero">
   <div class="hero-media">
@@ -162,6 +177,17 @@ for page in PAGES:
         if '自社事業' in card.get_text(): card.decompose()
     for s_ in body.find_all(string=re.compile('自社事業での実績も含め、')):
         s_.replace_with(s_.replace('自社事業での実績も含め、',''))
+    # オウンドメディア構築の訴求（自社運営メディアを実例として見せる）
+    if page=='service-05-content':
+        wd = next((sec for sec in body.find_all('section') if 'WHAT WE DO' in sec.get_text()), None)
+        if wd: wd.insert_after(BeautifulSoup(OWN_MEDIA,'html.parser'))
+    if page=='index':
+        for card in body.select('.service-card'):
+            if 'LLMO' in card.get_text():
+                tags = card.select_one('.service-tags')
+                if tags:
+                    for sp in tags.find_all('span'):
+                        if sp.get_text()=='コンテンツマーケ': sp.string='オウンドメディア構築'
     # inline style の色も置換
     for el in body.select('[style]'): el['style'] = recolor(el['style'])
     # 内部リンクの # を補正

@@ -407,3 +407,20 @@ section.flow { background: var(--gray-bg); }
 .radio-item input, .checkbox-item input { width: 18px; height: 18px; margin: 0; accent-color: var(--orange); flex-shrink: 0; }
 .form-field label, .field-group label { color: var(--navy); }
 .contact-form-wrap, .wp-form-panel { border-radius: var(--radius-lg) !important; }
+
+/* ---------- Own media (service 05) ---------- */
+.own-media { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+.own-media::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 64px 64px; }
+.own-media .section-inner { position: relative; }
+.own-media .section-title { color: #fff; }
+.own-media .section-text { color: rgba(255,255,255,.75); max-width: 760px; }
+.own-media .section-label { color: rgba(255,255,255,.8); }
+.own-media-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+.own-media-step { border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius-lg); padding: 28px 24px; background: rgba(255,255,255,.03); }
+.own-media-num { font-family: var(--font-en); font-weight: 800; color: var(--orange); letter-spacing: .1em; font-size: 13px; }
+.own-media-step h3 { color: #fff; font-size: 17px; margin: 10px 0 8px; }
+.own-media-step p { color: rgba(255,255,255,.65); font-size: 13px; line-height: 1.8; }
+@media (max-width: 900px) { .own-media-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .own-media-grid { grid-template-columns: 1fr; } }
