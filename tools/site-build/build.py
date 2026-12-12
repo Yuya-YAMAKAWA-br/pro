@@ -55,18 +55,37 @@ def footer():
      '<div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>'
      '</div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>')
 
-def make_braid(n=11, w=900, h=600):
-    """複数の線が交差（編み込み）しながら、右で一つの束にまとまるモチーフ"""
+def make_braid(w=900, h=600):
+    """3本の束が編み込まれながら左から右へ流れるモチーフ。
+    周期の倍数ぶん左にはみ出して描き、CSSで1周期ずつ横に流すと継ぎ目なくループする。"""
+    import math
+    lam = 450                      # 1周期の幅
+    amp = 165                      # 振れ幅
+    cy = h/2
+    x0 = -lam*2; x1 = w + lam      # 余白込みの描画範囲
+    def wave(phase, off):
+        pts=[]
+        x=x0
+        while x<=x1:
+            y = cy + amp*math.sin(2*math.pi*x/lam + phase) + off*(1+0.15*math.cos(2*math.pi*x/lam + phase))
+            pts.append(f"{x:.0f} {y:.1f}")
+            x+=15
+        return 'M'+' L'.join(pts)
     paths=[]
-    for i in range(n):
-        y=70+i*(h-140)/(n-1); ym=h-y; yb=h/2+(i-(n-1)/2)*7
-        cls='accent' if i==3 else ''
-        sw=1.8 if cls else 1.0
-        op=0.9 if cls else 0.22+0.5*(1-abs(i-(n-1)/2)/((n-1)/2))
-        col='#F97316' if cls else ('#8FB0D9' if i%2 else '#FFFFFF')
-        d=f"M0 {y:.0f} C{w*.22:.0f} {y:.0f} {w*.28:.0f} {ym:.0f} {w*.5:.0f} {ym:.0f} S{w*.72:.0f} {yb:.0f} {w:.0f} {yb:.0f}"
-        paths.append(f'<path class="{cls}" d="{d}" stroke="{col}" stroke-opacity="{op:.2f}" stroke-width="{sw}"/>')
-    return f'<svg class="hero-braid" viewBox="0 0 {w} {h}" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">'+''.join(paths)+'</svg>'
+    strands=[(0,'#FFFFFF'),(2*math.pi/3,'#8FB0D9'),(4*math.pi/3,'#FFFFFF')]
+    for si,(ph,col) in enumerate(strands):
+        for k,off in enumerate([-18,-9,0,9,18]):
+            accent = (si==1 and k==2)
+            op = 0.75 if accent else (0.42 if k==2 else 0.22)
+            sw = 1.8 if accent else (1.2 if k==2 else 0.9)
+            c = '#F97316' if accent else col
+            paths.append(f'<path class="{"accent" if accent else ""}" d="{wave(ph,off)}" stroke="{c}" stroke-opacity="{op}" stroke-width="{sw}"/>')
+            if accent:
+                paths.append(f'<path class="glint" d="{wave(ph,off)}" stroke="#FDBA74" stroke-width="2.6"/>')
+    return (f'<svg class="hero-braid" viewBox="0 0 {w} {h}" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">'
+            '<defs><linearGradient id="braidFade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/></linearGradient>'
+            f'<mask id="braidMask"><rect width="{w}" height="{h}" fill="url(#braidFade)"/></mask></defs>'
+            '<g mask="url(#braidMask)"><g class="braid-flow">'+''.join(paths)+'</g></g></svg>')
 BRAID = make_braid()
 
 OWN_MEDIA = """<section class="section own-media">

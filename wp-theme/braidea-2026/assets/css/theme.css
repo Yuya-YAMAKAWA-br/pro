@@ -528,3 +528,15 @@ section.flow { background: var(--gray-bg); }
 .challenges .challenge-grid { grid-template-columns: repeat(2, 1fr); }
 .features-3 .feature-card { text-align: left; }
 @media (max-width: 900px) { .challenges .challenge-grid { grid-template-columns: 1fr; } }
+
+/* v3: 編み込みモチーフを動かす（2026-12-12 ユーザー要望） */
+.hero-braid { overflow: hidden; }
+.hero-braid .braid-flow { animation: braid-drift 36s linear infinite; }
+@keyframes braid-drift { from { transform: translateX(0); } to { transform: translateX(450px); } }
+.hero-braid path.glint { stroke-dasharray: 120 2400; stroke-dashoffset: 2520; animation: braid-glint 12s linear infinite; }
+@keyframes braid-glint { from { stroke-dashoffset: 2520; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-braid .braid-flow, .hero-braid path.glint { animation: none !important; }
+  .hero-braid path.glint { display: none; }
+}
+@media (min-width: 641px) { .hero-braid { width: 46vw; top: 54%; } }
