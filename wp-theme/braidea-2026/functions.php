@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.7' );
+define( 'BRAIDEA_VER', '1.0.8' );
 /** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */
 if ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
@@ -78,8 +78,22 @@ add_action( 'wp_head', function () {
 	echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
 	echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
 	echo '<meta name="theme-color" content="#151E32">' . "\n";
+	// ファビコン（管理画面でサイトアイコンが設定されていればそちらを優先）
+	if ( ! has_site_icon() ) {
+		$fav = get_theme_file_uri( 'assets/favicon' );
+		echo '<link rel="icon" href="' . esc_url( $fav . '/favicon.ico' ) . '" sizes="48x48">' . "\n";
+		echo '<link rel="icon" href="' . esc_url( $fav . '/favicon.svg' ) . '" type="image/svg+xml">' . "\n";
+		echo '<link rel="apple-touch-icon" href="' . esc_url( $fav . '/apple-touch-icon.png' ) . '">' . "\n";
+	}
 	// 実績データ確定まで事例ページは検索除外
 	if ( is_page( array( 'cases', 'case-detail' ) ) ) echo '<meta name="robots" content="noindex">' . "\n";
+}, 1 );
+
+/** /favicon.ico への直接アクセスも WordPress の既定アイコンではなくブランドのアイコンを返す */
+add_action( 'do_favicon', function () {
+	if ( has_site_icon() ) return;
+	wp_safe_redirect( get_theme_file_uri( 'assets/favicon/favicon.ico' ), 301 );
+	exit;
 }, 1 );
 
 add_filter( 'body_class', function ( $classes ) {

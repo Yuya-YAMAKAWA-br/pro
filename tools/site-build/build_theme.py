@@ -52,6 +52,7 @@ os.makedirs(OUT+'/assets/css/pages'); os.makedirs(OUT+'/assets/js')
 shutil.copy(SITE+'/assets/css/base.css', OUT+'/assets/css/base.css')
 shutil.copy(SITE+'/assets/css/theme.css', OUT+'/assets/css/theme.css')
 shutil.copy(SITE+'/assets/js/main.js', OUT+'/assets/js/main.js')
+shutil.copytree(SITE+'/assets/favicon', OUT+'/assets/favicon')
 os.makedirs(OUT+'/assets/video', exist_ok=True)
 open(OUT+'/assets/video/README.txt','w').write('hero.mp4 (と任意で hero-poster.jpg) をここに置くと、トップの背景動画として再生されます。\n')
 
@@ -136,7 +137,7 @@ open(OUT+'/functions.php','w').write(f"""<?php
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.7' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
+define( 'BRAIDEA_VER', '1.0.8' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
 add_action( 'after_setup_theme', function () {{
 \tadd_theme_support( 'title-tag' );
@@ -189,8 +190,22 @@ add_action( 'wp_head', function () {{
 \techo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\\n";
 \techo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\\n";
 \techo '<meta name="theme-color" content="#151E32">' . "\\n";
+\t// ファビコン（管理画面でサイトアイコンが設定されていればそちらを優先）
+\tif ( ! has_site_icon() ) {{
+\t\t$fav = get_theme_file_uri( 'assets/favicon' );
+\t\techo '<link rel="icon" href="' . esc_url( $fav . '/favicon.ico' ) . '" sizes="48x48">' . "\\n";
+\t\techo '<link rel="icon" href="' . esc_url( $fav . '/favicon.svg' ) . '" type="image/svg+xml">' . "\\n";
+\t\techo '<link rel="apple-touch-icon" href="' . esc_url( $fav . '/apple-touch-icon.png' ) . '">' . "\\n";
+\t}}
 \t// 実績データ確定まで事例ページは検索除外
 \tif ( is_page( array( 'cases', 'case-detail' ) ) ) echo '<meta name="robots" content="noindex">' . "\\n";
+}}, 1 );
+
+/** /favicon.ico への直接アクセスも WordPress の既定アイコンではなくブランドのアイコンを返す */
+add_action( 'do_favicon', function () {{
+\tif ( has_site_icon() ) return;
+\twp_safe_redirect( get_theme_file_uri( 'assets/favicon/favicon.ico' ), 301 );
+\texit;
 }}, 1 );
 
 add_filter( 'body_class', function ( $classes ) {{
