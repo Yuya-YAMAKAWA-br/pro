@@ -540,3 +540,35 @@ section.flow { background: var(--gray-bg); }
   .hero-braid path.glint { display: none; }
 }
 @media (min-width: 641px) { .hero-braid { width: 46vw; top: 54%; } }
+
+/* ---------- 導入事例 ---------- */
+.cs-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.cs-tags span { padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; background: var(--gray-bg); color: var(--slate); }
+.cs-tags .cs-kind { background: var(--blue-soft); color: var(--blue); font-weight: 700; }
+.cs-tags .cs-kind-client { background: #FFF1E6; color: var(--orange-deep); }
+.page-hero .cs-tags span { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.2); }
+.cs-hero .lead { max-width: 760px; margin-left: 0; margin-right: 0; }
+.cs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.cs-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); text-decoration: none; transition: border-color .25s, box-shadow .25s; }
+.cs-card:hover { border-color: rgba(52,91,140,.45); box-shadow: var(--shadow-lg); }
+.cs-card img { width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.cs-card-body { display: flex; flex-direction: column; flex: 1; padding: 28px; }
+.cs-card h2 { font-size: 20px; margin-bottom: 10px; }
+.cs-card p { color: var(--slate); font-size: 15px; margin-bottom: 20px; }
+.cs-more { margin-top: auto; color: var(--blue); font-size: 14px; font-weight: 700; }
+.cs-card:hover .cs-more { color: var(--orange-deep); }
+.cs-narrow { max-width: 860px; }
+.cs-narrow .section-text + .section-text { margin-top: 1em; }
+.cs-visual { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.cs-facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; margin: 40px 0 0; border-top: 1px solid var(--line); }
+.cs-facts > div { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.cs-facts dt { color: var(--muted); font-size: 13px; font-weight: 700; line-height: 1.9; }
+.cs-facts dd { margin: 0; font-size: 15px; }
+.cs-visit { margin-top: 32px; }
+.cs-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); }
+.cs-two .section-title { font-size: clamp(22px, 2.4vw, 28px); }
+.cs-built { margin: 0; padding: 0; list-style: none; border-top: 1px solid #CBD5E1; }
+.cs-built li { padding: 14px 0; border-bottom: 1px solid #CBD5E1; }
+.cs-two .service-link { display: inline-block; margin-top: 24px; }
+@media (max-width: 900px) { .cs-grid, .cs-facts, .cs-two { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .cs-card-body { padding: 22px 20px; } .cs-facts > div { grid-template-columns: 96px 1fr; } }

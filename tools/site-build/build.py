@@ -6,9 +6,10 @@ from icons import svg, for_emoji, CHANNEL
 SRC = sys.argv[1]; OUT = sys.argv[2]
 PAGES = ['index','services','service-01-marketing','service-02-digital','service-03-seo','service-04-lpo',
  'service-05-content','service-06-sns','service-07-email','service-08-inhouse','service-09-sales',
- 'service-10-branding','cases','case-detail','download','company','contact']
-NOINDEX = {'cases','case-detail'}   # 実績非表示の方針のため、事例データ確定まで検索除外
+ 'service-10-branding','cases','case-smartphone-howto','case-incident-handbook','download','company','contact']
+NOINDEX = {'cases','case-smartphone-howto','case-incident-handbook'}   # 公開の了承が出るまで検索除外
 from service_render import BY_KEY, SHORT, render as render_service, render_index, static_link
+from case_render import CASE_BY_KEY, INDEX as CASES_INDEX, render_cases_index, render_case
 SERVICES = [(k, SHORT[k]) for k in ['service-10-branding','service-01-marketing','service-03-seo','service-05-content','service-04-lpo','service-02-digital','service-06-sns','service-07-email','service-08-inhouse','service-09-sales']]
 DESC = {
  'index':'BRAIDEA（ブレイディア）は、戦略立案から広告運用・サイト改善・生成AI導入まで、成果にコミットする伴走型マーケティング支援会社です。',
@@ -175,7 +176,8 @@ os.makedirs(os.path.join(OUT,'assets/css'), exist_ok=True)
 open(os.path.join(OUT,'assets/css/base.css'),'w').write('/* ワイヤーフレーム由来のレイアウト（配色は新デザインに置換済み） */\n'+base_css)
 
 for page in PAGES:
-    src_page = 'service-01-marketing' if page in BY_KEY else page   # サービスページは共通の枠を使い、本文は content/service_pages.py から生成
+    is_case = page=='cases' or page in CASE_BY_KEY
+    src_page = 'service-01-marketing' if page in BY_KEY or is_case else page   # サービスページは共通の枠を使い、本文は content/service_pages.py から生成
     raw = open(os.path.join(SRC, src_page+'.html'), encoding='utf-8').read()
     # 壊れたコメント(実績数値)の残骸を除去: <!-- 実績...--> の直後に残る number-item 群を numbers-bar ごと消す
     raw = re.sub(r'<!-- NUMBERS BAR -->.*?(?=<!-- CHALLENGES|<section)', '', raw, flags=re.S)
@@ -190,11 +192,13 @@ for page in PAGES:
     if m: t = f'{m.group(1)} | BRAIDEA'
     if page=='index': t='BRAIDEA（ブレイディア）| AI時代に、選ばれ続ける企業をつくる。'
     if page in BY_KEY: t=f"{BY_KEY[page]['title']} | BRAIDEA"
+    if page=='cases': t=f"{CASES_INDEX['title']} | BRAIDEA"
+    if page in CASE_BY_KEY: t=f"{CASE_BY_KEY[page]['title']} | BRAIDEA"
     page_css = '\n'.join(recolor(s.get_text()) for s in soup.head.find_all('style'))
     if page=='index':
         page_css = re.sub(r'\.hero[^{]*\{[^}]*\}', '', page_css)  # 新ヒーローに置換
     lead = soup.select_one('.page-hero .lead, .page-hero p.sub, .hero-content p')
-    desc = (BY_KEY[page]['lead'][:120] if page in BY_KEY else None) or DESC.get(page) or (re.sub(r'\s+','',lead.get_text())[:120] if lead else 'BRAIDEAの伴走型マーケティング支援。')
+    desc = (BY_KEY[page]['lead'][:120] if page in BY_KEY else CASE_BY_KEY[page]['lead'][:120] if page in CASE_BY_KEY else CASES_INDEX['lead'] if page=='cases' else None) or DESC.get(page) or (re.sub(r'\s+','',lead.get_text())[:120] if lead else 'BRAIDEAの伴走型マーケティング支援。')
     head = f'''<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -225,12 +229,15 @@ for page in PAGES:
         if probs:
             probs.replace_with(BeautifulSoup(CHALLENGES + METHOD,'html.parser'))
         body['class'] = (body.get('class') or []) + ['is-top']
-    if page in BY_KEY or page=='services':
+    if page in BY_KEY or page=='services' or is_case:
         hdr = body.find('header'); ftr = body.find('footer')
         for el in list(hdr.find_next_siblings()):
             if el is ftr: break
             el.extract()
-        new = render_service(BY_KEY[page], static_link, OWN_MEDIA) if page in BY_KEY else render_index(static_link)
+        if page in BY_KEY: new = render_service(BY_KEY[page], static_link, OWN_MEDIA)
+        elif page in CASE_BY_KEY: new = render_case(CASE_BY_KEY[page], static_link)
+        elif page=='cases': new = render_cases_index(static_link)
+        else: new = render_index(static_link)
         hdr.insert_after(BeautifulSoup(new,'html.parser'))
     # 絵文字アイコンを線アイコンへ
     for el in body.select('[class*="icon"]'):

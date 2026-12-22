@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.8' );
+define( 'BRAIDEA_VER', '1.0.9' );
 /** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */
 if ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
@@ -31,7 +31,8 @@ function braidea_page_key() {
 		'sales' => 'service-09-sales',
 		'branding' => 'service-10-branding',
 		'cases' => 'cases',
-		'case-detail' => 'case-detail',
+		'smartphone-howto' => 'case-smartphone-howto',
+		'incident-handbook' => 'case-incident-handbook',
 		'download' => 'download',
 		'company' => 'company',
 		'contact' => 'contact',
@@ -85,8 +86,8 @@ add_action( 'wp_head', function () {
 		echo '<link rel="icon" href="' . esc_url( $fav . '/favicon.svg' ) . '" type="image/svg+xml">' . "\n";
 		echo '<link rel="apple-touch-icon" href="' . esc_url( $fav . '/apple-touch-icon.png' ) . '">' . "\n";
 	}
-	// 実績データ確定まで事例ページは検索除外
-	if ( is_page( array( 'cases', 'case-detail' ) ) ) echo '<meta name="robots" content="noindex">' . "\n";
+	// 公開の了承が出るまで事例ページは検索除外（公開時にこの行を外す）
+	if ( is_page( array( 'cases', 'smartphone-howto', 'incident-handbook' ) ) ) echo '<meta name="robots" content="noindex">' . "\n";
 }, 1 );
 
 /** /favicon.ico への直接アクセスも WordPress の既定アイコンではなくブランドのアイコンを返す */

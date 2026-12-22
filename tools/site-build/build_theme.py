@@ -20,7 +20,8 @@ PAGES = {
  'service-09-sales': ('sales', 'services'),
  'service-10-branding': ('branding', 'services'),
  'cases': ('cases', None),
- 'case-detail': ('case-detail', 'cases'),
+ 'case-smartphone-howto': ('smartphone-howto', 'cases'),
+ 'case-incident-handbook': ('incident-handbook', 'cases'),
  'download': ('download', None),
  'company': ('company', None),
  'contact': ('contact', None),
@@ -53,6 +54,7 @@ shutil.copy(SITE+'/assets/css/base.css', OUT+'/assets/css/base.css')
 shutil.copy(SITE+'/assets/css/theme.css', OUT+'/assets/css/theme.css')
 shutil.copy(SITE+'/assets/js/main.js', OUT+'/assets/js/main.js')
 shutil.copytree(SITE+'/assets/favicon', OUT+'/assets/favicon')
+shutil.copytree(SITE+'/assets/img', OUT+'/assets/img')
 os.makedirs(OUT+'/assets/video', exist_ok=True)
 open(OUT+'/assets/video/README.txt','w').write('hero.mp4 (と任意で hero-poster.jpg) をここに置くと、トップの背景動画として再生されます。\n')
 
@@ -137,7 +139,7 @@ open(OUT+'/functions.php','w').write(f"""<?php
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BRAIDEA_VER', '1.0.8' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
+define( 'BRAIDEA_VER', '1.0.9' );\n/** お問い合わせ用 MW WP Form のフォーム識別子（2026リニューアル用フォーム） */\nif ( ! defined( 'BRAIDEA_FORM_KEY' ) ) define( 'BRAIDEA_FORM_KEY', '202' );
 
 add_action( 'after_setup_theme', function () {{
 \tadd_theme_support( 'title-tag' );
@@ -197,8 +199,8 @@ add_action( 'wp_head', function () {{
 \t\techo '<link rel="icon" href="' . esc_url( $fav . '/favicon.svg' ) . '" type="image/svg+xml">' . "\\n";
 \t\techo '<link rel="apple-touch-icon" href="' . esc_url( $fav . '/apple-touch-icon.png' ) . '">' . "\\n";
 \t}}
-\t// 実績データ確定まで事例ページは検索除外
-\tif ( is_page( array( 'cases', 'case-detail' ) ) ) echo '<meta name="robots" content="noindex">' . "\\n";
+\t// 公開の了承が出るまで事例ページは検索除外（公開時にこの行を外す）
+\tif ( is_page( array( 'cases', 'smartphone-howto', 'incident-handbook' ) ) ) echo '<meta name="robots" content="noindex">' . "\\n";
 }}, 1 );
 
 /** /favicon.ico への直接アクセスも WordPress の既定アイコンではなくブランドのアイコンを返す */

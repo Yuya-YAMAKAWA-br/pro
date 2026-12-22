@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>専任者がいない会社のための、情報漏えい初動メディア | BRAIDEA</title>
+<meta name="description" content="情報漏えいや社内不正が起きたとき、最初の1時間に何をするか。情報システムの専任者がいない会社の担当者に向けて、当社が自社で立ち上げたBtoBメディアです。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="専任者がいない会社のための、情報漏えい初動メディア | BRAIDEA">
+<meta property="og:description" content="情報漏えいや社内不正が起きたとき、最初の1時間に何をするか。情報システムの専任者がいない会社の担当者に向けて、当社が自社で立ち上げたBtoBメディアです。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#151E32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {  color: #1E293B; background: #fff; line-height: 1.8; }
+    .wf-note { background: #FFFDE7; border: 2px dashed #FFC107; padding: 12px 24px; font-size: 13px; color: #795548; text-align: center; position: sticky; top: 0; z-index: 9999; }
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 16px 48px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E2E8F0; margin-top: 38px; }
+    .logo { font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #151E32; text-decoration: none; }
+    nav a { margin-left: 28px; text-decoration: none; color: #475569; font-size: 14px; font-weight: 500; }
+    .nav-cta { background: #151E32; color: #fff !important; padding: 10px 22px; border-radius: 6px; font-weight: 600; }
+
+    /* HERO */
+    .page-hero { padding: 160px 48px 100px; background: linear-gradient(160deg, #F4F6F9 0%, #fff 100%); border-bottom: 1px solid #E2E8F0; }
+    .page-hero .breadcrumb { font-size: 13px; color: #94A3B8; margin-bottom: 20px; }
+    .page-hero .breadcrumb a { color: #94A3B8; text-decoration: none; }
+    .page-hero .service-tag { display: inline-block; background: #151E32; color: #fff; font-size: 11px; letter-spacing: 3px; padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; }
+    .page-hero h1 { font-size: 42px; font-weight: 700; color: #151E32; margin-bottom: 24px; line-height: 1.3; }
+    .page-hero .lead { font-size: 18px; color: #475569; max-width: 700px; line-height: 1.9; margin-bottom: 40px; }
+    .hero-cta-wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { display: inline-block; background: #151E32; color: #fff; padding: 16px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+    .btn-outline { display: inline-block; border: 2px solid #151E32; color: #151E32; padding: 14px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+
+    /* NUMBERS BAR */
+    .numbers-bar { background: #151E32; padding: 40px 48px; display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; }
+    .number-item { text-align: center; color: #fff; }
+    .number-item .num { font-size: 40px; font-weight: 700; background: linear-gradient(135deg, #345B8C, #345B8C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; }
+    .number-item .label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+    /* SECTION COMMON */
+    .section { padding: 100px 48px; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #f97316; margin-bottom: 12px; font-weight: 600; }
+    .section-title { font-size: 32px; font-weight: 700; color: #151E32; margin-bottom: 16px; line-height: 1.4; }
+    .section-text { font-size: 16px; color: #475569; line-height: 1.9; }
+
+    /* CHALLENGES */
+    .challenges { background: #F4F6F9; }
+    .challenge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .challenge-card { background: #fff; border-radius: 12px; padding: 32px 24px; border-left: 4px solid #151E32; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .challenge-card h3 { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 12px; line-height: 1.5; }
+    .challenge-card p { font-size: 13px; color: #64748B; line-height: 1.7; }
+
+    /* WHAT WE DO */
+    .what-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 60px; align-items: start; }
+    .what-text p { font-size: 16px; color: #475569; line-height: 1.9; margin-bottom: 20px; }
+    .what-visual { background: #F4F6F9; border-radius: 16px; padding: 40px; }
+    .what-visual h4 { font-size: 14px; font-weight: 700; color: #151E32; margin-bottom: 20px; letter-spacing: 1px; }
+    .cycle { display: flex; flex-direction: column; gap: 0; }
+    .cycle-item { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #fff; border-radius: 8px; margin-bottom: 4px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .cycle-num { width: 32px; height: 32px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .cycle-item span { font-size: 14px; font-weight: 600; color: #151E32; }
+    .cycle-arrow { text-align: center; color: #ccc; font-size: 20px; padding: 2px 0; }
+
+    /* FEATURES */
+    .features { background: #F4F6F9; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .feature-card { background: #fff; border-radius: 12px; padding: 36px 28px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .feature-icon { font-size: 36px; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 16px; font-weight: 700; color: #151E32; margin-bottom: 12px; }
+    .feature-card p { font-size: 14px; color: #475569; line-height: 1.7; }
+
+    /* SCOPE */
+    .scope-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+    .scope-item { display: flex; align-items: flex-start; gap: 14px; padding: 24px; background: #F4F6F9; border-radius: 10px; }
+    .scope-check { width: 24px; height: 24px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+    .scope-item h4 { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 6px; }
+    .scope-item p { font-size: 13px; color: #64748B; line-height: 1.6; }
+
+    /* FLOW */
+    .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; position: relative; }
+    .flow-step { background: #F4F6F9; border-radius: 12px; padding: 28px 20px; text-align: center; position: relative; }
+    .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: #ccc; font-size: 20px; z-index: 1; }
+    .flow-step-num { width: 40px; height: 40px; background: #151E32; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; margin: 0 auto 16px; }
+    .flow-step h4 { font-size: 14px; font-weight: 700; color: #151E32; margin-bottom: 8px; }
+    .flow-step p { font-size: 12px; color: #64748B; line-height: 1.6; }
+    .flow-note { margin-top: 24px; text-align: center; font-size: 14px; color: #f97316; font-weight: 600; }
+
+    /* FAQ */
+    .faq { background: #F4F6F9; }
+    .faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: #fff; border-radius: 10px; padding: 28px 32px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .faq-q { font-size: 15px; font-weight: 700; color: #151E32; margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start; }
+    .faq-q::before { content: "Q"; background: #151E32; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+    .faq-a { font-size: 14px; color: #475569; line-height: 1.8; padding-left: 36px; }
+
+    /* CTA BLOCK */
+    .cta-block { background: #151E32; padding: 80px 48px; text-align: center; color: #fff; }
+    .cta-block h2 { font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+    .cta-block p { font-size: 16px; opacity: 0.7; margin-bottom: 36px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { display: inline-block; background: #fff; color: #151E32; padding: 16px 40px; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none; }
+    .btn-ghost { display: inline-block; border: 2px solid rgba(255,255,255,0.5); color: #fff; padding: 14px 40px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+
+    /* FOOTER */
+    footer { background: #0F172A; color: rgba(255,255,255,0.5); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    footer .footer-logo { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 2px; }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin-left: 24px; }
+
+    @media (max-width: 768px) {
+      header { padding: 12px 20px; }
+      nav a { display: none; }
+      .page-hero { padding: 120px 20px 60px; }
+      .page-hero h1 { font-size: 28px; }
+      .section { padding: 60px 20px; }
+      .challenge-grid, .features-grid { grid-template-columns: 1fr; }
+      .what-grid, .scope-list { grid-template-columns: 1fr; }
+      .flow-steps { grid-template-columns: 1fr 1fr; }
+      .numbers-bar { gap: 40px; padding: 40px 20px; }
+    }
+  
+</style>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header"><a aria-label="BRAIDEA トップへ" class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く" class="nav-toggle"><span></span><span></span><span></span></button><nav aria-label="メインメニュー" class="site-nav" id="site-nav"><a href="services.html">サービス</a><a href="index.html#flow">ご支援の流れ</a><a href="download.html">資料ダウンロード</a><a href="company.html">会社情報</a><a class="nav-cta" href="contact.html">お問い合わせ</a></nav></header><div class="page-hero cs-hero">
+<p class="breadcrumb"><a href="index.html">TOP</a> &gt; <a href="cases.html">導入事例</a> &gt; 情報漏えい・社内不正 初動ハンドブック</p>
+<div class="cs-tags"><span class="cs-kind cs-kind-own">自社事例</span><span>BtoB</span><span>オウンドメディア</span></div>
+<h1>専任者がいない会社のための、情報漏えい初動メディア</h1>
+<p class="lead">情報漏えいや社内不正が起きたとき、最初の1時間に何をするか。情報システムの専任者がいない会社の担当者に向けて、当社が自社で立ち上げたBtoBメディアです。</p>
+</div>
+<section class="section cs-overview"><div class="section-inner">
+<img alt="情報漏えい・社内不正 初動ハンドブックのトップページ。最初にやる4つのことが並ぶ" class="cs-visual" height="562" src="assets/img/case-incident-handbook.jpg" width="1488"/>
+<dl class="cs-facts"><div><dt>メディア名</dt><dd>情報漏えい・社内不正 初動ハンドブック</dd></div><div><dt>運営</dt><dd>株式会社ブレイディア（DATASMART）</dd></div><div><dt>読者</dt><dd>総務・人事・情報システムを兼任する中小企業の担当者、経営者</dd></div><div><dt>当社の担当</dt><dd>メディア設計、WordPressの構築、記事制作、運用</dd></div></dl>
+<p class="cs-visit"><a class="btn-outline" href="https://www.datasmart.co.jp/incident/" rel="noopener" target="_blank">情報漏えい・社内不正 初動ハンドブックを見る</a></p>
+</div></section>
+<section class="section section-alt"><div class="section-inner cs-narrow">
+<div class="section-label">CHALLENGE</div>
+<h2 class="section-title">慌てている担当者が、その場で動ける手順がいる</h2>
+<p class="section-text">情報漏えいや社内不正は、ある日突然起きます。中小企業では、総務や人事の方が準備のないまま対応することも少なくありません。</p><p class="section-text">専門用語の解説ではなく、慌てている担当者がその場で動ける手順が必要だと考えました。</p>
+</div></section>
+<section class="section"><div class="section-inner cs-narrow">
+<div class="section-label">DESIGN</div>
+<h2 class="section-title">設計の考え方</h2>
+<ol class="ed-list"><li><span class="ed-num">01</span><div><h3>用語ではなく、いま起きている状況から入る</h3><p>入口を「退職者がデータを持ち出したかもしれない」「情報が漏れた・誤送信した・なくした」など7つの状況に分けました。制度や製品の名前を知らない方でも、自分の状況を選べば必要な手順にたどり着けます。</p></div></li><li><span class="ed-num">02</span><div><h3>やることと一緒に、やってはいけないことを示す</h3><p>トップページの最初に、どんな場合にも共通する4つの初動をまとめました。PCの初期化のように証拠を失うおそれのある操作は、先に注意を書いています。</p></div></li><li><span class="ed-num">03</span><div><h3>判断を誤らせない編集ルールを決める</h3><p>個人情報保護委員会やIPA、警察庁などの公表資料と、各サービスの公式ヘルプを確認して書きます。法的な判断は弁護士などの専門家への相談をすすめ、無断アクセスの方法など悪用につながる情報は載せません。このルールは運営者情報のページで公開しています。</p></div></li></ol>
+</div></section>
+<section class="section section-alt"><div class="section-inner cs-two">
+<div><div class="section-label">DELIVERABLES</div><h2 class="section-title">つくったもの</h2><ul class="cs-built"><li>読者、状況別の入口、カテゴリの設計</li><li>出典、確認日、免責、掲載しない情報を定めた編集方針</li><li>WordPressによるサイトと記事テンプレート</li><li>記事の企画、執筆と、公開後の更新</li></ul></div>
+<div><div class="section-label">FIT</div><h2 class="section-title">この考え方が合う会社</h2><p class="section-text">専門性が高く、間違った情報が読者の損失につながる分野に向いています。法務、労務、セキュリティ、医療などです。</p>
+<a class="service-link" href="service-05-content.html">関連サービス: コンテンツ・オウンドメディア →</a></div>
+</div></section>
+<section class="section"><div class="section-inner">
+<div class="section-label">OTHER CASES</div>
+<h2 class="section-title">ほかの事例</h2>
+<div class="cs-grid"><a class="cs-card" href="case-smartphone-howto.html"><img alt="スマホお助けガイドのトップページ。検索窓と困りごと別のカテゴリが並ぶ" height="562" loading="lazy" src="assets/img/case-smartphone-howto.jpg" width="1488"/><div class="cs-card-body"><div class="cs-tags"><span class="cs-kind cs-kind-own">自社事例</span><span>BtoC</span><span>オウンドメディア</span></div><h2>「困った」の言葉から探せる、スマホの手順メディア</h2><p>機能の名前ではなく困りごとで分類し、要点を先に、根拠を最後に示す。日常の困りごとから出会えるメディアの設計です。</p><span class="cs-more">事例を読む →</span></div></a></div>
+</div></section>
+<div class="cta-block" id="cta">
+<h2>同じような課題があれば、ご相談ください</h2>
+<p>施策が決まっていない段階でも構いません。現状の整理からお手伝いします。</p>
+<div class="cta-buttons">
+<a class="btn-white" href="contact.html">無料相談を申し込む</a>
+<a class="btn-ghost" href="cases.html">事例一覧に戻る</a>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="logo" href="index.html"><svg aria-hidden="true" class="logo-mark" viewbox="0 0 32 32"><path d="M4 8c8 0 8 16 16 16h8" fill="none" stroke="#345B8C" stroke-linecap="round" stroke-width="2.4"></path><path d="M4 24c8 0 8-16 16-16h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><circle cx="28" cy="16" fill="#F97316" r="2.6"></circle></svg><span>BRAIDEA</span></a><p>AI時代に、選ばれ続ける企業をつくる。<br/>ブランディングとマーケティングを、戦略から実行・内製化まで伴走します。</p></div><div class="footer-col"><h3>SERVICES</h3><ul><li><a href="service-10-branding.html">ブランディング</a></li><li><a href="service-01-marketing.html">マーケティング伴走支援</a></li><li><a href="service-03-seo.html">SEO・AI検索対策</a></li><li><a href="service-05-content.html">コンテンツ・オウンドメディア</a></li><li><a href="service-04-lpo.html">Webサイト・LP改善</a></li><li><a href="service-02-digital.html">運用型広告</a></li><li><a href="service-06-sns.html">SNS運用</a></li><li><a href="service-07-email.html">メール・MA／CRM</a></li><li><a href="service-08-inhouse.html">組織づくり・内製化</a></li><li><a href="service-09-sales.html">営業支援</a></li></ul></div><div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div><div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 BRAIDEA Inc. All rights reserved.</span><a href="#site-header">ページの先頭へ ↑</a></div></footer>
+<script defer="" src="assets/js/main.js"></script></body>
+</html>
