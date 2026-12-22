@@ -49,7 +49,7 @@ def footer():
     svc=''.join(f'<li><a href="{s}.html">{t}</a></li>' for s,t in SERVICES)
     return ('<footer class="site-footer"><div class="footer-inner">'
      f'<div class="footer-brand"><a href="index.html" class="logo">{LOGO_MARK}<span>BRAIDEA</span></a>'
-     '<p>AI時代に、選ばれ続ける企業をつくる。<br>ブランディングとマーケティングを、戦略から実行・内製化まで伴走します。</p></div>'
+     '<p>AI時代に、選ばれ続ける企業を支える。<br>ブランディングとマーケティングを、戦略から実行・内製化まで伴走します。</p></div>'
      f'<div class="footer-col"><h3>SERVICES</h3><ul>{svc}</ul></div>'
      '<div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="services.html">サービス一覧</a></li><li><a href="download.html">資料ダウンロード</a></li><li><a href="index.html#flow">ご支援の流れ</a></li></ul></div>'
      '<div class="footer-col"><h3>COMPANY</h3><ul><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>'
@@ -158,7 +158,7 @@ def top_hero():
   <div class="hero-wordmark" aria-hidden="true">BR<span class="ai">AI</span>DEA</div>
   <div class="hero-content">
     <p class="hero-eyebrow">INTEGRATED MARKETING PARTNER</p>
-    <h1><span class="nb">AI時代に、</span><br><span class="nb">選ばれ続ける</span><span class="nb">企業をつくる。</span></h1>
+    <h1><span class="nb">AI時代に、</span><br><span class="nb">選ばれ続ける</span><span class="nb">企業を支える。</span></h1>
     <p class="hero-lead">戦略から実行、そして内製化まで。<br>ブランド・マーケティング・営業を横断し、企業が自ら成長できる仕組みをつくります。</p>
     <div class="hero-buttons">
       <a href="contact.html" class="btn-primary">マーケティングの課題を相談する</a>
@@ -188,7 +188,7 @@ for page in PAGES:
     t = re.sub(r'\s*ワイヤーフレーム\s*','',t).strip()
     m = re.match(r'BRAIDEA - (.*)', t)
     if m: t = f'{m.group(1)} | BRAIDEA'
-    if page=='index': t='BRAIDEA（ブレイディア）| AI時代に、選ばれ続ける企業をつくる。'
+    if page=='index': t='BRAIDEA（ブレイディア）| AI時代に、選ばれ続ける企業を支える。'
     if page in BY_KEY: t=f"{BY_KEY[page]['title']} | BRAIDEA"
     page_css = '\n'.join(recolor(s.get_text()) for s in soup.head.find_all('style'))
     if page=='index':
