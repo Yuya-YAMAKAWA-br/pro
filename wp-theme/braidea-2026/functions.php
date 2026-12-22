@@ -47,6 +47,12 @@ function braidea_page_key() {
 	return '';
 }
 
+/** 導入事例の一覧（固定ページ cases）が公開されているか */
+function braidea_cases_public() {
+	$page = get_page_by_path( 'cases' );
+	return $page && 'publish' === get_post_status( $page );
+}
+
 /** サービスページ: 固定ページ本文が入っていれば、テンプレートの静的本文の代わりに表示する */
 function braidea_use_page_body() {
 	if ( ! is_page() ) return false;
@@ -86,8 +92,8 @@ add_action( 'wp_head', function () {
 		echo '<link rel="icon" href="' . esc_url( $fav . '/favicon.svg' ) . '" type="image/svg+xml">' . "\n";
 		echo '<link rel="apple-touch-icon" href="' . esc_url( $fav . '/apple-touch-icon.png' ) . '">' . "\n";
 	}
-	// 公開の了承が出るまで事例ページは検索除外（公開時にこの行を外す）
-	if ( is_page( array( 'cases', 'smartphone-howto', 'incident-handbook' ) ) ) echo '<meta name="robots" content="noindex">' . "\n";
+	// 旧ひな型のページは検索除外
+	if ( is_page( 'case-detail' ) ) echo '<meta name="robots" content="noindex">' . "\n";
 }, 1 );
 
 /** /favicon.ico への直接アクセスも WordPress の既定アイコンではなくブランドのアイコンを返す */

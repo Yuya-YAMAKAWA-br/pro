@@ -18,7 +18,7 @@ get_header();
 <div aria-hidden="true" class="hero-wordmark">BR<span class="ai">AI</span>DEA</div>
 <div class="hero-content">
 <p class="hero-eyebrow">INTEGRATED MARKETING PARTNER</p>
-<h1><span class="nb">AI時代に、</span><br/><span class="nb">選ばれ続ける</span><span class="nb">企業をつくる。</span></h1>
+<h1><span class="nb">AI時代に、</span><br/><span class="nb">選ばれ続ける</span><span class="nb">企業を支える。</span></h1>
 <p class="hero-lead">戦略から実行、そして内製化まで。<br/>ブランド・マーケティング・営業を横断し、企業が自ら成長できる仕組みをつくります。</p>
 <div class="hero-buttons">
 <a class="btn-primary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">マーケティングの課題を相談する</a>
