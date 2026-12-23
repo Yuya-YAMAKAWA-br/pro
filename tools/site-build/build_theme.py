@@ -4,6 +4,7 @@ usage: python3 build_theme.py site wp-theme/braidea-2026
 import re, os, sys, shutil
 from bs4 import BeautifulSoup
 SITE, OUT = sys.argv[1], sys.argv[2]
+TOP_TITLE = '株式会社ブレイディア｜デジタルマーケティング伴走支援・ブランディング'
 
 # 静的ファイル名 -> (WPスラッグ, 親スラッグ)
 PAGES = {
@@ -125,8 +126,11 @@ for page, content in templates.items():
                 c = c.replace("<?php endif; ?>", "<?php endif; ?><p class=\"thanks-back\"><a class=\"btn-secondary\" href=\"<?php echo esc_url( home_url( '/' ) ); ?>\">トップページへ戻る</a></p>", 1)
             open(f'{OUT}/page-contact-{sub}.php','w').write(
                 f"<?php\n/**\n * contact-{sub}（page-contact.php と同じ構成）\n */\nget_header();\n?>\n{c}\n<?php get_footer();\n")
+    if page == 'index':
+        # トップだけ title を固定する。下層ページは WordPress の既定（ページ名 – サイト名）のまま
+        extra = "add_filter( 'pre_get_document_title', function () {\n\treturn '" + TOP_TITLE + "';\n}, 99 );\n"
     open(f'{OUT}/{fname}','w').write(
-        f"<?php\n/**\n * {page}（静的版 site/{page}.html から生成）\n */\nget_header();\n?>\n{content}\n<?php get_footer();\n")
+        f"<?php\n/**\n * {page}（静的版 site/{page}.html から生成）\n */\n{extra}get_header();\n?>\n{content}\n<?php get_footer();\n")
 
 # --- functions.php ---
 page_map = ',\n'.join(f"\t\t'{('front' if p=='index' else PAGES[p][0])}' => '{p}'" for p in PAGES)

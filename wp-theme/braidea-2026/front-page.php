@@ -2,6 +2,9 @@
 /**
  * index（静的版 site/index.html から生成）
  */
+add_filter( 'pre_get_document_title', function () {
+	return '株式会社ブレイディア｜デジタルマーケティング伴走支援・ブランディング';
+}, 99 );
 get_header();
 ?>
 

@@ -188,7 +188,7 @@ for page in PAGES:
     t = re.sub(r'\s*ワイヤーフレーム\s*','',t).strip()
     m = re.match(r'BRAIDEA - (.*)', t)
     if m: t = f'{m.group(1)} | BRAIDEA'
-    if page=='index': t='BRAIDEA（ブレイディア）| AI時代に、選ばれ続ける企業を支える。'
+    if page=='index': t='株式会社ブレイディア｜デジタルマーケティング伴走支援・ブランディング'
     if page in BY_KEY: t=f"{BY_KEY[page]['title']} | BRAIDEA"
     page_css = '\n'.join(recolor(s.get_text()) for s in soup.head.find_all('style'))
     if page=='index':
