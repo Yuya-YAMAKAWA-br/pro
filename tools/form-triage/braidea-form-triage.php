@@ -92,7 +92,7 @@ add_filter(
 			. '<div class="radio-group">'
 			. '[mwform_radio name="' . BRAIDEA_TRIAGE_FIELD . '" children="' . BRAIDEA_TRIAGE_CONSULT . ',' . BRAIDEA_TRIAGE_SALES . '" value="' . BRAIDEA_TRIAGE_CONSULT . '"]'
 			. '</div>'
-			. '<p class="triage-note">このフォームはご相談窓口のため、売り込みのご連絡はお断りしております。提携などのご案内は「' . BRAIDEA_TRIAGE_SALES . '」をお選びください。ご返信は、当社で必要と判断した場合に限ります。</p>'
+			. '<p class="triage-note">サービスのご紹介や提携のお話は「' . BRAIDEA_TRIAGE_SALES . '」をお選びください。内容を拝見し、ご一緒できそうな場合にご連絡いたします。</p>'
 			. '</div>'
 			. '[mwform_hidden name="' . BRAIDEA_TRIAGE_META . '"]';
 		return $field . $content;
@@ -169,7 +169,7 @@ add_filter(
 		if ( BRAIDEA_TRIAGE_SALES === braidea_triage_value( $data, BRAIDEA_TRIAGE_FIELD ) ) {
 			$mail->body = str_replace(
 				'担当者より折り返しご連絡いたします。',
-				'当社で必要と判断した場合に限り、担当者よりご連絡いたします。',
+				'ご一緒できそうな場合に、担当者よりご連絡いたします。',
 				$mail->body
 			);
 		}
