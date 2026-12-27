@@ -1,0 +1,12 @@
+# BEGIN Braidea Security
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=604800" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+</IfModule>
+<FilesMatch "^(readme|readme-ja|license)\.(html|txt)$">
+Require all denied
+</FilesMatch>
+# END Braidea Security
